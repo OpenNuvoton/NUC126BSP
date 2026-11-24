@@ -126,10 +126,10 @@ extern "C"
 /*  Counter Synchronous Mode Constant Definitions                                                          */
 /*---------------------------------------------------------------------------------------------------------*/
 #define TPWM_COUNTER_SYNC_DISABLE               (0UL)    /*!< Disable TIMER PWM synchronous function \hideinitializer */
-#define TPWM_COUNTER_SYNC_START_BY_TIMER0       ((0<<TIMER_PWMSCTL_SYNCSRC_Pos) | (1<<TIMER_PWMSCTL_SYNCMODE_Pos))  /*!< PWM counter synchronous start by TIMER0 PWM \hideinitializer */
-#define TPWM_COUNTER_SYNC_CLEAR_BY_TIMER0       ((0<<TIMER_PWMSCTL_SYNCSRC_Pos) | (3<<TIMER_PWMSCTL_SYNCMODE_Pos))  /*!< PWM counter synchronous clear by TIMER0 PWM \hideinitializer */
-#define TPWM_COUNTER_SYNC_START_BY_TIMER2       ((1<<TIMER_PWMSCTL_SYNCSRC_Pos) | (1<<TIMER_PWMSCTL_SYNCMODE_Pos))  /*!< PWM counter synchronous start by TIMER2 PWM \hideinitializer */
-#define TPWM_COUNTER_SYNC_CLEAR_BY_TIMER2       ((1<<TIMER_PWMSCTL_SYNCSRC_Pos) | (3<<TIMER_PWMSCTL_SYNCMODE_Pos))  /*!< PWM counter synchronous clear by TIMER2 PWM \hideinitializer */
+#define TPWM_COUNTER_SYNC_START_BY_TIMER0       ((0UL<<TIMER_PWMSCTL_SYNCSRC_Pos) | (1UL<<TIMER_PWMSCTL_SYNCMODE_Pos))  /*!< PWM counter synchronous start by TIMER0 PWM \hideinitializer */
+#define TPWM_COUNTER_SYNC_CLEAR_BY_TIMER0       ((0UL<<TIMER_PWMSCTL_SYNCSRC_Pos) | (3UL<<TIMER_PWMSCTL_SYNCMODE_Pos))  /*!< PWM counter synchronous clear by TIMER0 PWM \hideinitializer */
+#define TPWM_COUNTER_SYNC_START_BY_TIMER2       ((1UL<<TIMER_PWMSCTL_SYNCSRC_Pos) | (1UL<<TIMER_PWMSCTL_SYNCMODE_Pos))  /*!< PWM counter synchronous start by TIMER2 PWM \hideinitializer */
+#define TPWM_COUNTER_SYNC_CLEAR_BY_TIMER2       ((1UL<<TIMER_PWMSCTL_SYNCSRC_Pos) | (3UL<<TIMER_PWMSCTL_SYNCMODE_Pos))  /*!< PWM counter synchronous clear by TIMER2 PWM \hideinitializer */
 
 /*@}*/ /* end of group TIMER_PWM_EXPORTED_CONSTANTS */
 
@@ -148,7 +148,7 @@ extern "C"
   * @details    This macro is used to enable specified Timer channel as PWM counter mode, then timer counter mode is invalid.
   * @note       All registers about time counter function will be cleard to 0 and timer clock source will be changed to PCLKx automatically after executing this macro.
   */
-#define TPWM_ENABLE_PWM_MODE(timer)         ((timer)->ALTCTL = (1 << TIMER_ALTCTL_FUNCSEL_Pos))
+#define TPWM_ENABLE_PWM_MODE(timer)         ((timer)->ALTCTL = (1UL << TIMER_ALTCTL_FUNCSEL_Pos))
 
 /**
   * @brief      Disable PWM Counter Mode
@@ -160,7 +160,7 @@ extern "C"
   * @details    This macro is used to disable specified Timer channel as PWM counter mode, then timer counter mode is available.
   * @note       All registers about PWM counter function will be cleard to 0 after executing this macro.
   */
-#define TPWM_DISABLE_PWM_MODE(timer)        ((timer)->ALTCTL = (0 << TIMER_ALTCTL_FUNCSEL_Pos))
+#define TPWM_DISABLE_PWM_MODE(timer)        ((timer)->ALTCTL = (0UL << TIMER_ALTCTL_FUNCSEL_Pos))
 
 /**
   * @brief      Enable Independent Mode
@@ -171,7 +171,7 @@ extern "C"
   *
   * @details    This macro is used to enable independent mode of TIMER PWM module and complementary mode will be disabled.
   */
-#define TPWM_ENABLE_INDEPENDENT_MODE(timer)     ((timer)->PWMCTL &= ~(1 << TIMER_PWMCTL_OUTMODE_Pos))
+#define TPWM_ENABLE_INDEPENDENT_MODE(timer)     ((timer)->PWMCTL &= ~(1UL << TIMER_PWMCTL_OUTMODE_Pos))
 
 /**
   * @brief      Enable Complementary Mode
@@ -182,7 +182,7 @@ extern "C"
   *
   * @details    This macro is used to enable complementary mode of Timer PWM module and independent mode will be disabled.
   */
-#define TPWM_ENABLE_COMPLEMENTARY_MODE(timer)   ((timer)->PWMCTL |= (1 << TIMER_PWMCTL_OUTMODE_Pos))
+#define TPWM_ENABLE_COMPLEMENTARY_MODE(timer)   ((timer)->PWMCTL |= (1UL << TIMER_PWMCTL_OUTMODE_Pos))
 
 /**
   * @brief      Set Counter Type
@@ -685,7 +685,7 @@ void TPWM_DisableTriggerADC(TIMER_T *timer);
 void TPWM_EnableFaultBrake(TIMER_T *timer, uint32_t u32CH0Level, uint32_t u32CH1Level, uint32_t u32BrakeSource);
 void TPWM_EnableFaultBrakeInt(TIMER_T *timer, uint32_t u32IntSource);
 void TPWM_DisableFaultBrakeInt(TIMER_T *timer, uint32_t u32IntSource);
-uint32_t TPWM_GetFaultBrakeIntFlag(TIMER_T *timer, uint32_t u32IntSource);
+uint32_t TPWM_GetFaultBrakeIntFlag(const TIMER_T *timer, uint32_t u32IntSource);
 void TPWM_ClearFaultBrakeIntFlag(TIMER_T *timer, uint32_t u32IntSource);
 void TPWM_SetLoadMode(TIMER_T *timer, uint32_t u32LoadMode);
 void TPWM_EnableBrakePinDebounce(TIMER_T *timer, uint32_t u32BrakePinSrc, uint32_t u32DebounceCnt, uint32_t u32ClkSrcSel);

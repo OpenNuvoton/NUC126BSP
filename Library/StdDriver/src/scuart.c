@@ -49,26 +49,38 @@ void SCUART_Close(SC_T* sc)
   *
   * @return     Module clock of specified SC port.
   */
-static uint32_t SCUART_GetClock(SC_T *sc)
+static uint32_t SCUART_GetClock(const SC_T *sc)
 {
-    uint32_t u32ClkSrc, u32Num, u32Clk;
+    uint32_t u32ClkSrc;
+    uint32_t u32Num;
+    uint32_t u32Clk;
 
     if(sc == SC0)
-        u32Num = 0;
+    {
+        u32Num = 0UL;
+    }
     else if(sc == SC1)
-        u32Num = 1;
+    {
+        u32Num = 1UL;
+    }
     else
-        return FALSE;
+    {
+        return 0UL;
+    }
 
     /* Get smartcard module clock source */
-    u32ClkSrc = (CLK->CLKSEL3 >> (2 * u32Num)) & CLK_CLKSEL3_SC0SEL_Msk;
-    if(u32ClkSrc == 0)
-        u32Clk = __HXT;
-    else if(u32ClkSrc == 1)
-        u32Clk = CLK_GetPLLClockFreq();
-    else if(u32ClkSrc == 2)
+    u32ClkSrc = (CLK->CLKSEL3 >> (2UL * u32Num)) & CLK_CLKSEL3_SC0SEL_Msk;
+    if(u32ClkSrc == 0UL)
     {
-        if(u32Num == 1)
+        u32Clk = __HXT;
+    }
+    else if(u32ClkSrc == 1UL)
+    {
+        u32Clk = CLK_GetPLLClockFreq();
+    }
+    else if(u32ClkSrc == 2UL)
+    {
+        if(u32Num == 1UL)
         {
             u32Clk = CLK_GetPCLK1Freq();
         }
@@ -78,9 +90,11 @@ static uint32_t SCUART_GetClock(SC_T *sc)
         }
     }
     else
+    {
         u32Clk = __HIRC;
+    }
 
-    u32Clk /= (((CLK->CLKDIV1 >> (8 * u32Num)) & CLK_CLKDIV1_SC0DIV_Msk) + 1);
+    u32Clk /= (((CLK->CLKDIV1 >> (8UL * u32Num)) & CLK_CLKDIV1_SC0DIV_Msk) + 1UL);
 
     return u32Clk;
 }
@@ -101,16 +115,17 @@ static uint32_t SCUART_GetClock(SC_T *sc)
   */
 uint32_t SCUART_Open(SC_T* sc, uint32_t u32Baudrate)
 {
-    uint32_t u32Clk = SCUART_GetClock(sc), u32Div;
+    uint32_t u32Clk = SCUART_GetClock(sc);
+    uint32_t u32Div;
 
     /* Calculate divider for target baudrate */
-    u32Div = ((u32Clk + (u32Baudrate >> 1) - 1) / u32Baudrate) - 1;
+    u32Div = ((u32Clk + (u32Baudrate >> 1) - 1UL) / u32Baudrate) - 1UL;
 
     sc->CTL = SC_CTL_SCEN_Msk | SC_CTL_NSB_Msk;  // Enable smartcard interface and stop bit = 1
-    sc->UARTCTL = SCUART_CHAR_LEN_8 | SCUART_PARITY_NONE | SC_UARTCTL_UARTEN_Msk; // Enable UART mode, disable parity and 8 bit per character
+    sc->UARTCTL = SCUART_PARITY_NONE | SC_UARTCTL_UARTEN_Msk; // Enable UART mode, disable parity and 8 bit per character (SCUART_CHAR_LEN_8 is 0)
     sc->ETUCTL = u32Div;
 
-    return (u32Clk / (u32Div + 1));
+    return (u32Clk / (u32Div + 1UL));
 }
 
 /**
@@ -126,17 +141,17 @@ uint32_t SCUART_Open(SC_T* sc, uint32_t u32Baudrate)
   *
   * @note       This function does not block and return immediately if there's no data available.
   */
-uint32_t SCUART_Read(SC_T* sc, uint8_t *pu8RxBuf, uint32_t u32ReadBytes)
+uint32_t SCUART_Read(const SC_T* sc, uint8_t *pu8RxBuf, uint32_t u32ReadBytes)
 {
     uint32_t u32Count;
 
-    for(u32Count = 0; u32Count < u32ReadBytes; u32Count++)
+    for(u32Count = 0UL; u32Count < u32ReadBytes; u32Count++)
     {
         if(SCUART_GET_RX_EMPTY(sc))   // no data available
         {
             break;
         }
-        pu8RxBuf[u32Count] = SCUART_READ(sc); // get data from FIFO
+        pu8RxBuf[u32Count] = (uint8_t)SCUART_READ(sc); // get data from FIFO
     }
 
     return u32Count;
@@ -153,21 +168,25 @@ uint32_t SCUART_Read(SC_T* sc, uint8_t *pu8RxBuf, uint32_t u32ReadBytes)
   *
   * @details    This function is used to write data into Tx FIFO to send data out.
   */
-uint32_t SCUART_Write(SC_T* sc, uint8_t *pu8TxBuf, uint32_t u32WriteBytes)
+uint32_t SCUART_Write(SC_T* sc, const uint8_t *pu8TxBuf, uint32_t u32WriteBytes)
 {
     uint32_t u32Count;
 
     /* Baudrate * (start bit + 8-bit data + 1-bit parity + 2-bit stop) */
-    uint32_t u32Delay = (SystemCoreClock / SCUART_GetClock(sc)) * sc->ETUCTL * 12, i;
+    uint32_t u32Delay = (SystemCoreClock / SCUART_GetClock(sc)) * sc->ETUCTL * 12UL;
 
-    for(u32Count = 0; u32Count != u32WriteBytes; u32Count++)
+    for(u32Count = 0UL; u32Count != u32WriteBytes; u32Count++)
     {
-        i = 0;
+        uint32_t i = 0UL;
+
         /* Wait 'til FIFO not full */
         while(SCUART_GET_TX_FULL(sc) == SC_STATUS_TXFULL_Msk)
         {
             /* Block longer than expected. Maybe some interrupt disable SCUART clock. */
-            if(i++ > u32Delay) return u32Count;
+            if(i++ > u32Delay)
+            {
+                return u32Count;
+            }
         }
         /* Write 1 byte to FIFO */
         sc->DAT = pu8TxBuf[u32Count];
@@ -200,23 +219,24 @@ uint32_t SCUART_Write(SC_T* sc, uint8_t *pu8TxBuf, uint32_t u32WriteBytes)
 uint32_t SCUART_SetLineConfig(SC_T* sc, uint32_t u32Baudrate, uint32_t u32DataWidth, uint32_t u32Parity, uint32_t u32StopBits)
 {
 
-    uint32_t u32Clk = SCUART_GetClock(sc), u32Div;
+    uint32_t u32Clk = SCUART_GetClock(sc);
+    uint32_t u32Div;
 
-    if(u32Baudrate == 0)   /* Keep original baudrate setting */
+    if(u32Baudrate == 0UL)   /* Keep original baudrate setting */
     {
         u32Div = sc->ETUCTL & SC_ETUCTL_ETURDIV_Msk;
     }
     else
     {
         /* Calculate divider for target baudrate */
-        u32Div = ((u32Clk + (u32Baudrate >> 1) - 1) / u32Baudrate) - 1;
+        u32Div = ((u32Clk + (u32Baudrate >> 1) - 1UL) / u32Baudrate) - 1UL;
         sc->ETUCTL = u32Div;
     }
 
     sc->CTL = u32StopBits | SC_CTL_SCEN_Msk;  // Set stop bit
     sc->UARTCTL = u32Parity | u32DataWidth | SC_UARTCTL_UARTEN_Msk;  // Set character width and parity
 
-    return (u32Clk / (u32Div + 1));
+    return (u32Clk / (u32Div + 1UL));
 }
 
 /**

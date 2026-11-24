@@ -164,7 +164,12 @@ static __INLINE void WDT_Close(void)
 
     WDT->CTL = 0;
     while(WDT->CTL & WDT_CTL_SYNC_Msk)  // Wait disable WDTEN bit completed, it needs 2 * WDT_CLK.
-        if(--u32TimeOutCount == 0) break;
+    {
+        if(--u32TimeOutCount == 0)
+        {
+            break;
+        }
+    }
 }
 
 /**
@@ -182,7 +187,12 @@ static __INLINE void WDT_EnableInt(void)
 
     WDT->CTL |= WDT_CTL_INTEN_Msk;
     while(WDT->CTL & WDT_CTL_SYNC_Msk)  // Wait enable WDTEN bit completed, it needs 2 * WDT_CLK.
-        if(--u32TimeOutCount == 0) break;
+    {
+        if(--u32TimeOutCount == 0)
+        {
+            break;
+        }
+    }
 }
 
 /**

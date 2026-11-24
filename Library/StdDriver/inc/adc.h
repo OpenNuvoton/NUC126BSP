@@ -71,8 +71,8 @@ extern "C"
 #define ADC_ADCMPR_CMPD(x)                    ((x) << ADC_ADCMPR_CMPD_Pos)          /*!< Compare value for compare function            */
 #define ADC_ADCMPR_CMPMATCNT(x)               (((x)-1) << ADC_ADCMPR_CMPMATCNT_Pos) /*!< Match count for compare function              */
 #define ADC_ADCMPR_CMPCH(x)                   ((x) << ADC_ADCMPR_CMPCH_Pos)         /*!< Compare channel for compare function          */
-#define ADC_ADCMPR_CMPCOND_LESS_THAN          (0<<ADC_ADCMPR_CMPCOND_Pos)           /*!< The compare condition is "less than"          */
-#define ADC_ADCMPR_CMPCOND_GREATER_OR_EQUAL   (1<<ADC_ADCMPR_CMPCOND_Pos)           /*!< The compare condition is "greater than or equal to" */
+#define ADC_ADCMPR_CMPCOND_LESS_THAN          (0UL<<ADC_ADCMPR_CMPCOND_Pos)           /*!< The compare condition is "less than"          */
+#define ADC_ADCMPR_CMPCOND_GREATER_OR_EQUAL   (1UL<<ADC_ADCMPR_CMPCOND_Pos)           /*!< The compare condition is "greater than or equal to" */
 #define ADC_ADCMPR_CMPIE_INTERRUPT_ENABLE     (ADC_ADCMPR_CMPIE_Msk)                /*!< The compare function interrupt enable */
 
 /*---------------------------------------------------------------------------------------------------------*/
@@ -165,7 +165,7 @@ extern "C"
   * @retval 1 ADC data is overrun.
   * @details ADSR2[31:0] (OVERRUN) is the mirror of ADDR0~31[16] OVERRUN bits.
   */
-#define ADC_IS_DATA_OVERRUN(adc, u32ChNum) (((adc)->ADSR2 & (1<<(u32ChNum))) ? 1 : 0)
+#define ADC_IS_DATA_OVERRUN(adc, u32ChNum) (((adc)->ADSR2 & (1UL<<(u32ChNum))) ? 1 : 0)
 
 /**
   * @brief Check if the ADC conversion data is valid or not.
@@ -175,7 +175,7 @@ extern "C"
   * @retval 1 ADC data is valid.
   * @details VALID (ADDR0~31[17]) is set to 1 when corresponding channel analog input conversion is completed and cleared by hardware after ADDR register is read.
   */
-#define ADC_IS_DATA_VALID(adc, u32ChNum) ((adc)->ADSR1 & (0x1<<(u32ChNum)) ? 1 : 0)
+#define ADC_IS_DATA_VALID(adc, u32ChNum) ((adc)->ADSR1 & (0x1UL<<(u32ChNum)) ? 1 : 0)
 
 /**
   * @brief Power down ADC module.

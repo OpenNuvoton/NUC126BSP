@@ -47,11 +47,11 @@ void GPIO_SetMode(GPIO_T *port, uint32_t u32PinMask, uint32_t u32Mode)
 {
     uint32_t i;
 
-    for(i = 0; i < GPIO_PIN_MAX; i++)
+    for(i = 0UL; i < GPIO_PIN_MAX; i++)
     {
-        if(u32PinMask & (1 << i))
+        if(u32PinMask & (1UL << i))
         {
-            port->MODE = (port->MODE & ~(0x3 << (i << 1))) | (u32Mode << (i << 1));
+            port->MODE = (port->MODE & ~(0x3UL << (i << 1))) | (u32Mode << (i << 1));
         }
     }
 }
@@ -78,10 +78,10 @@ void GPIO_SetMode(GPIO_T *port, uint32_t u32PinMask, uint32_t u32Mode)
 void GPIO_EnableInt(GPIO_T *port, uint32_t u32Pin, uint32_t u32IntAttribs)
 {
     /* Configure interrupt mode of specified pin */
-    port->INTTYPE = (port->INTTYPE & ~(1ul << u32Pin)) | (((u32IntAttribs >> 24) & 0xFFUL) << u32Pin);
+    port->INTTYPE = (port->INTTYPE & ~(1UL << u32Pin)) | (((u32IntAttribs >> 24) & 0xFFUL) << u32Pin);
 
     /* Enable interrupt function of specified pin */
-    port->INTEN = (port->INTEN & ~(0x00010001ul << u32Pin)) | ((u32IntAttribs & 0xFFFFFFUL) << u32Pin);
+    port->INTEN = (port->INTEN & ~(0x00010001UL << u32Pin)) | ((u32IntAttribs & 0xFFFFFFUL) << u32Pin);
 }
 
 

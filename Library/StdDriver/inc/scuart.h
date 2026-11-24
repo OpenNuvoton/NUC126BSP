@@ -30,17 +30,17 @@ extern "C"
 /** @addtogroup SCUART_EXPORTED_CONSTANTS SCUART Exported Constants
   @{
 */
-#define SCUART_CHAR_LEN_5     (0x3ul << SC_UARTCTL_WLS_Pos)  /*!< Set SCUART word length to 5 bits */
-#define SCUART_CHAR_LEN_6     (0x2ul << SC_UARTCTL_WLS_Pos)  /*!< Set SCUART word length to 6 bits */
-#define SCUART_CHAR_LEN_7     (0x1ul << SC_UARTCTL_WLS_Pos)  /*!< Set SCUART word length to 7 bits */
-#define SCUART_CHAR_LEN_8     (0)                            /*!< Set SCUART word length to 8 bits */
+#define SCUART_CHAR_LEN_5     (0x3UL << SC_UARTCTL_WLS_Pos)  /*!< Set SCUART word length to 5 bits */
+#define SCUART_CHAR_LEN_6     (0x2UL << SC_UARTCTL_WLS_Pos)  /*!< Set SCUART word length to 6 bits */
+#define SCUART_CHAR_LEN_7     (0x1UL << SC_UARTCTL_WLS_Pos)  /*!< Set SCUART word length to 7 bits */
+#define SCUART_CHAR_LEN_8     (0UL)                          /*!< Set SCUART word length to 8 bits */
 
 #define SCUART_PARITY_NONE    (SC_UARTCTL_PBOFF_Msk)         /*!< Set SCUART transfer with no parity   */
 #define SCUART_PARITY_ODD     (SC_UARTCTL_OPE_Msk)           /*!< Set SCUART transfer with odd parity  */
-#define SCUART_PARITY_EVEN    (0)                            /*!< Set SCUART transfer with even parity */
+#define SCUART_PARITY_EVEN    (0UL)                          /*!< Set SCUART transfer with even parity */
 
 #define SCUART_STOP_BIT_1     (SC_CTL_NSB_Msk)               /*!< Set SCUART transfer with one stop bit  */
-#define SCUART_STOP_BIT_2     (0)                            /*!< Set SCUART transfer with two stop bits */
+#define SCUART_STOP_BIT_2     (0UL)                          /*!< Set SCUART transfer with two stop bits */
 
 /*@}*/ /* end of group SCUART_EXPORTED_CONSTANTS */
 
@@ -314,10 +314,10 @@ extern "C"
 
 void SCUART_Close(SC_T* sc);
 uint32_t SCUART_Open(SC_T* sc, uint32_t u32Baudrate);
-uint32_t SCUART_Read(SC_T* sc, uint8_t *pu8RxBuf, uint32_t u32ReadBytes);
+uint32_t SCUART_Read(const SC_T* sc, uint8_t *pu8RxBuf, uint32_t u32ReadBytes);
 uint32_t SCUART_SetLineConfig(SC_T* sc, uint32_t u32Baudrate, uint32_t u32DataWidth, uint32_t u32Parity, uint32_t u32StopBits);
 void SCUART_SetTimeoutCnt(SC_T* sc, uint32_t u32TOC);
-uint32_t SCUART_Write(SC_T* sc, uint8_t *pu8TxBuf, uint32_t u32WriteBytes);
+uint32_t SCUART_Write(SC_T* sc, const uint8_t *pu8TxBuf, uint32_t u32WriteBytes);
 
 /*@}*/ /* end of group SCUART_EXPORTED_FUNCTIONS */
 

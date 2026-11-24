@@ -57,13 +57,17 @@
   */
 void EBI_Open(uint32_t u32Bank, uint32_t u32DataWidth, uint32_t u32TimingClass, uint32_t u32BusMode, uint32_t u32CSActiveLevel)
 {
-    volatile uint32_t *pu32EBICTL  = (uint32_t *)((uint32_t)&EBI->CTL0 + (u32Bank * 0x10));
-    volatile uint32_t *pu32EBITCTL = (uint32_t *)((uint32_t)&EBI->TCTL0 + (u32Bank * 0x10));
+    volatile uint32_t *pu32EBICTL  = (volatile uint32_t *)((uint32_t)&EBI->CTL0 + (u32Bank * 0x10UL));
+    volatile uint32_t *pu32EBITCTL = (volatile uint32_t *)((uint32_t)&EBI->TCTL0 + (u32Bank * 0x10UL));
 
     if(u32DataWidth == EBI_BUSWIDTH_8BIT)
+    {
         *pu32EBICTL &= ~EBI_CTL_DW16_Msk;
+    }
     else
+    {
         *pu32EBICTL |= EBI_CTL_DW16_Msk;
+    }
 
     *pu32EBICTL |= u32BusMode;
 
@@ -73,54 +77,54 @@ void EBI_Open(uint32_t u32Bank, uint32_t u32DataWidth, uint32_t u32TimingClass, 
             *pu32EBICTL = (*pu32EBICTL & ~(EBI_CTL_MCLKDIV_Msk | EBI_CTL_TALE_Msk)) |
                           (EBI_MCLKDIV_1 << EBI_CTL_MCLKDIV_Pos) |
                           (u32CSActiveLevel << EBI_CTL_CSPOLINV_Pos) | EBI_CTL_EN_Msk;
-            *pu32EBITCTL = 0x0;
+            *pu32EBITCTL = 0x0UL;
             break;
 
         case EBI_TIMING_VERYFAST:
             *pu32EBICTL = (*pu32EBICTL & ~(EBI_CTL_MCLKDIV_Msk | EBI_CTL_TALE_Msk)) |
                           (EBI_MCLKDIV_1 << EBI_CTL_MCLKDIV_Pos) |
                           (u32CSActiveLevel << EBI_CTL_CSPOLINV_Pos) | EBI_CTL_EN_Msk |
-                          (0x3 << EBI_CTL_TALE_Pos) ;
-            *pu32EBITCTL = 0x03003318;
+                          (0x3UL << EBI_CTL_TALE_Pos) ;
+            *pu32EBITCTL = 0x03003318UL;
             break;
 
         case EBI_TIMING_FAST:
             *pu32EBICTL = (*pu32EBICTL & ~(EBI_CTL_MCLKDIV_Msk | EBI_CTL_TALE_Msk)) |
                           (EBI_MCLKDIV_2 << EBI_CTL_MCLKDIV_Pos) |
                           (u32CSActiveLevel << EBI_CTL_CSPOLINV_Pos) | EBI_CTL_EN_Msk;
-            *pu32EBITCTL = 0x0;
+            *pu32EBITCTL = 0x0UL;
             break;
 
         case EBI_TIMING_NORMAL:
             *pu32EBICTL = (*pu32EBICTL & ~(EBI_CTL_MCLKDIV_Msk | EBI_CTL_TALE_Msk)) |
                           (EBI_MCLKDIV_2 << EBI_CTL_MCLKDIV_Pos) |
                           (u32CSActiveLevel << EBI_CTL_CSPOLINV_Pos) | EBI_CTL_EN_Msk |
-                          (0x3 << EBI_CTL_TALE_Pos) ;
-            *pu32EBITCTL = 0x03003318;
+                          (0x3UL << EBI_CTL_TALE_Pos) ;
+            *pu32EBITCTL = 0x03003318UL;
             break;
 
         case EBI_TIMING_SLOW:
             *pu32EBICTL = (*pu32EBICTL & ~(EBI_CTL_MCLKDIV_Msk | EBI_CTL_TALE_Msk)) |
                           (EBI_MCLKDIV_2 << EBI_CTL_MCLKDIV_Pos) |
                           (u32CSActiveLevel << EBI_CTL_CSPOLINV_Pos) | EBI_CTL_EN_Msk |
-                          (0x7 << EBI_CTL_TALE_Pos) ;
-            *pu32EBITCTL = 0x07007738;
+                          (0x7UL << EBI_CTL_TALE_Pos) ;
+            *pu32EBITCTL = 0x07007738UL;
             break;
 
         case EBI_TIMING_VERYSLOW:
             *pu32EBICTL = (*pu32EBICTL & ~(EBI_CTL_MCLKDIV_Msk | EBI_CTL_TALE_Msk)) |
                           (EBI_MCLKDIV_4 << EBI_CTL_MCLKDIV_Pos) |
                           (u32CSActiveLevel << EBI_CTL_CSPOLINV_Pos) | EBI_CTL_EN_Msk |
-                          (0x7 << EBI_CTL_TALE_Pos) ;
-            *pu32EBITCTL = 0x07007738;
+                          (0x7UL << EBI_CTL_TALE_Pos) ;
+            *pu32EBITCTL = 0x07007738UL;
             break;
 
         case EBI_TIMING_SLOWEST:
             *pu32EBICTL = (*pu32EBICTL & ~(EBI_CTL_MCLKDIV_Msk | EBI_CTL_TALE_Msk)) |
                           (EBI_MCLKDIV_8 << EBI_CTL_MCLKDIV_Pos) |
                           (u32CSActiveLevel << EBI_CTL_CSPOLINV_Pos) | EBI_CTL_EN_Msk |
-                          (0x7 << EBI_CTL_TALE_Pos) ;
-            *pu32EBITCTL = 0x07007738;
+                          (0x7UL << EBI_CTL_TALE_Pos) ;
+            *pu32EBITCTL = 0x07007738UL;
             break;
 
         default:
@@ -142,7 +146,7 @@ void EBI_Open(uint32_t u32Bank, uint32_t u32DataWidth, uint32_t u32TimingClass, 
   */
 void EBI_Close(uint32_t u32Bank)
 {
-    volatile uint32_t *pu32EBICTL = (uint32_t *)((uint32_t)&EBI->CTL0 + (u32Bank * 0x10));
+    volatile uint32_t *pu32EBICTL = (volatile uint32_t *)((uint32_t)&EBI->CTL0 + (u32Bank * 0x10UL));
 
     *pu32EBICTL &= ~EBI_CTL_EN_Msk;
 }
@@ -168,8 +172,8 @@ void EBI_Close(uint32_t u32Bank)
   */
 void EBI_SetBusTiming(uint32_t u32Bank, uint32_t u32TimingConfig, uint32_t u32MclkDiv)
 {
-    volatile uint32_t *pu32EBICTL  = (uint32_t *)((uint32_t)&EBI->CTL0 + (u32Bank * 0x10));
-    volatile uint32_t *pu32EBITCTL = (uint32_t *)((uint32_t)&EBI->TCTL0 + (u32Bank * 0x10));
+    volatile uint32_t *pu32EBICTL  = (volatile uint32_t *)((uint32_t)&EBI->CTL0 + (u32Bank * 0x10UL));
+    volatile uint32_t *pu32EBITCTL = (volatile uint32_t *)((uint32_t)&EBI->TCTL0 + (u32Bank * 0x10UL));
 
     *pu32EBICTL = (*pu32EBICTL & ~EBI_CTL_MCLKDIV_Msk) | (u32MclkDiv << EBI_CTL_MCLKDIV_Pos);
     *pu32EBITCTL = u32TimingConfig;

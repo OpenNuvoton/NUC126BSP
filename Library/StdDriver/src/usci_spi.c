@@ -46,8 +46,9 @@
   */
 uint32_t USPI_Open(USPI_T *uspi, uint32_t u32MasterSlave, uint32_t u32SPIMode,  uint32_t u32DataWidth, uint32_t u32BusClock)
 {
-    uint32_t u32ClkDiv = 0;
+    uint32_t u32ClkDiv = 0UL;
     uint32_t u32Pclk;
+    uint32_t u32DWidth;
 
     if((uspi == USPI0) || (uspi == USPI2))
     {
@@ -58,27 +59,39 @@ uint32_t USPI_Open(USPI_T *uspi, uint32_t u32MasterSlave, uint32_t u32SPIMode,  
         u32Pclk = CLK_GetPCLK1Freq();
     }
 
-    if(u32BusClock != 0)
-        u32ClkDiv = (uint32_t)((((((u32Pclk / 2) * 10) / (u32BusClock)) + 5) / 10) - 1); /* Compute proper divider for USCI_SPI clock */
+    if(u32BusClock != 0UL)
+    {
+        u32ClkDiv = (uint32_t)((((((u32Pclk / 2UL) * 10UL) / (u32BusClock)) + 5UL) / 10UL) - 1UL); /* Compute proper divider for USCI_SPI clock */
+    }
 
     /* Enable USCI_SPI protocol */
     uspi->CTL &= ~USPI_CTL_FUNMODE_Msk;
-    uspi->CTL = 1 << USPI_CTL_FUNMODE_Pos;
+    uspi->CTL = 1UL << USPI_CTL_FUNMODE_Pos;
 
     /* Data format configuration */
-    if(u32DataWidth == 16)
-        u32DataWidth = 0;
+    if(u32DataWidth == 16UL)
+    {
+        u32DWidth = 0UL;
+    }
+    else
+    {
+        u32DWidth = u32DataWidth;
+    }
     uspi->LINECTL &= ~USPI_LINECTL_DWIDTH_Msk;
-    uspi->LINECTL |= (u32DataWidth << USPI_LINECTL_DWIDTH_Pos);
+    uspi->LINECTL |= (u32DWidth << USPI_LINECTL_DWIDTH_Pos);
 
     /* MSB data format */
     uspi->LINECTL &= ~USPI_LINECTL_LSB_Msk;
 
     /* Set slave selection signal active low */
     if(u32MasterSlave == USPI_MASTER)
+    {
         uspi->LINECTL |= USPI_LINECTL_CTLOINV_Msk;
+    }
     else
+    {
         uspi->CTLIN0 |= USPI_CTLIN0_ININV_Msk;
+    }
 
     /* Set operating mode and transfer timing */
     uspi->PROTCTL &= ~(USPI_PROTCTL_SCLKMODE_Msk | USPI_PROTCTL_AUTOSS_Msk | USPI_PROTCTL_SLAVE_Msk);
@@ -89,10 +102,14 @@ uint32_t USPI_Open(USPI_T *uspi, uint32_t u32MasterSlave, uint32_t u32SPIMode,  
     uspi->BRGEN |= (u32ClkDiv << USPI_BRGEN_CLKDIV_Pos);
     uspi->PROTCTL |=  USPI_PROTCTL_PROTEN_Msk;
 
-    if(u32BusClock != 0)
-        return (u32Pclk / ((u32ClkDiv + 1) << 1));
+    if(u32BusClock != 0UL)
+    {
+        return (u32Pclk / ((u32ClkDiv + 1UL) << 1));
+    }
     else
-        return 0;
+    {
+        return 0UL;
+    }
 }
 
 /**
@@ -171,13 +188,13 @@ uint32_t USPI_SetBusClock(USPI_T *uspi, uint32_t u32BusClock)
         u32Pclk = CLK_GetPCLK1Freq();
     }
 
-    u32ClkDiv = (uint32_t)((((((u32Pclk / 2) * 10) / (u32BusClock)) + 5) / 10) - 1); /* Compute proper divider for USCI_SPI clock */
+    u32ClkDiv = (uint32_t)((((((u32Pclk / 2UL) * 10UL) / (u32BusClock)) + 5UL) / 10UL) - 1UL); /* Compute proper divider for USCI_SPI clock */
 
     /* Set USCI_SPI bus clock */
     uspi->BRGEN &= ~USPI_BRGEN_CLKDIV_Msk;
     uspi->BRGEN |= (u32ClkDiv << USPI_BRGEN_CLKDIV_Pos);
 
-    return (u32Pclk / ((u32ClkDiv + 1) << 1));
+    return (u32Pclk / ((u32ClkDiv + 1UL) << 1));
 }
 
 /**
@@ -185,7 +202,7 @@ uint32_t USPI_SetBusClock(USPI_T *uspi, uint32_t u32BusClock)
   * @param[in]  uspi The pointer of the specified USCI_SPI module.
   * @return Actual USCI_SPI bus clock frequency.
   */
-uint32_t USPI_GetBusClock(USPI_T *uspi)
+uint32_t USPI_GetBusClock(const USPI_T *uspi)
 {
     uint32_t u32ClkDiv;
 
@@ -193,11 +210,11 @@ uint32_t USPI_GetBusClock(USPI_T *uspi)
 
     if((uspi == USPI0) || (uspi == USPI2))
     {
-        return (CLK_GetPCLK0Freq() / ((u32ClkDiv + 1) << 1));
+        return (CLK_GetPCLK0Freq() / ((u32ClkDiv + 1UL) << 1));
     }
     else
     {
-        return (CLK_GetPCLK1Freq() / ((u32ClkDiv + 1) << 1));
+        return (CLK_GetPCLK1Freq() / ((u32ClkDiv + 1UL) << 1));
     }
 
 }
@@ -224,43 +241,63 @@ void USPI_EnableInt(USPI_T *uspi, uint32_t u32Mask)
 {
     /* Enable slave selection signal inactive interrupt flag */
     if((u32Mask & USPI_SSINACT_INT_MASK) == USPI_SSINACT_INT_MASK)
+    {
         uspi->PROTIEN |= USPI_PROTIEN_SSINAIEN_Msk;
+    }
 
     /* Enable slave selection signal active interrupt flag */
     if((u32Mask & USPI_SSACT_INT_MASK) == USPI_SSACT_INT_MASK)
+    {
         uspi->PROTIEN |= USPI_PROTIEN_SSACTIEN_Msk;
+    }
 
     /* Enable slave time-out interrupt flag */
     if((u32Mask & USPI_SLVTO_INT_MASK) == USPI_SLVTO_INT_MASK)
+    {
         uspi->PROTIEN |= USPI_PROTIEN_SLVTOIEN_Msk;
+    }
 
     /* Enable slave bit count error interrupt flag */
     if((u32Mask & USPI_SLVBE_INT_MASK) == USPI_SLVBE_INT_MASK)
+    {
         uspi->PROTIEN |= USPI_PROTIEN_SLVBEIEN_Msk;
+    }
 
     /* Enable TX under run interrupt flag */
     if((u32Mask & USPI_TXUDR_INT_MASK) == USPI_TXUDR_INT_MASK)
+    {
         uspi->BUFCTL |= USPI_BUFCTL_TXUDRIEN_Msk;
+    }
 
     /* Enable RX overrun interrupt flag */
     if((u32Mask & USPI_RXOV_INT_MASK) == USPI_RXOV_INT_MASK)
+    {
         uspi->BUFCTL |= USPI_BUFCTL_RXOVIEN_Msk;
+    }
 
     /* Enable TX start interrupt flag */
     if((u32Mask & USPI_TXST_INT_MASK) == USPI_TXST_INT_MASK)
+    {
         uspi->INTEN |= USPI_INTEN_TXSTIEN_Msk;
+    }
 
     /* Enable TX end interrupt flag */
     if((u32Mask & USPI_TXEND_INT_MASK) == USPI_TXEND_INT_MASK)
+    {
         uspi->INTEN |= USPI_INTEN_TXENDIEN_Msk;
+    }
 
     /* Enable RX start interrupt flag */
     if((u32Mask & USPI_RXST_INT_MASK) == USPI_RXST_INT_MASK)
+    {
         uspi->INTEN |= USPI_INTEN_RXSTIEN_Msk;
+    }
 
     /* Enable RX end interrupt flag */
     if((u32Mask & USPI_RXEND_INT_MASK) == USPI_RXEND_INT_MASK)
+    {
         uspi->INTEN |= USPI_INTEN_RXENDIEN_Msk;
+    }
 }
 
 /**
@@ -285,43 +322,63 @@ void USPI_DisableInt(USPI_T *uspi, uint32_t u32Mask)
 {
     /* Disable slave selection signal inactive interrupt flag */
     if((u32Mask & USPI_SSINACT_INT_MASK) == USPI_SSINACT_INT_MASK)
+    {
         uspi->PROTIEN &= ~USPI_PROTIEN_SSINAIEN_Msk;
+    }
 
     /* Disable slave selection signal active interrupt flag */
     if((u32Mask & USPI_SSACT_INT_MASK) == USPI_SSACT_INT_MASK)
+    {
         uspi->PROTIEN &= ~USPI_PROTIEN_SSACTIEN_Msk;
+    }
 
     /* Disable slave time-out interrupt flag */
     if((u32Mask & USPI_SLVTO_INT_MASK) == USPI_SLVTO_INT_MASK)
+    {
         uspi->PROTIEN &= ~USPI_PROTIEN_SLVTOIEN_Msk;
+    }
 
     /* Disable slave bit count error interrupt flag */
     if((u32Mask & USPI_SLVBE_INT_MASK) == USPI_SLVBE_INT_MASK)
+    {
         uspi->PROTIEN &= ~USPI_PROTIEN_SLVBEIEN_Msk;
+    }
 
     /* Disable TX under run interrupt flag */
     if((u32Mask & USPI_TXUDR_INT_MASK) == USPI_TXUDR_INT_MASK)
+    {
         uspi->BUFCTL &= ~USPI_BUFCTL_TXUDRIEN_Msk;
+    }
 
     /* Disable RX overrun interrupt flag */
     if((u32Mask & USPI_RXOV_INT_MASK) == USPI_RXOV_INT_MASK)
+    {
         uspi->BUFCTL &= ~USPI_BUFCTL_RXOVIEN_Msk;
+    }
 
     /* Disable TX start interrupt flag */
     if((u32Mask & USPI_TXST_INT_MASK) == USPI_TXST_INT_MASK)
+    {
         uspi->INTEN &= ~USPI_INTEN_TXSTIEN_Msk;
+    }
 
     /* Disable TX end interrupt flag */
     if((u32Mask & USPI_TXEND_INT_MASK) == USPI_TXEND_INT_MASK)
+    {
         uspi->INTEN &= ~USPI_INTEN_TXENDIEN_Msk;
+    }
 
     /* Disable RX start interrupt flag */
     if((u32Mask & USPI_RXST_INT_MASK) == USPI_RXST_INT_MASK)
+    {
         uspi->INTEN &= ~USPI_INTEN_RXSTIEN_Msk;
+    }
 
     /* Disable RX end interrupt flag */
     if((u32Mask & USPI_RXEND_INT_MASK) == USPI_RXEND_INT_MASK)
+    {
         uspi->INTEN &= ~USPI_INTEN_RXENDIEN_Msk;
+    }
 }
 
 /**
@@ -342,49 +399,69 @@ void USPI_DisableInt(USPI_T *uspi, uint32_t u32Mask)
   *           - \ref USPI_RXEND_INT_MASK
   * @return Interrupt flags of selected sources.
   */
-uint32_t USPI_GetIntFlag(USPI_T *uspi, uint32_t u32Mask)
+uint32_t USPI_GetIntFlag(const USPI_T *uspi, uint32_t u32Mask)
 {
     uint32_t u32IntFlag = 0;
 
     /* Check slave selection signal inactive interrupt flag */
-    if((u32Mask & USPI_SSINACT_INT_MASK) && (uspi->PROTSTS & USPI_PROTSTS_SSINAIF_Msk))
+    if(((u32Mask & USPI_SSINACT_INT_MASK) != 0UL) && (uspi->PROTSTS & USPI_PROTSTS_SSINAIF_Msk))
+    {
         u32IntFlag |= USPI_SSINACT_INT_MASK;
+    }
 
     /* Check slave selection signal active interrupt flag */
-    if((u32Mask & USPI_SSACT_INT_MASK) && (uspi->PROTSTS & USPI_PROTSTS_SSACTIF_Msk))
+    if(((u32Mask & USPI_SSACT_INT_MASK) != 0UL) && (uspi->PROTSTS & USPI_PROTSTS_SSACTIF_Msk))
+    {
         u32IntFlag |= USPI_SSACT_INT_MASK;
+    }
 
     /* Check slave time-out interrupt flag */
-    if((u32Mask & USPI_SLVTO_INT_MASK) && (uspi->PROTSTS & USPI_PROTSTS_SLVTOIF_Msk))
+    if(((u32Mask & USPI_SLVTO_INT_MASK) != 0UL) && (uspi->PROTSTS & USPI_PROTSTS_SLVTOIF_Msk))
+    {
         u32IntFlag |= USPI_SLVTO_INT_MASK;
+    }
 
     /* Check slave bit count error interrupt flag */
-    if((u32Mask & USPI_SLVBE_INT_MASK) && (uspi->PROTSTS & USPI_PROTSTS_SLVBEIF_Msk))
+    if(((u32Mask & USPI_SLVBE_INT_MASK) != 0UL) && (uspi->PROTSTS & USPI_PROTSTS_SLVBEIF_Msk))
+    {
         u32IntFlag |= USPI_SLVBE_INT_MASK;
+    }
 
     /* Check TX under run interrupt flag */
-    if((u32Mask & USPI_TXUDR_INT_MASK) && (uspi->BUFSTS & USPI_BUFSTS_TXUDRIF_Msk))
+    if(((u32Mask & USPI_TXUDR_INT_MASK) != 0UL) && (uspi->BUFSTS & USPI_BUFSTS_TXUDRIF_Msk))
+    {
         u32IntFlag |= USPI_TXUDR_INT_MASK;
+    }
 
     /* Check RX overrun interrupt flag */
-    if((u32Mask & USPI_RXOV_INT_MASK) && (uspi->BUFSTS & USPI_BUFSTS_RXOVIF_Msk))
+    if(((u32Mask & USPI_RXOV_INT_MASK) != 0UL) && (uspi->BUFSTS & USPI_BUFSTS_RXOVIF_Msk))
+    {
         u32IntFlag |= USPI_RXOV_INT_MASK;
+    }
 
     /* Check TX start interrupt flag */
-    if((u32Mask & USPI_TXST_INT_MASK) && (uspi->PROTSTS & USPI_PROTSTS_TXSTIF_Msk))
+    if(((u32Mask & USPI_TXST_INT_MASK) != 0UL) && (uspi->PROTSTS & USPI_PROTSTS_TXSTIF_Msk))
+    {
         u32IntFlag |= USPI_TXST_INT_MASK;
+    }
 
     /* Check TX end interrupt flag */
-    if((u32Mask & USPI_TXEND_INT_MASK) && (uspi->PROTSTS & USPI_PROTSTS_TXENDIF_Msk))
+    if(((u32Mask & USPI_TXEND_INT_MASK) != 0UL) && (uspi->PROTSTS & USPI_PROTSTS_TXENDIF_Msk))
+    {
         u32IntFlag |= USPI_TXEND_INT_MASK;
+    }
 
     /* Check RX start interrupt flag */
-    if((u32Mask & USPI_RXST_INT_MASK) && (uspi->PROTSTS & USPI_PROTSTS_RXSTIF_Msk))
+    if(((u32Mask & USPI_RXST_INT_MASK) != 0UL) && (uspi->PROTSTS & USPI_PROTSTS_RXSTIF_Msk))
+    {
         u32IntFlag |= USPI_RXST_INT_MASK;
+    }
 
     /* Check RX end interrupt flag */
-    if((u32Mask & USPI_RXEND_INT_MASK) && (uspi->PROTSTS & USPI_PROTSTS_RXENDIF_Msk))
+    if(((u32Mask & USPI_RXEND_INT_MASK) != 0UL) && (uspi->PROTSTS & USPI_PROTSTS_RXENDIF_Msk))
+    {
         u32IntFlag |= USPI_RXEND_INT_MASK;
+    }
 
     return u32IntFlag;
 }
@@ -411,43 +488,63 @@ void USPI_ClearIntFlag(USPI_T *uspi, uint32_t u32Mask)
 {
     /* Clear slave selection signal inactive interrupt flag */
     if(u32Mask & USPI_SSINACT_INT_MASK)
+    {
         uspi->PROTSTS = USPI_PROTSTS_SSINAIF_Msk;
+    }
 
     /* Clear slave selection signal active interrupt flag */
     if(u32Mask & USPI_SSACT_INT_MASK)
+    {
         uspi->PROTSTS = USPI_PROTSTS_SSACTIF_Msk;
+    }
 
     /* Clear slave time-out interrupt flag */
     if(u32Mask & USPI_SLVTO_INT_MASK)
+    {
         uspi->PROTSTS = USPI_PROTSTS_SLVTOIF_Msk;
+    }
 
     /* Clear slave bit count error interrupt flag */
     if(u32Mask & USPI_SLVBE_INT_MASK)
+    {
         uspi->PROTSTS = USPI_PROTSTS_SLVBEIF_Msk;
+    }
 
     /* Clear TX under run interrupt flag */
     if(u32Mask & USPI_TXUDR_INT_MASK)
+    {
         uspi->BUFSTS = USPI_BUFSTS_TXUDRIF_Msk;
+    }
 
     /* Clear RX overrun interrupt flag */
     if(u32Mask & USPI_RXOV_INT_MASK)
+    {
         uspi->BUFSTS = USPI_BUFSTS_RXOVIF_Msk;
+    }
 
     /* Clear TX start interrupt flag */
     if(u32Mask & USPI_TXST_INT_MASK)
+    {
         uspi->PROTSTS = USPI_PROTSTS_TXSTIF_Msk;
+    }
 
     /* Clear TX end interrupt flag */
     if(u32Mask & USPI_TXEND_INT_MASK)
+    {
         uspi->PROTSTS = USPI_PROTSTS_TXENDIF_Msk;
+    }
 
     /* Clear RX start interrupt flag */
     if(u32Mask & USPI_RXST_INT_MASK)
+    {
         uspi->PROTSTS = USPI_PROTSTS_RXSTIF_Msk;
+    }
 
     /* Clear RX end interrupt flag */
     if(u32Mask & USPI_RXEND_INT_MASK)
+    {
         uspi->PROTSTS = USPI_PROTSTS_RXENDIF_Msk;
+    }
 }
 
 /**
@@ -464,33 +561,45 @@ void USPI_ClearIntFlag(USPI_T *uspi, uint32_t u32Mask)
   *           - \ref USPI_SSLINE_STS_MASK
   * @return Flags of selected sources.
   */
-uint32_t USPI_GetStatus(USPI_T *uspi, uint32_t u32Mask)
+uint32_t USPI_GetStatus(const USPI_T *uspi, uint32_t u32Mask)
 {
     uint32_t u32Flag = 0;
 
     /* Check busy status */
-    if((u32Mask & USPI_BUSY_MASK) && (uspi->PROTSTS & USPI_PROTSTS_BUSY_Msk))
+    if(((u32Mask & USPI_BUSY_MASK) != 0UL) && (uspi->PROTSTS & USPI_PROTSTS_BUSY_Msk))
+    {
         u32Flag |= USPI_BUSY_MASK;
+    }
 
     /* Check RX empty flag */
-    if((u32Mask & USPI_RX_EMPTY_MASK) && (uspi->BUFSTS & USPI_BUFSTS_RXEMPTY_Msk))
+    if(((u32Mask & USPI_RX_EMPTY_MASK) != 0UL) && (uspi->BUFSTS & USPI_BUFSTS_RXEMPTY_Msk))
+    {
         u32Flag |= USPI_RX_EMPTY_MASK;
+    }
 
     /* Check RX full flag */
-    if((u32Mask & USPI_RX_FULL_MASK) && (uspi->BUFSTS & USPI_BUFSTS_RXFULL_Msk))
+    if(((u32Mask & USPI_RX_FULL_MASK) != 0UL) && (uspi->BUFSTS & USPI_BUFSTS_RXFULL_Msk))
+    {
         u32Flag |= USPI_RX_FULL_MASK;
+    }
 
     /* Check TX empty flag */
-    if((u32Mask & USPI_TX_EMPTY_MASK) && (uspi->BUFSTS & USPI_BUFSTS_TXEMPTY_Msk))
+    if(((u32Mask & USPI_TX_EMPTY_MASK) != 0UL) && (uspi->BUFSTS & USPI_BUFSTS_TXEMPTY_Msk))
+    {
         u32Flag |= USPI_TX_EMPTY_MASK;
+    }
 
     /* Check TX full flag */
-    if((u32Mask & USPI_TX_FULL_MASK) && (uspi->BUFSTS & USPI_BUFSTS_TXFULL_Msk))
+    if(((u32Mask & USPI_TX_FULL_MASK) != 0UL) && (uspi->BUFSTS & USPI_BUFSTS_TXFULL_Msk))
+    {
         u32Flag |= USPI_TX_FULL_MASK;
+    }
 
     /* Check USCI_SPI_SS line status */
-    if((u32Mask & USPI_SSLINE_STS_MASK) && (uspi->PROTSTS & USPI_PROTSTS_SSLINE_Msk))
+    if(((u32Mask & USPI_SSLINE_STS_MASK) != 0UL) && (uspi->PROTSTS & USPI_PROTSTS_SSLINE_Msk))
+    {
         u32Flag |= USPI_SSLINE_STS_MASK;
+    }
 
     return u32Flag;
 }

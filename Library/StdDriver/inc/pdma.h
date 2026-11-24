@@ -207,7 +207,7 @@ extern "C"
  * @details     Clear the selected channel timeout interrupt status.
  * @note        This function is only supported in channel 0 and channel 1.
  */
-#define PDMA_CLR_TMOUT_FLAG(u32Ch) ((uint32_t)(PDMA->INTSTS = (1 << ((u32Ch) + 8))))
+#define PDMA_CLR_TMOUT_FLAG(u32Ch) ((uint32_t)(PDMA->INTSTS = (1UL << ((u32Ch) + 8))))
 
 /**
  * @brief       Check Channel Status
@@ -219,7 +219,7 @@ extern "C"
  *
  * @details     Check the selected channel is busy or not.
  */
-#define PDMA_IS_CH_BUSY(u32Ch) ((uint32_t)(PDMA->TRGSTS & (1 << (u32Ch)))? 1 : 0)
+#define PDMA_IS_CH_BUSY(u32Ch) ((uint32_t)(PDMA->TRGSTS & (1UL << (u32Ch)))? 1 : 0)
 
 /**
  * @brief       Set Source Address
@@ -278,7 +278,7 @@ extern "C"
  *
  * @details     This macro pause the selected channel.
  */
-#define PDMA_PAUSE(u32Ch) ((uint32_t)(PDMA->PAUSE = (1 << (u32Ch))))
+#define PDMA_PAUSE(u32Ch) ((uint32_t)(PDMA->PAUSE = (1UL << (u32Ch))))
 
 /**
  * @brief       Reset the channel
@@ -289,7 +289,7 @@ extern "C"
  *
  * @details     This macro reset the selected channel.
  */
-#define PDMA_RESET(u32Ch) ((uint32_t)(PDMA->RESET = (1 << (u32Ch))))
+#define PDMA_RESET(u32Ch) ((uint32_t)(PDMA->RESET = (1UL << (u32Ch))))
 
 /*---------------------------------------------------------------------------------------------------------*/
 /* Define PWM functions prototype                                                                          */

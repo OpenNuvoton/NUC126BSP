@@ -31,22 +31,22 @@ extern "C"
   @{
 */
 #define SC_INTERFACE_NUM            2                /*!< Smartcard interface numbers */
-#define SC_PIN_STATE_HIGH           1                /*!< Smartcard pin status high   */
-#define SC_PIN_STATE_LOW            0                /*!< Smartcard pin status low    */
-#define SC_PIN_STATE_IGNORE         0xFFFFFFFF       /*!< Ignore pin status           */
+#define SC_PIN_STATE_HIGH           1UL              /*!< Smartcard pin status high   */
+#define SC_PIN_STATE_LOW            0UL              /*!< Smartcard pin status low    */
+#define SC_PIN_STATE_IGNORE         0xFFFFFFFFUL     /*!< Ignore pin status           */
 #define SC_CLK_ON                   1                /*!< Smartcard clock on          */
 #define SC_CLK_OFF                  0                /*!< Smartcard clock off         */
 
-#define SC_TMR_MODE_0               (0ul << SC_TMRCTL0_OPMODE_Pos)     /*!< Timer Operation Mode 0, down count                                                      */
-#define SC_TMR_MODE_1               (1ul << SC_TMRCTL0_OPMODE_Pos)     /*!< Timer Operation Mode 1, down count, start after detect start bit                        */
-#define SC_TMR_MODE_2               (2ul << SC_TMRCTL0_OPMODE_Pos)     /*!< Timer Operation Mode 2, down count, start after receive start bit                       */
-#define SC_TMR_MODE_3               (3ul << SC_TMRCTL0_OPMODE_Pos)     /*!< Timer Operation Mode 3, down count, use for activation, only timer 0 support this mode  */
-#define SC_TMR_MODE_4               (4ul << SC_TMRCTL0_OPMODE_Pos)     /*!< Timer Operation Mode 4, down count with reload after timeout                            */
-#define SC_TMR_MODE_5               (5ul << SC_TMRCTL0_OPMODE_Pos)     /*!< Timer Operation Mode 5, down count, start after detect start bit, reload after timeout  */
-#define SC_TMR_MODE_6               (6ul << SC_TMRCTL0_OPMODE_Pos)     /*!< Timer Operation Mode 6, down count, start after receive start bit, reload after timeout */
-#define SC_TMR_MODE_7               (7ul << SC_TMRCTL0_OPMODE_Pos)     /*!< Timer Operation Mode 7, down count, start and reload after detect start bit             */
-#define SC_TMR_MODE_8               (8ul << SC_TMRCTL0_OPMODE_Pos)     /*!< Timer Operation Mode 8, up count                                                        */
-#define SC_TMR_MODE_F               (0xF << SC_TMRCTL0_OPMODE_Pos)     /*!< Timer Operation Mode 15, down count, reload after detect start bit                      */
+#define SC_TMR_MODE_0               (0UL << SC_TMRCTL0_OPMODE_Pos)     /*!< Timer Operation Mode 0, down count                                                      */
+#define SC_TMR_MODE_1               (1UL << SC_TMRCTL0_OPMODE_Pos)     /*!< Timer Operation Mode 1, down count, start after detect start bit                        */
+#define SC_TMR_MODE_2               (2UL << SC_TMRCTL0_OPMODE_Pos)     /*!< Timer Operation Mode 2, down count, start after receive start bit                       */
+#define SC_TMR_MODE_3               (3UL << SC_TMRCTL0_OPMODE_Pos)     /*!< Timer Operation Mode 3, down count, use for activation, only timer 0 support this mode  */
+#define SC_TMR_MODE_4               (4UL << SC_TMRCTL0_OPMODE_Pos)     /*!< Timer Operation Mode 4, down count with reload after timeout                            */
+#define SC_TMR_MODE_5               (5UL << SC_TMRCTL0_OPMODE_Pos)     /*!< Timer Operation Mode 5, down count, start after detect start bit, reload after timeout  */
+#define SC_TMR_MODE_6               (6UL << SC_TMRCTL0_OPMODE_Pos)     /*!< Timer Operation Mode 6, down count, start after receive start bit, reload after timeout */
+#define SC_TMR_MODE_7               (7UL << SC_TMRCTL0_OPMODE_Pos)     /*!< Timer Operation Mode 7, down count, start and reload after detect start bit             */
+#define SC_TMR_MODE_8               (8UL << SC_TMRCTL0_OPMODE_Pos)     /*!< Timer Operation Mode 8, up count                                                        */
+#define SC_TMR_MODE_F               (0xFUL << SC_TMRCTL0_OPMODE_Pos)     /*!< Timer Operation Mode 15, down count, reload after detect start bit                      */
 
 #define SC_TIMEOUT                  (SystemCoreClock)   /*!< SC time-out counter (1 second time-out) */
 
@@ -125,7 +125,7 @@ extern "C"
     do {\
             uint32_t u32TimeOutCnt = SC_TIMEOUT;\
             while((sc)->PINCTL & SC_PINCTL_SYNC_Msk)\
-                if(--u32TimeOutCnt == 0) break;\
+                if(--u32TimeOutCnt == 0UL) break;\
             if(u32State)\
                 (sc)->PINCTL |= SC_PINCTL_PWREN_Msk;\
             else\
@@ -150,7 +150,7 @@ extern "C"
     do {\
             uint32_t u32TimeOutCnt = SC_TIMEOUT;\
             while((sc)->PINCTL & SC_PINCTL_SYNC_Msk)\
-                if(--u32TimeOutCnt == 0) break;\
+                if(--u32TimeOutCnt == 0UL) break;\
             if(u32OnOff)\
                 (sc)->PINCTL |= SC_PINCTL_CLKKEEP_Msk;\
             else\
@@ -174,7 +174,7 @@ extern "C"
     do {\
             uint32_t u32TimeOutCnt = SC_TIMEOUT;\
             while((sc)->PINCTL & SC_PINCTL_SYNC_Msk)\
-                if(--u32TimeOutCnt == 0) break;\
+                if(--u32TimeOutCnt == 0UL) break;\
             if(u32State)\
                 (sc)->PINCTL |= SC_PINCTL_SCDATA_Msk;\
             else\
@@ -198,7 +198,7 @@ extern "C"
     do {\
             uint32_t u32TimeOutCnt = SC_TIMEOUT;\
             while((sc)->PINCTL & SC_PINCTL_SYNC_Msk)\
-                if(--u32TimeOutCnt == 0) break;\
+                if(--u32TimeOutCnt == 0UL) break;\
             if(u32State)\
                 (sc)->PINCTL |= SC_PINCTL_SCRST_Msk;\
             else\
@@ -259,15 +259,20 @@ __STATIC_INLINE void SC_SetTxRetry(SC_T *sc, uint32_t u32Count)
     uint32_t u32TimeOutCnt = SC_TIMEOUT;
 
     while((sc)->CTL & SC_CTL_SYNC_Msk)
-        if(--u32TimeOutCnt == 0) break;
+    {
+        if(--u32TimeOutCnt == 0UL)
+        {
+            break;
+        }
+    }
 
-    if(u32Count == 0)         // Disable Tx error retry
+    if(u32Count == 0UL)         // Disable Tx error retry
     {
         (sc)->CTL &= ~(SC_CTL_TXRTY_Msk | SC_CTL_TXRTYEN_Msk);
     }
     else
     {
-        (sc)->CTL = ((sc)->CTL & ~SC_CTL_TXRTY_Msk) | ((u32Count - 1) << SC_CTL_TXRTY_Pos) | SC_CTL_TXRTYEN_Msk;
+        (sc)->CTL = ((sc)->CTL & ~SC_CTL_TXRTY_Msk) | ((u32Count - 1UL) << SC_CTL_TXRTY_Pos) | SC_CTL_TXRTYEN_Msk;
     }
 }
 
@@ -287,30 +292,35 @@ __STATIC_INLINE void  SC_SetRxRetry(SC_T *sc, uint32_t u32Count)
     uint32_t u32TimeOutCnt = SC_TIMEOUT;
 
     while((sc)->CTL & SC_CTL_SYNC_Msk)
-        if(--u32TimeOutCnt == 0) break;
+    {
+        if(--u32TimeOutCnt == 0UL)
+        {
+            break;
+        }
+    }
 
-    if(u32Count == 0)         // Disable Rx error retry
+    if(u32Count == 0UL)         // Disable Rx error retry
     {
         (sc)->CTL &= ~(SC_CTL_RXRTY_Msk | SC_CTL_RXRTYEN_Msk);
     }
     else
     {
-        (sc)->CTL = ((sc)->CTL & ~SC_CTL_RXRTY_Msk) | ((u32Count - 1) << SC_CTL_RXRTY_Pos) | SC_CTL_RXRTYEN_Msk;
+        (sc)->CTL = ((sc)->CTL & ~SC_CTL_RXRTY_Msk) | ((u32Count - 1UL) << SC_CTL_RXRTY_Pos) | SC_CTL_RXRTYEN_Msk;
     }
 }
 
 
-uint32_t SC_IsCardInserted(SC_T *sc);
+uint32_t SC_IsCardInserted(const SC_T *sc);
 void SC_ClearFIFO(SC_T *sc);
 void SC_Close(SC_T *sc);
-void SC_Open(SC_T *sc, uint32_t u32CardDet, uint32_t u32PWR);
+void SC_Open(SC_T *sc, uint32_t u32CD, uint32_t u32PWR);
 void SC_ResetReader(SC_T *sc);
 void SC_SetBlockGuardTime(SC_T *sc, uint32_t u32BGT);
 void SC_SetCharGuardTime(SC_T *sc, uint32_t u32CGT);
 void SC_StopAllTimer(SC_T *sc);
-void SC_StartTimer(SC_T *sc, uint32_t u32TimerNum, uint32_t u32Mode, uint32_t u32ETUCount);
-void SC_StopTimer(SC_T *sc, uint32_t u32TimerNum);
-uint32_t SC_GetInterfaceClock(SC_T *sc);
+void SC_StartTimer(SC_T *sc, uint32_t u32TimerCh, uint32_t u32Mode, uint32_t u32ETUCount);
+void SC_StopTimer(SC_T *sc, uint32_t u32TimerCh);
+uint32_t SC_GetInterfaceClock(const SC_T *sc);
 
 /*@}*/ /* end of group SC_EXPORTED_FUNCTIONS */
 

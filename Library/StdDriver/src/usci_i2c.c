@@ -42,20 +42,24 @@ uint32_t UI2C_Open(UI2C_T *ui2c, uint32_t u32BusClock)
     uint32_t u32Pclk;
 
     if((ui2c == UI2C0) || (ui2c == UI2C2))
+    {
         u32Pclk = CLK_GetPCLK0Freq();
+    }
     else
+    {
         u32Pclk = CLK_GetPCLK1Freq();
+    }
 
-    u32ClkDiv = (uint32_t)((((((u32Pclk / 2) * 10) / (u32BusClock)) + 5) / 10) - 1); /* Compute proper divider for USCI_I2C clock */
+    u32ClkDiv = (uint32_t)((((((u32Pclk / 2UL) * 10UL) / (u32BusClock)) + 5UL) / 10UL) - 1UL); /* Compute proper divider for USCI_I2C clock */
 
     /* Enable USCI_I2C protocol */
     ui2c->CTL &= ~UI2C_CTL_FUNMODE_Msk;
-    ui2c->CTL = 4 << UI2C_CTL_FUNMODE_Pos;
+    ui2c->CTL = 4UL << UI2C_CTL_FUNMODE_Pos;
 
     /* Data format configuration */
     /* 8 bit data length */
     ui2c->LINECTL &= ~UI2C_LINECTL_DWIDTH_Msk;
-    ui2c->LINECTL |= 8 << UI2C_LINECTL_DWIDTH_Pos;
+    ui2c->LINECTL |= 8UL << UI2C_LINECTL_DWIDTH_Pos;
 
     /* MSB data format */
     ui2c->LINECTL &= ~UI2C_LINECTL_LSB_Msk;
@@ -65,7 +69,7 @@ uint32_t UI2C_Open(UI2C_T *ui2c, uint32_t u32BusClock)
     ui2c->BRGEN |= (u32ClkDiv << UI2C_BRGEN_CLKDIV_Pos);
     ui2c->PROTCTL |=  UI2C_PROTCTL_PROTEN_Msk;
 
-    return (u32Pclk / ((u32ClkDiv + 1) << 1));
+    return (u32Pclk / ((u32ClkDiv + 1UL) << 1));
 }
 
 /**
@@ -116,13 +120,21 @@ void UI2C_Trigger(UI2C_T *ui2c, uint8_t u8Start, uint8_t u8Stop, uint8_t u8Ptrg,
     uint32_t u32Val = ui2c->PROTCTL & ~(UI2C_PROTCTL_STA_Msk | UI2C_PROTCTL_STO_Msk | UI2C_PROTCTL_AA_Msk);
 
     if(u8Start)
+    {
         u32Reg |= UI2C_PROTCTL_STA_Msk;
+    }
     if(u8Stop)
+    {
         u32Reg |= UI2C_PROTCTL_STO_Msk;
+    }
     if(u8Ptrg)
+    {
         u32Reg |= UI2C_PROTCTL_PTRG_Msk;
+    }
     if(u8Ack)
+    {
         u32Reg |= UI2C_PROTCTL_AA_Msk;
+    }
 
     ui2c->PROTCTL = u32Val | u32Reg;
 }
@@ -150,31 +162,45 @@ void UI2C_DisableInt(UI2C_T *ui2c, uint32_t u32Mask)
 {
     /* Disable time-out interrupt flag */
     if((u32Mask & UI2C_TO_INT_MASK) == UI2C_TO_INT_MASK)
+    {
         ui2c->PROTIEN &= ~UI2C_PROTIEN_TOIEN_Msk;
+    }
 
     /* Disable start condition received interrupt flag */
     if((u32Mask & UI2C_STAR_INT_MASK) == UI2C_STAR_INT_MASK)
+    {
         ui2c->PROTIEN &= ~UI2C_PROTIEN_STARIEN_Msk;
+    }
 
     /* Disable stop condition received interrupt flag */
     if((u32Mask & UI2C_STOR_INT_MASK) == UI2C_STOR_INT_MASK)
+    {
         ui2c->PROTIEN &= ~UI2C_PROTIEN_STORIEN_Msk;
+    }
 
     /* Disable non-acknowledge interrupt flag */
     if((u32Mask & UI2C_NACK_INT_MASK) == UI2C_NACK_INT_MASK)
+    {
         ui2c->PROTIEN &= ~UI2C_PROTIEN_NACKIEN_Msk;
+    }
 
     /* Disable arbitration lost interrupt flag */
     if((u32Mask & UI2C_ARBLO_INT_MASK) == UI2C_ARBLO_INT_MASK)
+    {
         ui2c->PROTIEN &= ~UI2C_PROTIEN_ARBLOIEN_Msk;
+    }
 
     /* Disable error interrupt flag */
     if((u32Mask & UI2C_ERR_INT_MASK) == UI2C_ERR_INT_MASK)
+    {
         ui2c->PROTIEN &= ~UI2C_PROTIEN_ERRIEN_Msk;
+    }
 
     /* Disable acknowledge interrupt flag */
     if((u32Mask & UI2C_ACK_INT_MASK) == UI2C_ACK_INT_MASK)
+    {
         ui2c->PROTIEN &= ~UI2C_PROTIEN_ACKIEN_Msk;
+    }
 }
 
 /**
@@ -198,31 +224,45 @@ void UI2C_EnableInt(UI2C_T *ui2c, uint32_t u32Mask)
 {
     /* Enable time-out interrupt flag */
     if((u32Mask & UI2C_TO_INT_MASK) == UI2C_TO_INT_MASK)
+    {
         ui2c->PROTIEN |= UI2C_PROTIEN_TOIEN_Msk;
+    }
 
     /* Enable start condition received interrupt flag */
     if((u32Mask & UI2C_STAR_INT_MASK) == UI2C_STAR_INT_MASK)
+    {
         ui2c->PROTIEN |= UI2C_PROTIEN_STARIEN_Msk;
+    }
 
     /* Enable stop condition received interrupt flag */
     if((u32Mask & UI2C_STOR_INT_MASK) == UI2C_STOR_INT_MASK)
+    {
         ui2c->PROTIEN |= UI2C_PROTIEN_STORIEN_Msk;
+    }
 
     /* Enable non-acknowledge interrupt flag */
     if((u32Mask & UI2C_NACK_INT_MASK) == UI2C_NACK_INT_MASK)
+    {
         ui2c->PROTIEN |= UI2C_PROTIEN_NACKIEN_Msk;
+    }
 
     /* Enable arbitration lost interrupt flag */
     if((u32Mask & UI2C_ARBLO_INT_MASK) == UI2C_ARBLO_INT_MASK)
+    {
         ui2c->PROTIEN |= UI2C_PROTIEN_ARBLOIEN_Msk;
+    }
 
     /* Enable error interrupt flag */
     if((u32Mask & UI2C_ERR_INT_MASK) == UI2C_ERR_INT_MASK)
+    {
         ui2c->PROTIEN |= UI2C_PROTIEN_ERRIEN_Msk;
+    }
 
     /* Enable acknowledge interrupt flag */
     if((u32Mask & UI2C_ACK_INT_MASK) == UI2C_ACK_INT_MASK)
+    {
         ui2c->PROTIEN |= UI2C_PROTIEN_ACKIEN_Msk;
+    }
 }
 
 /**
@@ -234,19 +274,23 @@ void UI2C_EnableInt(UI2C_T *ui2c, uint32_t u32Mask)
  *
  *    @details      The function returns the actual USCI_I2C module bus clock.
  */
-uint32_t UI2C_GetBusClockFreq(UI2C_T *ui2c)
+uint32_t UI2C_GetBusClockFreq(const UI2C_T *ui2c)
 {
     uint32_t u32Divider;
     uint32_t u32Pclk;
 
     if((ui2c == UI2C0) || (ui2c == UI2C2))
+    {
         u32Pclk = CLK_GetPCLK0Freq();
+    }
     else
+    {
         u32Pclk = CLK_GetPCLK1Freq();
+    }
 
     u32Divider = (ui2c->BRGEN & UI2C_BRGEN_CLKDIV_Msk) >> UI2C_BRGEN_CLKDIV_Pos;
 
-    return (u32Pclk / ((u32Divider + 1) << 1));
+    return (u32Pclk / ((u32Divider + 1UL) << 1));
 }
 
 /**
@@ -265,17 +309,21 @@ uint32_t UI2C_SetBusClockFreq(UI2C_T *ui2c, uint32_t u32BusClock)
     uint32_t u32Pclk;
 
     if((ui2c == UI2C0) || (ui2c == UI2C2))
+    {
         u32Pclk = CLK_GetPCLK0Freq();
+    }
     else
+    {
         u32Pclk = CLK_GetPCLK1Freq();
+    }
 
-    u32ClkDiv = (uint32_t)((((((u32Pclk / 2) * 10) / (u32BusClock)) + 5) / 10) - 1); /* Compute proper divider for USCI_I2C clock */
+    u32ClkDiv = (uint32_t)((((((u32Pclk / 2UL) * 10UL) / (u32BusClock)) + 5UL) / 10UL) - 1UL); /* Compute proper divider for USCI_I2C clock */
 
     /* Set USCI_I2C bus clock */
     ui2c->BRGEN &= ~UI2C_BRGEN_CLKDIV_Msk;
     ui2c->BRGEN |= (u32ClkDiv << UI2C_BRGEN_CLKDIV_Pos);
 
-    return (u32Pclk / ((u32ClkDiv + 1) << 1));
+    return (u32Pclk / ((u32ClkDiv + 1UL) << 1));
 }
 
 /**
@@ -297,37 +345,51 @@ uint32_t UI2C_SetBusClockFreq(UI2C_T *ui2c, uint32_t u32BusClock)
  *
  *    @details      Use this function to get USCI_I2C interrupt flag when module occurs interrupt event.
  */
-uint32_t UI2C_GetIntFlag(UI2C_T *ui2c, uint32_t u32Mask)
+uint32_t UI2C_GetIntFlag(const UI2C_T *ui2c, uint32_t u32Mask)
 {
     uint32_t u32IntFlag = 0;
 
     /* Check Time-out Interrupt Flag */
-    if((u32Mask & UI2C_TO_INT_MASK) && (ui2c->PROTSTS & UI2C_PROTSTS_TOIF_Msk))
+    if(((u32Mask & UI2C_TO_INT_MASK) != 0UL) && ((ui2c->PROTSTS & UI2C_PROTSTS_TOIF_Msk) != 0UL))
+    {
         u32IntFlag |= UI2C_TO_INT_MASK;
+    }
 
     /* Check Start Condition Received Interrupt Flag */
-    if((u32Mask & UI2C_STAR_INT_MASK) && (ui2c->PROTSTS & UI2C_PROTSTS_STARIF_Msk))
+    if(((u32Mask & UI2C_STAR_INT_MASK) != 0UL) && ((ui2c->PROTSTS & UI2C_PROTSTS_STARIF_Msk) != 0UL))
+    {
         u32IntFlag |= UI2C_STAR_INT_MASK;
+    }
 
     /* Check Stop Condition Received Interrupt Flag */
-    if((u32Mask & UI2C_STOR_INT_MASK) && (ui2c->PROTSTS & UI2C_PROTSTS_STORIF_Msk))
+    if(((u32Mask & UI2C_STOR_INT_MASK) != 0UL) && ((ui2c->PROTSTS & UI2C_PROTSTS_STORIF_Msk) != 0UL))
+    {
         u32IntFlag |= UI2C_STOR_INT_MASK;
+    }
 
     /* Check Non-Acknowledge Interrupt Flag */
-    if((u32Mask & UI2C_NACK_INT_MASK) && (ui2c->PROTSTS & UI2C_PROTSTS_NACKIF_Msk))
+    if(((u32Mask & UI2C_NACK_INT_MASK) != 0UL) && ((ui2c->PROTSTS & UI2C_PROTSTS_NACKIF_Msk) != 0UL))
+    {
         u32IntFlag |= UI2C_NACK_INT_MASK;
+    }
 
     /* Check Arbitration Lost Interrupt Flag */
-    if((u32Mask & UI2C_ARBLO_INT_MASK) && (ui2c->PROTSTS & UI2C_PROTSTS_ARBLOIF_Msk))
+    if(((u32Mask & UI2C_ARBLO_INT_MASK) != 0UL) && ((ui2c->PROTSTS & UI2C_PROTSTS_ARBLOIF_Msk) != 0UL))
+    {
         u32IntFlag |= UI2C_ARBLO_INT_MASK;
+    }
 
     /* Check Error Interrupt Flag */
-    if((u32Mask & UI2C_ERR_INT_MASK) && (ui2c->PROTSTS & UI2C_PROTSTS_ERRIF_Msk))
+    if(((u32Mask & UI2C_ERR_INT_MASK) != 0UL) && ((ui2c->PROTSTS & UI2C_PROTSTS_ERRIF_Msk) != 0UL))
+    {
         u32IntFlag |= UI2C_ERR_INT_MASK;
+    }
 
     /* Check Acknowledge Interrupt Flag */
-    if((u32Mask & UI2C_ACK_INT_MASK) && (ui2c->PROTSTS & UI2C_PROTSTS_ACKIF_Msk))
+    if(((u32Mask & UI2C_ACK_INT_MASK) != 0UL) && ((ui2c->PROTSTS & UI2C_PROTSTS_ACKIF_Msk) != 0UL))
+    {
         u32IntFlag |= UI2C_ACK_INT_MASK;
+    }
 
     return u32IntFlag;
 }
@@ -353,32 +415,46 @@ uint32_t UI2C_GetIntFlag(UI2C_T *ui2c, uint32_t u32Mask)
 void UI2C_ClearIntFlag(UI2C_T *ui2c, uint32_t u32Mask)
 {
     /* Clear Time-out Interrupt Flag */
-    if(u32Mask & UI2C_TO_INT_MASK)
+    if((u32Mask & UI2C_TO_INT_MASK) != 0UL)
+    {
         ui2c->PROTSTS = UI2C_PROTSTS_TOIF_Msk;
+    }
 
     /* Clear Start Condition Received Interrupt Flag */
-    if(u32Mask & UI2C_STAR_INT_MASK)
+    if((u32Mask & UI2C_STAR_INT_MASK) != 0UL)
+    {
         ui2c->PROTSTS = UI2C_PROTSTS_STARIF_Msk;
+    }
 
     /* Clear Stop Condition Received Interrupt Flag */
-    if(u32Mask & UI2C_STOR_INT_MASK)
+    if((u32Mask & UI2C_STOR_INT_MASK) != 0UL)
+    {
         ui2c->PROTSTS = UI2C_PROTSTS_STORIF_Msk;
+    }
 
     /* Clear Non-Acknowledge Interrupt Flag */
-    if(u32Mask & UI2C_NACK_INT_MASK)
+    if((u32Mask & UI2C_NACK_INT_MASK) != 0UL)
+    {
         ui2c->PROTSTS = UI2C_PROTSTS_NACKIF_Msk;
+    }
 
     /* Clear Arbitration Lost Interrupt Flag */
-    if(u32Mask & UI2C_ARBLO_INT_MASK)
+    if((u32Mask & UI2C_ARBLO_INT_MASK) != 0UL)
+    {
         ui2c->PROTSTS = UI2C_PROTSTS_ARBLOIF_Msk;
+    }
 
     /* Clear Error Interrupt Flag */
-    if(u32Mask & UI2C_ERR_INT_MASK)
+    if((u32Mask & UI2C_ERR_INT_MASK) != 0UL)
+    {
         ui2c->PROTSTS = UI2C_PROTSTS_ERRIF_Msk;
+    }
 
     /* Clear Acknowledge Interrupt Flag */
-    if(u32Mask & UI2C_ACK_INT_MASK)
+    if((u32Mask & UI2C_ACK_INT_MASK) != 0UL)
+    {
         ui2c->PROTSTS = UI2C_PROTSTS_ACKIF_Msk;
+    }
 }
 
 /**
@@ -390,7 +466,7 @@ void UI2C_ClearIntFlag(UI2C_T *ui2c, uint32_t u32Mask)
  *
  *    @details      To read a byte data from USCI_I2C module receive data register.
  */
-uint32_t UI2C_GetData(UI2C_T *ui2c)
+uint32_t UI2C_GetData(const UI2C_T *ui2c)
 {
     return (ui2c->RXDAT);
 }
@@ -427,9 +503,13 @@ void UI2C_SetData(UI2C_T *ui2c, uint8_t u8Data)
 void UI2C_SetSlaveAddr(UI2C_T *ui2c, uint8_t u8SlaveNo, uint16_t u16SlaveAddr, uint8_t u8GCMode)
 {
     if(u8SlaveNo)
+    {
         ui2c->DEVADDR1  = u16SlaveAddr;
+    }
     else
+    {
         ui2c->DEVADDR0  = u16SlaveAddr;
+    }
 
     ui2c->PROTCTL  = (ui2c->PROTCTL & ~UI2C_PROTCTL_GCFUNC_Msk) | u8GCMode;
 }
@@ -449,9 +529,13 @@ void UI2C_SetSlaveAddr(UI2C_T *ui2c, uint8_t u8SlaveNo, uint16_t u16SlaveAddr, u
 void UI2C_SetSlaveAddrMask(UI2C_T *ui2c, uint8_t u8SlaveNo, uint16_t u16SlaveAddrMask)
 {
     if(u8SlaveNo)
+    {
         ui2c->ADDRMSK1  = u16SlaveAddrMask;
+    }
     else
+    {
         ui2c->ADDRMSK0  = u16SlaveAddrMask;
+    }
 }
 
 /**
@@ -534,20 +618,22 @@ void UI2C_DisableWakeup(UI2C_T *ui2c)
 uint8_t UI2C_WriteByte(UI2C_T *ui2c, uint8_t u8SlaveAddr, const uint8_t data)
 {
     enum UI2C_MASTER_EVENT m_Event;
-    uint8_t u8Xfering = 1, u8Err = 0, u8Ctrl = 0;
-    uint32_t u32TimeOutCount = 0U;
+    uint8_t u8Xfering = 1;
+    uint8_t u8Err = 0;
+    uint32_t u32Ctrl = 0UL;
 
     g_UI2C_i32ErrCode = 0;
     m_Event = MASTER_SEND_START;
     UI2C_SET_CONTROL_REG(ui2c, UI2C_CTL_STA);
-    while(u8Xfering && (u8Err == 0))
+    while((u8Xfering != 0U) && (u8Err == 0U))
     {
-        u32TimeOutCount = UI2C_TIMEOUT;
-        while((ui2c->PROTSTS & 0x3F00) == 0)
+        uint32_t u32TimeOutCount = UI2C_TIMEOUT;
+        while((ui2c->PROTSTS & 0x3F00UL) == 0UL)
         {
-            if(--u32TimeOutCount == 0)
+            if(--u32TimeOutCount == 0UL)
             {
                 g_UI2C_i32ErrCode = UI2C_ERR_TIMEOUT;
+                u8Err = 1U;
                 break;
             }
         }
@@ -556,9 +642,9 @@ uint8_t UI2C_WriteByte(UI2C_T *ui2c, uint8_t u8SlaveAddr, const uint8_t data)
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_STARIF_Msk);               /* Clear START INT Flag */
 
-            UI2C_SET_DATA(UI2C0, (u8SlaveAddr << 1) | 0x00);          /* Write SLA+W to Register TXDAT */
+            UI2C_SET_DATA(ui2c, ((uint32_t)u8SlaveAddr << 1));          /* Write SLA+W to Register TXDAT */
             m_Event = MASTER_SEND_ADDRESS;
-            u8Ctrl = UI2C_CTL_PTRG;
+            u32Ctrl = UI2C_CTL_PTRG;
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ACKIF_Msk) == UI2C_PROTSTS_ACKIF_Msk)
         {
@@ -568,19 +654,23 @@ uint8_t UI2C_WriteByte(UI2C_T *ui2c, uint8_t u8SlaveAddr, const uint8_t data)
             {
                 UI2C_SET_DATA(ui2c, data);   /* SLA+W has been transmitted and write ADDRESS to Register TXDAT */
                 m_Event = MASTER_SEND_DATA;
-                u8Ctrl = UI2C_CTL_PTRG;
+                u32Ctrl = UI2C_CTL_PTRG;
             }
             else if(m_Event == MASTER_SEND_DATA)
             {
                 m_Event = MASTER_STOP;
                 u8Xfering = 0;
-                u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;         /* Send STOP signal */
+                u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;         /* Send STOP signal */
+            }
+            else
+            {
+                /* Nothing to do */
             }
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_NACKIF_Msk) == UI2C_PROTSTS_NACKIF_Msk)
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_NACKIF_Msk);                  /* Clear NACK INT Flag */
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
             u8Err = 1;
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_STORIF_Msk) == UI2C_PROTSTS_STORIF_Msk)
@@ -591,10 +681,14 @@ uint8_t UI2C_WriteByte(UI2C_T *ui2c, uint8_t u8SlaveAddr, const uint8_t data)
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ARBLOIF_Msk) == UI2C_PROTSTS_ARBLOIF_Msk)
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_ARBLOIF_Msk);                 /* Clear Arbitration Lost INT Flag */
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
             u8Err = 1;
         }
-        UI2C_SET_CONTROL_REG(ui2c, u8Ctrl);        /* Write controlbit to UI2C_CTL register */
+        else
+        {
+            /* Nothing to do */
+        }
+        UI2C_SET_CONTROL_REG(ui2c, u32Ctrl);        /* Write controlbit to UI2C_CTL register */
     }
 
     return (u8Err | u8Xfering);                                  /* return (Success)/(Fail) status */
@@ -618,20 +712,23 @@ uint8_t UI2C_WriteByte(UI2C_T *ui2c, uint8_t u8SlaveAddr, const uint8_t data)
 uint32_t UI2C_WriteMultiBytes(UI2C_T *ui2c, uint8_t u8SlaveAddr, const uint8_t *data, uint32_t u32wLen)
 {
     enum UI2C_MASTER_EVENT m_Event;
-    uint8_t u8Xfering = 1, u8Err = 0, u8Ctrl = 0;
-    uint32_t u32txLen = 0, u32TimeOutCount = 0U;
+    uint8_t u8Xfering = 1;
+    uint8_t u8Err = 0;
+    uint32_t u32Ctrl = 0UL;
+    uint32_t u32txLen = 0;
 
     g_UI2C_i32ErrCode = 0;
     m_Event = MASTER_SEND_START;
     UI2C_SET_CONTROL_REG(ui2c, UI2C_CTL_STA);
-    while(u8Xfering && (u8Err == 0))
+    while((u8Xfering != 0U) && (u8Err == 0U))
     {
-        u32TimeOutCount = UI2C_TIMEOUT;
-        while((ui2c->PROTSTS & 0x3F00) == 0)
+        uint32_t u32TimeOutCount = UI2C_TIMEOUT;
+        while((ui2c->PROTSTS & 0x3F00UL) == 0UL)
         {
-            if(--u32TimeOutCount == 0)
+            if(--u32TimeOutCount == 0UL)
             {
                 g_UI2C_i32ErrCode = UI2C_ERR_TIMEOUT;
+                u8Err = 1U;
                 break;
             }
         }
@@ -640,9 +737,9 @@ uint32_t UI2C_WriteMultiBytes(UI2C_T *ui2c, uint8_t u8SlaveAddr, const uint8_t *
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_STARIF_Msk);                   /* Clear START INT Flag */
 
-            UI2C_SET_DATA(UI2C0, (u8SlaveAddr << 1) | 0x00);                         /* Write SLA+W to Register TXDAT */
+            UI2C_SET_DATA(ui2c, ((uint32_t)u8SlaveAddr << 1));                         /* Write SLA+W to Register TXDAT */
             m_Event = MASTER_SEND_ADDRESS;
-            u8Ctrl = UI2C_CTL_PTRG;
+            u32Ctrl = UI2C_CTL_PTRG;
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ACKIF_Msk) == UI2C_PROTSTS_ACKIF_Msk)
         {
@@ -650,29 +747,35 @@ uint32_t UI2C_WriteMultiBytes(UI2C_T *ui2c, uint8_t u8SlaveAddr, const uint8_t *
 
             if(m_Event == MASTER_SEND_ADDRESS)
             {
-                UI2C_SET_DATA(ui2c, data[u32txLen++]);        /* SLA+W has been transmitted and write ADDRESS to Register TXDAT */
+                UI2C_SET_DATA(ui2c, data[u32txLen]);        /* SLA+W has been transmitted and write ADDRESS to Register TXDAT */
+                u32txLen++;
                 m_Event = MASTER_SEND_DATA;
-                u8Ctrl = UI2C_CTL_PTRG;
+                u32Ctrl = UI2C_CTL_PTRG;
             }
             else if(m_Event == MASTER_SEND_DATA)
             {
                 if(u32txLen<u32wLen)
                 {
-                    UI2C_SET_DATA(ui2c, data[u32txLen++]);   /* SLA+W has been transmitted and write ADDRESS to Register TXDAT */
-                    u8Ctrl = UI2C_CTL_PTRG;
+                    UI2C_SET_DATA(ui2c, data[u32txLen]);   /* SLA+W has been transmitted and write ADDRESS to Register TXDAT */
+                    u32txLen++;
+                    u32Ctrl = UI2C_CTL_PTRG;
                 }
                 else
                 {
                     m_Event = MASTER_STOP;
                     u8Xfering = 0;
-                    u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;                          /* Send STOP signal */
+                    u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;                          /* Send STOP signal */
                 }
+            }
+            else
+            {
+                /* Nothing to do */
             }
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_NACKIF_Msk) == UI2C_PROTSTS_NACKIF_Msk)
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_NACKIF_Msk);                  /* Clear NACK INT Flag */
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
             u8Err = 1;
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_STORIF_Msk) == UI2C_PROTSTS_STORIF_Msk)
@@ -683,10 +786,14 @@ uint32_t UI2C_WriteMultiBytes(UI2C_T *ui2c, uint8_t u8SlaveAddr, const uint8_t *
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ARBLOIF_Msk) == UI2C_PROTSTS_ARBLOIF_Msk)
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_ARBLOIF_Msk);                 /* Clear Arbitration Lost INT Flag */
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
             u8Err = 1;
         }
-        UI2C_SET_CONTROL_REG(ui2c, u8Ctrl);                                         /* Write controlbit to UI2C_CTL register */
+        else
+        {
+            /* Nothing to do */
+        }
+        UI2C_SET_CONTROL_REG(ui2c, u32Ctrl);                                         /* Write controlbit to UI2C_CTL register */
     }
 
     return u32txLen;                                                                /* return (Success)/(Fail) status */
@@ -711,21 +818,24 @@ uint32_t UI2C_WriteMultiBytes(UI2C_T *ui2c, uint8_t u8SlaveAddr, const uint8_t *
 uint8_t UI2C_WriteByteOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u8DataAddr, const uint8_t data)
 {
     enum UI2C_MASTER_EVENT m_Event;
-    uint8_t u8Xfering = 1, u8Err = 0, u8Ctrl = 0;
-    uint32_t u32txLen = 0, u32TimeOutCount = 0U;
+    uint8_t u8Xfering = 1;
+    uint8_t u8Err = 0;
+    uint32_t u32Ctrl = 0UL;
+    uint32_t u32txLen = 0;
 
     g_UI2C_i32ErrCode = 0;
     m_Event = MASTER_SEND_START;
     UI2C_SET_CONTROL_REG(ui2c, UI2C_CTL_STA);
     /* Send START */
-    while(u8Xfering && (u8Err == 0))
+    while((u8Xfering != 0U) && (u8Err == 0U))
     {
-        u32TimeOutCount = UI2C_TIMEOUT;
-        while((ui2c->PROTSTS & 0x3F00) == 0)
+        uint32_t u32TimeOutCount = UI2C_TIMEOUT;
+        while((ui2c->PROTSTS & 0x3F00UL) == 0UL)
         {
-            if(--u32TimeOutCount == 0)
+            if(--u32TimeOutCount == 0UL)
             {
                 g_UI2C_i32ErrCode = UI2C_ERR_TIMEOUT;
+                u8Err = 1U;
                 break;
             }
         }
@@ -734,9 +844,9 @@ uint8_t UI2C_WriteByteOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u8DataAd
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_STARIF_Msk);               /* Clear START INT Flag */
 
-            UI2C_SET_DATA(UI2C0, (u8SlaveAddr << 1) | 0x00);                     /* Write SLA+W to Register TXDAT */
+            UI2C_SET_DATA(ui2c, ((uint32_t)u8SlaveAddr << 1));                     /* Write SLA+W to Register TXDAT */
             m_Event = MASTER_SEND_ADDRESS;
-            u8Ctrl = UI2C_CTL_PTRG;
+            u32Ctrl = UI2C_CTL_PTRG;
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ACKIF_Msk) == UI2C_PROTSTS_ACKIF_Msk)
         {
@@ -746,28 +856,32 @@ uint8_t UI2C_WriteByteOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u8DataAd
             {
                 UI2C_SET_DATA(ui2c, u8DataAddr);   /* SLA+W has been transmitted and write ADDRESS to Register TXDAT */
                 m_Event = MASTER_SEND_DATA;
-                u8Ctrl = UI2C_CTL_PTRG;
+                u32Ctrl = UI2C_CTL_PTRG;
             }
             else if(m_Event == MASTER_SEND_DATA)
             {
-                if(u32txLen < 1)
+                if(u32txLen < 1UL)
                 {
                     UI2C_SET_DATA(ui2c, data);   /* SLA+W has been transmitted and write ADDRESS to Register TXDAT */
                     u32txLen++;
-                    u8Ctrl = UI2C_CTL_PTRG;
+                    u32Ctrl = UI2C_CTL_PTRG;
                 }
                 else
                 {
                     m_Event = MASTER_STOP;
                     u8Xfering = 0;
-                    u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;                        /* Send STOP signal */
+                    u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;                        /* Send STOP signal */
                 }
+            }
+            else
+            {
+                /* Nothing to do */
             }
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_NACKIF_Msk) == UI2C_PROTSTS_NACKIF_Msk)
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_NACKIF_Msk);                /* Clear NACK INT Flag */
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
             u8Err = 1;
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_STORIF_Msk) == UI2C_PROTSTS_STORIF_Msk)
@@ -778,11 +892,15 @@ uint8_t UI2C_WriteByteOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u8DataAd
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ARBLOIF_Msk) == UI2C_PROTSTS_ARBLOIF_Msk)
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_ARBLOIF_Msk);               /* Clear Arbitration Lost INT Flag */
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
             u8Err = 1;
         }
+        else
+        {
+            /* Nothing to do */
+        }
 
-        UI2C_SET_CONTROL_REG(ui2c, u8Ctrl);                                       /* Write controlbit to UI2C_CTL register */
+        UI2C_SET_CONTROL_REG(ui2c, u32Ctrl);                                       /* Write controlbit to UI2C_CTL register */
     }
     return (u8Err | u8Xfering);                                                   /* return (Success)/(Fail) status */
 }
@@ -806,20 +924,23 @@ uint8_t UI2C_WriteByteOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u8DataAd
 uint32_t UI2C_WriteMultiBytesOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u8DataAddr, const uint8_t *data, uint32_t u32wLen)
 {
     enum UI2C_MASTER_EVENT m_Event;
-    uint8_t u8Xfering = 1, u8Err = 0, u8Ctrl = 0;
-    uint32_t u32txLen = 0, u32TimeOutCount = 0U;
+    uint8_t u8Xfering = 1;
+    uint8_t u8Err = 0;
+    uint32_t u32Ctrl = 0UL;
+    uint32_t u32txLen = 0;
 
     g_UI2C_i32ErrCode = 0;
     m_Event = MASTER_SEND_START;
     UI2C_SET_CONTROL_REG(ui2c, UI2C_CTL_STA);                                   /* Send START */
-    while(u8Xfering && (u8Err == 0))
+    while((u8Xfering != 0U) && (u8Err == 0U))
     {
-        u32TimeOutCount = UI2C_TIMEOUT;
-        while((ui2c->PROTSTS & 0x3F00) == 0)
+        uint32_t u32TimeOutCount = UI2C_TIMEOUT;
+        while((ui2c->PROTSTS & 0x3F00UL) == 0UL)
         {
-            if(--u32TimeOutCount == 0)
+            if(--u32TimeOutCount == 0UL)
             {
                 g_UI2C_i32ErrCode = UI2C_ERR_TIMEOUT;
+                u8Err = 1U;
                 break;
             }
         }
@@ -828,9 +949,9 @@ uint32_t UI2C_WriteMultiBytesOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_STARIF_Msk);              /* Clear START INT Flag */
 
-            UI2C_SET_DATA(UI2C0, (u8SlaveAddr << 1) | 0x00);                    /* Write SLA+W to Register TXDAT */
+            UI2C_SET_DATA(ui2c, ((uint32_t)u8SlaveAddr << 1));                    /* Write SLA+W to Register TXDAT */
             m_Event = MASTER_SEND_ADDRESS;
-            u8Ctrl = UI2C_CTL_PTRG;
+            u32Ctrl = UI2C_CTL_PTRG;
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ACKIF_Msk) == UI2C_PROTSTS_ACKIF_Msk)
         {
@@ -840,42 +961,51 @@ uint32_t UI2C_WriteMultiBytesOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u
             {
                 UI2C_SET_DATA(ui2c, u8DataAddr);                                /* SLA+W has been transmitted and write ADDRESS to Register TXDAT */
                 m_Event = MASTER_SEND_DATA;
-                u8Ctrl = UI2C_CTL_PTRG;
+                u32Ctrl = UI2C_CTL_PTRG;
             }
             else if(m_Event == MASTER_SEND_DATA)
             {
                 if(u32txLen<u32wLen)
                 {
-                    UI2C_SET_DATA(ui2c, data[u32txLen++]);                      /* SLA+W has been transmitted and write ADDRESS to Register TXDAT */
-                    u8Ctrl = UI2C_CTL_PTRG;
+                    UI2C_SET_DATA(ui2c, data[u32txLen]);                      /* SLA+W has been transmitted and write ADDRESS to Register TXDAT */
+                    u32txLen++;
+                    u32Ctrl = UI2C_CTL_PTRG;
                 }
                 else
                 {
                     m_Event = MASTER_STOP;
                     u8Xfering = 0;
-                    u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;         /* Send STOP signal */
+                    u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;         /* Send STOP signal */
                 }
+            }
+            else
+            {
+                /* Nothing to do */
             }
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_NACKIF_Msk) == UI2C_PROTSTS_NACKIF_Msk)
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_NACKIF_Msk);              /* Clear NACK INT Flag */
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
             u8Err = 1;
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_STORIF_Msk) == UI2C_PROTSTS_STORIF_Msk)
         {
-            UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_STORIF_Msk);              /* Clear STOP INT Flag */ 
+            UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_STORIF_Msk);              /* Clear STOP INT Flag */
             u8Xfering = 0;
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ARBLOIF_Msk) == UI2C_PROTSTS_ARBLOIF_Msk)
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_ARBLOIF_Msk);             /* Clear Arbitration Lost INT Flag */
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
             u8Err = 1;
         }
+        else
+        {
+            /* Nothing to do */
+        }
 
-        UI2C_SET_CONTROL_REG(ui2c, u8Ctrl);                                     /* Write controlbit to UI2C_CTL register */
+        UI2C_SET_CONTROL_REG(ui2c, u32Ctrl);                                     /* Write controlbit to UI2C_CTL register */
     }
 
     return u32txLen;                                                            /* Return bytes length that have been transmitted */
@@ -900,20 +1030,24 @@ uint32_t UI2C_WriteMultiBytesOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u
 uint8_t UI2C_WriteByteTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t u16DataAddr, const uint8_t data)
 {
     enum UI2C_MASTER_EVENT m_Event;
-    uint8_t u8Xfering = 1, u8Err = 0, u8Addr = 1, u8Ctrl = 0;
-    uint32_t u32txLen = 0, u32TimeOutCount = 0U;
+    uint8_t u8Xfering = 1;
+    uint8_t u8Err = 0;
+    uint8_t u8Addr = 1;
+    uint32_t u32Ctrl = 0UL;
+    uint32_t u32txLen = 0;
 
     g_UI2C_i32ErrCode = 0;
     m_Event = MASTER_SEND_START;
     UI2C_SET_CONTROL_REG(ui2c, UI2C_CTL_STA);                                      /* Send START */
-    while(u8Xfering && (u8Err == 0))
+    while((u8Xfering != 0U) && (u8Err == 0U))
     {
-        u32TimeOutCount = UI2C_TIMEOUT;
-        while((ui2c->PROTSTS & 0x3F00) == 0)
+        uint32_t u32TimeOutCount = UI2C_TIMEOUT;
+        while((ui2c->PROTSTS & 0x3F00UL) == 0UL)
         {
-            if(--u32TimeOutCount == 0)
+            if(--u32TimeOutCount == 0UL)
             {
                 g_UI2C_i32ErrCode = UI2C_ERR_TIMEOUT;
+                u8Err = 1U;
                 break;
             }
         }
@@ -922,9 +1056,9 @@ uint8_t UI2C_WriteByteTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t u16Dat
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_STARIF_Msk);                 /* Clear START INT Flag */
 
-            UI2C_SET_DATA(UI2C0, (u8SlaveAddr << 1) | 0x00);                       /* Write SLA+W to Register TXDAT */
+            UI2C_SET_DATA(ui2c, ((uint32_t)u8SlaveAddr << 1));                       /* Write SLA+W to Register TXDAT */
             m_Event = MASTER_SEND_ADDRESS;
-            u8Ctrl = UI2C_CTL_PTRG;
+            u32Ctrl = UI2C_CTL_PTRG;
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ACKIF_Msk) == UI2C_PROTSTS_ACKIF_Msk)
         {
@@ -932,35 +1066,39 @@ uint8_t UI2C_WriteByteTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t u16Dat
 
             if(m_Event == MASTER_SEND_ADDRESS)
             {
-                UI2C_SET_DATA(ui2c, (uint8_t)(u16DataAddr & 0xFF00) >> 8);         /* SLA+W has been transmitted and write ADDRESS to Register TXDAT */
+                UI2C_SET_DATA(ui2c, (uint8_t)(((uint32_t)u16DataAddr & 0xFF00UL) >> 8));         /* SLA+W has been transmitted and write ADDRESS to Register TXDAT */
                 m_Event = MASTER_SEND_DATA;
-                u8Ctrl = UI2C_CTL_PTRG;
+                u32Ctrl = UI2C_CTL_PTRG;
             }
             else if(m_Event == MASTER_SEND_DATA)
             {
-                if(u8Addr)
+                if(u8Addr != 0U)
                 {
-                    UI2C_SET_DATA(ui2c, (uint8_t)(u16DataAddr & 0xFF));            /* Write Lo byte address of register */
+                    UI2C_SET_DATA(ui2c, (uint8_t)((uint32_t)u16DataAddr & 0xFFUL));            /* Write Lo byte address of register */
                     u8Addr = 0;
                 }
-                else if((u32txLen < 1) && (u8Addr == 0))
+                else if(u32txLen < 1UL)
                 {
                     UI2C_SET_DATA(ui2c, data);   /* SLA+W has been transmitted and write ADDRESS to Register TXDAT */
                     u32txLen++;
-                    u8Ctrl = UI2C_CTL_PTRG;
+                    u32Ctrl = UI2C_CTL_PTRG;
                 }
                 else
                 {
                     m_Event = MASTER_STOP;
                     u8Xfering = 0;
-                    u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;                          /* Send STOP signal */
+                    u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;                          /* Send STOP signal */
                 }
+            }
+            else
+            {
+                /* Nothing to do */
             }
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_NACKIF_Msk) == UI2C_PROTSTS_NACKIF_Msk)
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_NACKIF_Msk);                  /* Clear NACK INT Flag */
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
             u8Err = 1;
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_STORIF_Msk) == UI2C_PROTSTS_STORIF_Msk)
@@ -971,11 +1109,15 @@ uint8_t UI2C_WriteByteTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t u16Dat
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ARBLOIF_Msk) == UI2C_PROTSTS_ARBLOIF_Msk)
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_ARBLOIF_Msk);                 /* Clear Arbitration Lost INT Flag */
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
             u8Err = 1;
         }
+        else
+        {
+            /* Nothing to do */
+        }
 
-        UI2C_SET_CONTROL_REG(ui2c, u8Ctrl);                                         /* Write controlbit to UI2C_CTL register */
+        UI2C_SET_CONTROL_REG(ui2c, u32Ctrl);                                         /* Write controlbit to UI2C_CTL register */
     }
 
     return (u8Err | u8Xfering);                                                     /* return (Success)/(Fail) status */
@@ -1000,20 +1142,24 @@ uint8_t UI2C_WriteByteTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t u16Dat
 uint32_t UI2C_WriteMultiBytesTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t u16DataAddr, const uint8_t *data, uint32_t u32wLen)
 {
     enum UI2C_MASTER_EVENT m_Event;
-    uint8_t u8Xfering = 1, u8Err = 0, u8Addr = 1, u8Ctrl = 0;
-    uint32_t u32txLen = 0, u32TimeOutCount = 0U;
+    uint8_t u8Xfering = 1;
+    uint8_t u8Err = 0;
+    uint8_t u8Addr = 1;
+    uint32_t u32Ctrl = 0UL;
+    uint32_t u32txLen = 0;
 
     g_UI2C_i32ErrCode = 0;
     m_Event = MASTER_SEND_START;
     UI2C_SET_CONTROL_REG(ui2c, UI2C_CTL_STA);                                       /* Send START */
-    while(u8Xfering && (u8Err == 0))
+    while((u8Xfering != 0U) && (u8Err == 0U))
     {
-        u32TimeOutCount = UI2C_TIMEOUT;
-        while((ui2c->PROTSTS & 0x3F00) == 0)
+        uint32_t u32TimeOutCount = UI2C_TIMEOUT;
+        while((ui2c->PROTSTS & 0x3F00UL) == 0UL)
         {
-            if(--u32TimeOutCount == 0)
+            if(--u32TimeOutCount == 0UL)
             {
                 g_UI2C_i32ErrCode = UI2C_ERR_TIMEOUT;
+                u8Err = 1U;
                 break;
             }
         }
@@ -1022,9 +1168,9 @@ uint32_t UI2C_WriteMultiBytesTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_STARIF_Msk);                  /* Clear START INT Flag */
 
-            UI2C_SET_DATA(UI2C0, (u8SlaveAddr << 1) | 0x00);                        /* Write SLA+W to Register TXDAT */
+            UI2C_SET_DATA(ui2c, ((uint32_t)u8SlaveAddr << 1));                        /* Write SLA+W to Register TXDAT */
             m_Event = MASTER_SEND_ADDRESS;
-            u8Ctrl = UI2C_CTL_PTRG;
+            u32Ctrl = UI2C_CTL_PTRG;
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ACKIF_Msk) == UI2C_PROTSTS_ACKIF_Msk)
         {
@@ -1032,34 +1178,39 @@ uint32_t UI2C_WriteMultiBytesTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t
 
             if(m_Event == MASTER_SEND_ADDRESS)
             {
-                UI2C_SET_DATA(ui2c, (uint8_t)(u16DataAddr & 0xFF00) >> 8);          /* SLA+W has been transmitted and write ADDRESS to Register TXDAT */
+                UI2C_SET_DATA(ui2c, (uint8_t)(((uint32_t)u16DataAddr & 0xFF00UL) >> 8));          /* SLA+W has been transmitted and write ADDRESS to Register TXDAT */
                 m_Event = MASTER_SEND_DATA;
-                u8Ctrl = UI2C_CTL_PTRG;
+                u32Ctrl = UI2C_CTL_PTRG;
             }
             else if(m_Event == MASTER_SEND_DATA)
             {
-                if(u8Addr)
+                if(u8Addr != 0U)
                 {
-                    UI2C_SET_DATA(ui2c, (uint8_t)(u16DataAddr & 0xFF));             /* Write Lo byte address of register */
+                    UI2C_SET_DATA(ui2c, (uint8_t)((uint32_t)u16DataAddr & 0xFFUL));             /* Write Lo byte address of register */
                     u8Addr = 0;
                 }
-                else if((u32txLen < u32wLen) && (u8Addr == 0))
+                else if(u32txLen < u32wLen)
                 {
-                    UI2C_SET_DATA(ui2c, data[u32txLen++]);   /* SLA+W has been transmitted and write ADDRESS to Register TXDAT */
-                    u8Ctrl = UI2C_CTL_PTRG;
+                    UI2C_SET_DATA(ui2c, data[u32txLen]);   /* SLA+W has been transmitted and write ADDRESS to Register TXDAT */
+                    u32txLen++;
+                    u32Ctrl = UI2C_CTL_PTRG;
                 }
                 else
                 {
                     m_Event = MASTER_STOP;
                     u8Xfering = 0;
-                    u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;                          /* Send STOP signal */
+                    u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;                          /* Send STOP signal */
                 }
+            }
+            else
+            {
+                /* Nothing to do */
             }
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_NACKIF_Msk) == UI2C_PROTSTS_NACKIF_Msk)
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_NACKIF_Msk);                  /* Clear NACK INT Flag */
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
             u8Err = 1;
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_STORIF_Msk) == UI2C_PROTSTS_STORIF_Msk)
@@ -1070,11 +1221,15 @@ uint32_t UI2C_WriteMultiBytesTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ARBLOIF_Msk) == UI2C_PROTSTS_ARBLOIF_Msk)
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_ARBLOIF_Msk);                 /* Clear Arbitration Lost INT Flag */
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
             u8Err = 1;
         }
+        else
+        {
+            /* Nothing to do */
+        }
 
-        UI2C_SET_CONTROL_REG(ui2c, u8Ctrl);                                         /* Write controlbit to UI2C_CTL register */
+        UI2C_SET_CONTROL_REG(ui2c, u32Ctrl);                                         /* Write controlbit to UI2C_CTL register */
     }
 
     return u32txLen;                                                                /* Return bytes length that have been transmitted */
@@ -1096,21 +1251,24 @@ uint32_t UI2C_WriteMultiBytesTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t
 uint8_t UI2C_ReadByte(UI2C_T *ui2c, uint8_t u8SlaveAddr)
 {
     enum UI2C_MASTER_EVENT m_Event;
-    uint8_t u8Xfering = 1, u8Err = 0, rdata = 0, u8Ctrl = 0;
-    uint32_t u32TimeOutCount = 0U;
+    uint8_t u8Xfering = 1;
+    uint8_t u8Err = 0;
+    uint8_t rdata = 0;
+    uint32_t u32Ctrl = 0UL;
 
     g_UI2C_i32ErrCode = 0;
     m_Event = MASTER_SEND_START;
     UI2C_SET_CONTROL_REG(ui2c, UI2C_CTL_STA);                                       /* Send START */
 
-    while(u8Xfering && (u8Err == 0))
+    while((u8Xfering != 0U) && (u8Err == 0U))
     {
-        u32TimeOutCount = UI2C_TIMEOUT;
-        while((ui2c->PROTSTS & 0x3F00) == 0)
+        uint32_t u32TimeOutCount = UI2C_TIMEOUT;
+        while((ui2c->PROTSTS & 0x3F00UL) == 0UL)
         {
-            if(--u32TimeOutCount == 0)
+            if(--u32TimeOutCount == 0UL)
             {
                 g_UI2C_i32ErrCode = UI2C_ERR_TIMEOUT;
+                u8Err = 1U;
                 break;
             }
         }
@@ -1119,9 +1277,9 @@ uint8_t UI2C_ReadByte(UI2C_T *ui2c, uint8_t u8SlaveAddr)
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_STARIF_Msk);                  /* Clear START INT Flag */
 
-            UI2C_SET_DATA(UI2C0, (u8SlaveAddr << 1) | 0x01);                        /* Write SLA+W to Register TXDAT */
+            UI2C_SET_DATA(ui2c, (((uint32_t)u8SlaveAddr << 1) | 0x01UL));                        /* Write SLA+W to Register TXDAT */
             m_Event = MASTER_SEND_ADDRESS;
-            u8Ctrl = UI2C_CTL_PTRG;
+            u32Ctrl = UI2C_CTL_PTRG;
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ACKIF_Msk) == UI2C_PROTSTS_ACKIF_Msk)
         {
@@ -1130,7 +1288,7 @@ uint8_t UI2C_ReadByte(UI2C_T *ui2c, uint8_t u8SlaveAddr)
             if(m_Event == MASTER_SEND_ADDRESS)
             {
                 m_Event = MASTER_READ_DATA;
-                u8Ctrl = UI2C_CTL_PTRG;
+                u32Ctrl = UI2C_CTL_PTRG;
             }
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_NACKIF_Msk) == UI2C_PROTSTS_NACKIF_Msk)
@@ -1146,7 +1304,7 @@ uint8_t UI2C_ReadByte(UI2C_T *ui2c, uint8_t u8SlaveAddr)
             {
                 u8Err = 1;
             }
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;                                  /* Send STOP signal */
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;                                  /* Send STOP signal */
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_STORIF_Msk) == UI2C_PROTSTS_STORIF_Msk)
         {
@@ -1156,14 +1314,20 @@ uint8_t UI2C_ReadByte(UI2C_T *ui2c, uint8_t u8SlaveAddr)
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ARBLOIF_Msk) == UI2C_PROTSTS_ARBLOIF_Msk)
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_ARBLOIF_Msk);                 /* Clear Arbitration Lost INT Flag */
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
             u8Err = 1;
         }
+        else
+        {
+            /* Nothing to do */
+        }
 
-        UI2C_SET_CONTROL_REG(ui2c, u8Ctrl);                                         /* Write controlbit to UI2C_CTL register */
+        UI2C_SET_CONTROL_REG(ui2c, u32Ctrl);                                         /* Write controlbit to UI2C_CTL register */
     }
     if(u8Err)
+    {
         rdata = 0;                                                                  /* If occurs error, return 0 */
+    }
 
     return rdata;                                                                   /* Return read data */
 }
@@ -1186,20 +1350,23 @@ uint8_t UI2C_ReadByte(UI2C_T *ui2c, uint8_t u8SlaveAddr)
 uint32_t UI2C_ReadMultiBytes(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t *rdata, uint32_t u32rLen)
 {
     enum UI2C_MASTER_EVENT m_Event;
-    uint8_t u8Xfering = 1, u8Err = 0, u8Ctrl = 0;
-    uint32_t u32rxLen = 0, u32TimeOutCount = 0U;
+    uint8_t u8Xfering = 1;
+    uint8_t u8Err = 0;
+    uint32_t u32Ctrl = 0UL;
+    uint32_t u32rxLen = 0;
 
     g_UI2C_i32ErrCode = 0;
     m_Event = MASTER_SEND_START;
     UI2C_SET_CONTROL_REG(ui2c, UI2C_CTL_STA);                      /* Send START */
 
-    while(u8Xfering && (u8Err == 0))
+    while((u8Xfering != 0U) && (u8Err == 0U))
     {
-        u32TimeOutCount = UI2C_TIMEOUT;
-        while((ui2c->PROTSTS & 0x3F00) == 0)
+        uint32_t u32TimeOutCount = UI2C_TIMEOUT;
+        while((ui2c->PROTSTS & 0x3F00UL) == 0UL)
         {
-            if(--u32TimeOutCount == 0)
+            if(--u32TimeOutCount == 0UL)
             {
+                u8Err = 1U;
                 g_UI2C_i32ErrCode = UI2C_ERR_TIMEOUT;
                 break;
             }
@@ -1209,9 +1376,9 @@ uint32_t UI2C_ReadMultiBytes(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t *rdata, 
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_STARIF_Msk);               /* Clear START INT Flag */
 
-            UI2C_SET_DATA(UI2C0, (u8SlaveAddr << 1) | 0x01);          /* Write SLA+W to Register TXDAT */
+            UI2C_SET_DATA(ui2c, (((uint32_t)u8SlaveAddr << 1) | 0x01UL));          /* Write SLA+W to Register TXDAT */
             m_Event = MASTER_SEND_ADDRESS;
-            u8Ctrl = UI2C_CTL_PTRG;
+            u32Ctrl = UI2C_CTL_PTRG;
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ACKIF_Msk) == UI2C_PROTSTS_ACKIF_Msk)
         {
@@ -1220,19 +1387,24 @@ uint32_t UI2C_ReadMultiBytes(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t *rdata, 
             if(m_Event == MASTER_SEND_ADDRESS)
             {
                 m_Event = MASTER_READ_DATA;
-                u8Ctrl = (UI2C_CTL_PTRG | UI2C_CTL_AA);
+                u32Ctrl = (UI2C_CTL_PTRG | UI2C_CTL_AA);
             }
             else if(m_Event == MASTER_READ_DATA)
             {
-                rdata[u32rxLen++] = (unsigned char) UI2C_GET_DATA(ui2c);    /* Receive Data */
-                if(u32rxLen<(u32rLen-1))
+                rdata[u32rxLen] = (uint8_t)UI2C_GET_DATA(ui2c);    /* Receive Data */
+                u32rxLen++;
+                if(u32rxLen < (u32rLen - 1UL))
                 {
-                    u8Ctrl = (UI2C_CTL_PTRG | UI2C_CTL_AA);                             /* Clear SI and set ACK */
+                    u32Ctrl = (UI2C_CTL_PTRG | UI2C_CTL_AA);                             /* Clear SI and set ACK */
                 }
                 else
                 {
-                    u8Ctrl = UI2C_CTL_PTRG;                                /* Clear SI */
+                    u32Ctrl = UI2C_CTL_PTRG;                                /* Clear SI */
                 }
+            }
+            else
+            {
+                /* Nothing to do */
             }
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_NACKIF_Msk) == UI2C_PROTSTS_NACKIF_Msk)
@@ -1242,14 +1414,15 @@ uint32_t UI2C_ReadMultiBytes(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t *rdata, 
             if(m_Event == MASTER_READ_DATA)
             {
                 m_Event = MASTER_STOP;
-                rdata[u32rxLen++] = (unsigned char) UI2C_GET_DATA(ui2c);    /* Receive Data */
+                rdata[u32rxLen] = (uint8_t)UI2C_GET_DATA(ui2c);    /* Receive Data */
+                u32rxLen++;
                 u8Xfering = 0;
             }
             else
             {
                 u8Err = 1;
             }
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;                                  /* Send STOP signal */
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;                                  /* Send STOP signal */
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_STORIF_Msk) == UI2C_PROTSTS_STORIF_Msk)
         {
@@ -1259,11 +1432,15 @@ uint32_t UI2C_ReadMultiBytes(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t *rdata, 
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ARBLOIF_Msk) == UI2C_PROTSTS_ARBLOIF_Msk)
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_ARBLOIF_Msk);                 /* Clear Arbitration Lost INT Flag */
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
             u8Err = 1;
         }
+        else
+        {
+            /* Nothing to do */
+        }
 
-        UI2C_SET_CONTROL_REG(ui2c, u8Ctrl);                          /* Write controlbit to UI2C_CTL register */
+        UI2C_SET_CONTROL_REG(ui2c, u32Ctrl);                          /* Write controlbit to UI2C_CTL register */
     }
 
     return u32rxLen;                                                  /* Return read data */
@@ -1286,20 +1463,23 @@ uint32_t UI2C_ReadMultiBytes(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t *rdata, 
 uint8_t UI2C_ReadByteOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u8DataAddr)
 {
     enum UI2C_MASTER_EVENT m_Event;
-    uint8_t u8Xfering = 1, u8Err = 0, rdata = 0, u8Ctrl = 0;
-    uint32_t u32TimeOutCount = 0U;
+    uint8_t u8Xfering = 1;
+    uint8_t u8Err = 0;
+    uint8_t rdata = 0;
+    uint32_t u32Ctrl = 0UL;
 
     g_UI2C_i32ErrCode = 0;
     m_Event = MASTER_SEND_START;
     UI2C_SET_CONTROL_REG(ui2c, UI2C_CTL_STA);                                    /* Send START */
 
-    while(u8Xfering && (u8Err == 0))
+    while((u8Xfering != 0U) && (u8Err == 0U))
     {
-        u32TimeOutCount = UI2C_TIMEOUT;
-        while((ui2c->PROTSTS & 0x3F00) == 0)
+        uint32_t u32TimeOutCount = UI2C_TIMEOUT;
+        while((ui2c->PROTSTS & 0x3F00UL) == 0UL)
         {
-            if(--u32TimeOutCount == 0)
+            if(--u32TimeOutCount == 0UL)
             {
+                u8Err = 1U;
                 g_UI2C_i32ErrCode = UI2C_ERR_TIMEOUT;
                 break;
             }
@@ -1310,15 +1490,19 @@ uint8_t UI2C_ReadByteOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u8DataAdd
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_STARIF_Msk);                   /* Clear START INT Flag */
             if(m_Event == MASTER_SEND_START)
             {
-                UI2C_SET_DATA(UI2C0, (u8SlaveAddr << 1) | 0x00);                     /* Write SLA+W to Register TXDAT */
+                UI2C_SET_DATA(ui2c, ((uint32_t)u8SlaveAddr << 1));                     /* Write SLA+W to Register TXDAT */
                 m_Event = MASTER_SEND_ADDRESS;
             }
             else if(m_Event == MASTER_SEND_REPEAT_START)
             {
-                UI2C_SET_DATA(UI2C0, (u8SlaveAddr << 1) | 0x01);                     /* Write SLA+R to Register TXDAT */
+                UI2C_SET_DATA(ui2c, (((uint32_t)u8SlaveAddr << 1) | 0x01UL));                     /* Write SLA+R to Register TXDAT */
                 m_Event = MASTER_SEND_H_RD_ADDRESS;
             }
-            u8Ctrl = UI2C_CTL_PTRG;
+            else
+            {
+                /* Nothing to do */
+            }
+            u32Ctrl = UI2C_CTL_PTRG;
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ACKIF_Msk) == UI2C_PROTSTS_ACKIF_Msk)
         {
@@ -1326,19 +1510,23 @@ uint8_t UI2C_ReadByteOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u8DataAdd
 
             if(m_Event == MASTER_SEND_ADDRESS)
             {
-                UI2C_SET_DATA(UI2C0, u8DataAddr);
+                UI2C_SET_DATA(ui2c, u8DataAddr);
                 m_Event = MASTER_SEND_DATA;
-                u8Ctrl = UI2C_CTL_PTRG;
+                u32Ctrl = UI2C_CTL_PTRG;
             }
             else if(m_Event == MASTER_SEND_DATA)
             {
                 m_Event = MASTER_SEND_REPEAT_START;
-                u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STA;
+                u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STA;
             }
             else if(m_Event == MASTER_SEND_H_RD_ADDRESS)
             {
                 m_Event = MASTER_READ_DATA;
-                u8Ctrl = UI2C_CTL_PTRG;
+                u32Ctrl = UI2C_CTL_PTRG;
+            }
+            else
+            {
+                /* Nothing to do */
             }
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_NACKIF_Msk) == UI2C_PROTSTS_NACKIF_Msk)
@@ -1354,7 +1542,7 @@ uint8_t UI2C_ReadByteOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u8DataAdd
             {
                 u8Err = 1;
             }
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;                                  /* Send STOP signal */
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;                                  /* Send STOP signal */
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_STORIF_Msk) == UI2C_PROTSTS_STORIF_Msk)
         {
@@ -1364,14 +1552,20 @@ uint8_t UI2C_ReadByteOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u8DataAdd
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ARBLOIF_Msk) == UI2C_PROTSTS_ARBLOIF_Msk)
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_ARBLOIF_Msk);                 /* Clear Arbitration Lost INT Flag */
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
             u8Err = 1;
         }
+        else
+        {
+            /* Nothing to do */
+        }
 
-        UI2C_SET_CONTROL_REG(ui2c, u8Ctrl);                                         /* Write controlbit to UI2C_CTL register */
+        UI2C_SET_CONTROL_REG(ui2c, u32Ctrl);                                         /* Write controlbit to UI2C_CTL register */
     }
     if(u8Err)
+    {
         rdata = 0;                                                                  /* If occurs error, return 0 */
+    }
 
     return rdata;                                                                   /* Return read data */
 }
@@ -1395,20 +1589,23 @@ uint8_t UI2C_ReadByteOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u8DataAdd
 uint32_t UI2C_ReadMultiBytesOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u8DataAddr, uint8_t *rdata, uint32_t u32rLen)
 {
     enum UI2C_MASTER_EVENT m_Event;
-    uint8_t u8Xfering = 1, u8Err = 0, u8Ctrl = 0;
-    uint32_t u32rxLen = 0, u32TimeOutCount = 0U;
+    uint8_t u8Xfering = 1;
+    uint8_t u8Err = 0;
+    uint32_t u32Ctrl = 0UL;
+    uint32_t u32rxLen = 0;
 
     g_UI2C_i32ErrCode = 0;
     m_Event = MASTER_SEND_START;
     UI2C_SET_CONTROL_REG(ui2c, UI2C_CTL_STA);                                      /* Send START */
 
-    while(u8Xfering && (u8Err == 0))
+    while((u8Xfering != 0U) && (u8Err == 0U))
     {
-        u32TimeOutCount = UI2C_TIMEOUT;
-        while((ui2c->PROTSTS & 0x3F00) == 0)
+        uint32_t u32TimeOutCount = UI2C_TIMEOUT;
+        while((ui2c->PROTSTS & 0x3F00UL) == 0UL)
         {
-            if(--u32TimeOutCount == 0)
+            if(--u32TimeOutCount == 0UL)
             {
+                u8Err = 1U;
                 g_UI2C_i32ErrCode = UI2C_ERR_TIMEOUT;
                 break;
             }
@@ -1419,15 +1616,19 @@ uint32_t UI2C_ReadMultiBytesOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u8
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_STARIF_Msk);                 /* Clear START INT Flag */
             if(m_Event == MASTER_SEND_START)
             {
-                UI2C_SET_DATA(UI2C0, (u8SlaveAddr << 1) | 0x00);                   /* Write SLA+W to Register TXDAT */
+                UI2C_SET_DATA(ui2c, ((uint32_t)u8SlaveAddr << 1));                   /* Write SLA+W to Register TXDAT */
                 m_Event = MASTER_SEND_ADDRESS;
             }
             else if(m_Event == MASTER_SEND_REPEAT_START)
             {
-                UI2C_SET_DATA(UI2C0, (u8SlaveAddr << 1) | 0x01);                   /* Write SLA+R to Register TXDAT */
+                UI2C_SET_DATA(ui2c, (((uint32_t)u8SlaveAddr << 1) | 0x01UL));                   /* Write SLA+R to Register TXDAT */
                 m_Event = MASTER_SEND_H_RD_ADDRESS;
             }
-            u8Ctrl = UI2C_CTL_PTRG;
+            else
+            {
+                /* Nothing to do */
+            }
+            u32Ctrl = UI2C_CTL_PTRG;
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ACKIF_Msk) == UI2C_PROTSTS_ACKIF_Msk)
         {
@@ -1435,27 +1636,36 @@ uint32_t UI2C_ReadMultiBytesOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u8
 
             if(m_Event == MASTER_SEND_ADDRESS)
             {
-                UI2C_SET_DATA(UI2C0, u8DataAddr);
+                UI2C_SET_DATA(ui2c, u8DataAddr);
                 m_Event = MASTER_SEND_DATA;
-                u8Ctrl = UI2C_CTL_PTRG;
+                u32Ctrl = UI2C_CTL_PTRG;
             }
             else if(m_Event == MASTER_SEND_DATA)
             {
                 m_Event = MASTER_SEND_REPEAT_START;
-                u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STA;
+                u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STA;
             }
             else if(m_Event == MASTER_SEND_H_RD_ADDRESS)
             {
                 m_Event = MASTER_READ_DATA;
-                u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_AA;
+                u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_AA;
             }
             else if(m_Event == MASTER_READ_DATA)
             {
-                rdata[u32rxLen++] = (unsigned char) UI2C_GET_DATA(ui2c);          /* Receive Data */
-                if(u32rxLen<(u32rLen-1))
-                    u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_AA;                         /* Clear SI and set ACK */
+                rdata[u32rxLen] = (uint8_t)UI2C_GET_DATA(ui2c);          /* Receive Data */
+                u32rxLen++;
+                if(u32rxLen < (u32rLen - 1UL))
+                {
+                    u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_AA;                         /* Clear SI and set ACK */
+                }
                 else
-                    u8Ctrl = UI2C_CTL_PTRG;                                       /* Clear SI */
+                {
+                    u32Ctrl = UI2C_CTL_PTRG;                                       /* Clear SI */
+                }
+            }
+            else
+            {
+                /* Nothing to do */
             }
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_NACKIF_Msk) == UI2C_PROTSTS_NACKIF_Msk)
@@ -1464,14 +1674,15 @@ uint32_t UI2C_ReadMultiBytesOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u8
             if(m_Event == MASTER_READ_DATA)
             {
                 m_Event = MASTER_STOP;
-                rdata[u32rxLen++] = (unsigned char) UI2C_GET_DATA(ui2c);          /* Receive Data */
+                rdata[u32rxLen] = (uint8_t)UI2C_GET_DATA(ui2c);          /* Receive Data */
+                u32rxLen++;
                 u8Xfering = 0;
             }
             else
             {
                 u8Err = 1;
             }
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;                                /* Send STOP signal */
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;                                /* Send STOP signal */
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_STORIF_Msk) == UI2C_PROTSTS_STORIF_Msk)
         {
@@ -1481,10 +1692,14 @@ uint32_t UI2C_ReadMultiBytesOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u8
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ARBLOIF_Msk) == UI2C_PROTSTS_ARBLOIF_Msk)
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_ARBLOIF_Msk);               /* Clear Arbitration Lost INT Flag */
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
             u8Err = 1;
         }
-        UI2C_SET_CONTROL_REG(ui2c, u8Ctrl);                                       /* Write controlbit to UI2C_CTL register */
+        else
+        {
+            /* Nothing to do */
+        }
+        UI2C_SET_CONTROL_REG(ui2c, u32Ctrl);                                       /* Write controlbit to UI2C_CTL register */
     }
 
     return u32rxLen;                                                              /* Return bytes length that have been received */
@@ -1507,20 +1722,24 @@ uint32_t UI2C_ReadMultiBytesOneReg(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint8_t u8
 uint8_t UI2C_ReadByteTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t u16DataAddr)
 {
     enum UI2C_MASTER_EVENT m_Event;
-    uint8_t u8Xfering = 1, u8Err = 0, rdata = 0, u8Addr = 1, u8Ctrl = 0;
-    uint32_t u32TimeOutCount = 0U;
+    uint8_t u8Xfering = 1;
+    uint8_t u8Err = 0;
+    uint8_t rdata = 0;
+    uint8_t u8Addr = 1;
+    uint32_t u32Ctrl = 0UL;
 
     g_UI2C_i32ErrCode = 0;
     m_Event = MASTER_SEND_START;
     UI2C_SET_CONTROL_REG(ui2c, UI2C_CTL_STA);                                    /* Send START */
 
-    while(u8Xfering && (u8Err == 0))
+    while((u8Xfering != 0U) && (u8Err == 0U))
     {
-        u32TimeOutCount = UI2C_TIMEOUT;
-        while((ui2c->PROTSTS & 0x3F00) == 0)
+        uint32_t u32TimeOutCount = UI2C_TIMEOUT;
+        while((ui2c->PROTSTS & 0x3F00UL) == 0UL)
         {
-            if(--u32TimeOutCount == 0)
+            if(--u32TimeOutCount == 0UL)
             {
+                u8Err = 1U;
                 g_UI2C_i32ErrCode = UI2C_ERR_TIMEOUT;
                 break;
             }
@@ -1531,15 +1750,19 @@ uint8_t UI2C_ReadByteTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t u16Data
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_STARIF_Msk);               /* Clear START INT Flag */
             if(m_Event == MASTER_SEND_START)
             {
-                UI2C_SET_DATA(UI2C0, (u8SlaveAddr << 1) | 0x00);                     /* Write SLA+W to Register TXDAT */
+                UI2C_SET_DATA(ui2c, ((uint32_t)u8SlaveAddr << 1));                     /* Write SLA+W to Register TXDAT */
                 m_Event = MASTER_SEND_ADDRESS;
             }
             else if(m_Event == MASTER_SEND_REPEAT_START)
             {
-                UI2C_SET_DATA(UI2C0, (u8SlaveAddr << 1) | 0x01);                     /* Write SLA+R to Register TXDAT */
+                UI2C_SET_DATA(ui2c, (((uint32_t)u8SlaveAddr << 1) | 0x01UL));                     /* Write SLA+R to Register TXDAT */
                 m_Event = MASTER_SEND_H_RD_ADDRESS;
             }
-            u8Ctrl = UI2C_CTL_PTRG;
+            else
+            {
+                /* Nothing to do */
+            }
+            u32Ctrl = UI2C_CTL_PTRG;
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ACKIF_Msk) == UI2C_PROTSTS_ACKIF_Msk)
         {
@@ -1547,28 +1770,32 @@ uint8_t UI2C_ReadByteTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t u16Data
 
             if(m_Event == MASTER_SEND_ADDRESS)
             {
-                UI2C_SET_DATA(UI2C0, (uint8_t)(u16DataAddr & 0xFF00) >> 8);
+                UI2C_SET_DATA(ui2c, (uint8_t)(((uint32_t)u16DataAddr & 0xFF00UL) >> 8));
                 m_Event = MASTER_SEND_DATA;
-                u8Ctrl = UI2C_CTL_PTRG;
+                u32Ctrl = UI2C_CTL_PTRG;
             }
             else if(m_Event == MASTER_SEND_DATA)
             {
-                if(u8Addr)
+                if(u8Addr != 0U)
                 {
-                    UI2C_SET_DATA(ui2c, (uint8_t)(u16DataAddr & 0xFF));       /* Write Lo byte address of register */
-                    u8Ctrl = UI2C_CTL_PTRG;
+                    UI2C_SET_DATA(ui2c, (uint8_t)((uint32_t)u16DataAddr & 0xFFUL));       /* Write Lo byte address of register */
+                    u32Ctrl = UI2C_CTL_PTRG;
                     u8Addr = 0;
                 }
                 else
                 {
                     m_Event = MASTER_SEND_REPEAT_START;
-                    u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STA;
+                    u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STA;
                 }
             }
             else if(m_Event == MASTER_SEND_H_RD_ADDRESS)
             {
                 m_Event = MASTER_READ_DATA;
-                u8Ctrl = UI2C_CTL_PTRG;
+                u32Ctrl = UI2C_CTL_PTRG;
+            }
+            else
+            {
+                /* Nothing to do */
             }
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_NACKIF_Msk) == UI2C_PROTSTS_NACKIF_Msk)
@@ -1584,7 +1811,7 @@ uint8_t UI2C_ReadByteTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t u16Data
             {
                 u8Err = 1;
             }
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;                                  /* Send STOP signal */
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;                                  /* Send STOP signal */
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_STORIF_Msk) == UI2C_PROTSTS_STORIF_Msk)
         {
@@ -1594,14 +1821,20 @@ uint8_t UI2C_ReadByteTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t u16Data
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ARBLOIF_Msk) == UI2C_PROTSTS_ARBLOIF_Msk)
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_ARBLOIF_Msk);                 /* Clear Arbitration Lost INT Flag */
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
             u8Err = 1;
         }
+        else
+        {
+            /* Nothing to do */
+        }
 
-        UI2C_SET_CONTROL_REG(ui2c, u8Ctrl);                                         /* Write controlbit to UI2C_CTL register */
+        UI2C_SET_CONTROL_REG(ui2c, u32Ctrl);                                         /* Write controlbit to UI2C_CTL register */
     }
     if(u8Err)
+    {
         rdata = 0;                                                                  /* If occurs error, return 0 */
+    }
 
     return rdata;                                                                   /* Return read data */
 }
@@ -1625,20 +1858,24 @@ uint8_t UI2C_ReadByteTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t u16Data
 uint32_t UI2C_ReadMultiBytesTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t u16DataAddr, uint8_t *rdata, uint32_t u32rLen)
 {
     enum UI2C_MASTER_EVENT m_Event;
-    uint8_t u8Xfering = 1, u8Err = 0, u8Addr = 1, u8Ctrl = 0;
-    uint32_t u32rxLen = 0, u32TimeOutCount = 0U;
+    uint8_t u8Xfering = 1;
+    uint8_t u8Err = 0;
+    uint8_t u8Addr = 1;
+    uint32_t u32Ctrl = 0UL;
+    uint32_t u32rxLen = 0;
 
     g_UI2C_i32ErrCode = 0;
     m_Event = MASTER_SEND_START;
     UI2C_SET_CONTROL_REG(ui2c, UI2C_CTL_STA);                                        /* Send START */
 
-    while(u8Xfering && (u8Err == 0))
+    while((u8Xfering != 0U) && (u8Err == 0U))
     {
-        u32TimeOutCount = UI2C_TIMEOUT;
-        while((ui2c->PROTSTS & 0x3F00) == 0)
+        uint32_t u32TimeOutCount = UI2C_TIMEOUT;
+        while((ui2c->PROTSTS & 0x3F00UL) == 0UL)
         {
-            if(--u32TimeOutCount == 0)
+            if(--u32TimeOutCount == 0UL)
             {
+                u8Err = 1U;
                 g_UI2C_i32ErrCode = UI2C_ERR_TIMEOUT;
                 break;
             }
@@ -1649,15 +1886,19 @@ uint32_t UI2C_ReadMultiBytesTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t 
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_STARIF_Msk);                   /* Clear START INT Flag */
             if(m_Event == MASTER_SEND_START)
             {
-                UI2C_SET_DATA(UI2C0, (u8SlaveAddr << 1) | 0x00);                     /* Write SLA+W to Register TXDAT */
+                UI2C_SET_DATA(ui2c, ((uint32_t)u8SlaveAddr << 1));                     /* Write SLA+W to Register TXDAT */
                 m_Event = MASTER_SEND_ADDRESS;
             }
             else if(m_Event == MASTER_SEND_REPEAT_START)
             {
-                UI2C_SET_DATA(UI2C0, (u8SlaveAddr << 1) | 0x01);                     /* Write SLA+R to Register TXDAT */
+                UI2C_SET_DATA(ui2c, (((uint32_t)u8SlaveAddr << 1) | 0x01UL));                     /* Write SLA+R to Register TXDAT */
                 m_Event = MASTER_SEND_H_RD_ADDRESS;
             }
-            u8Ctrl = UI2C_CTL_PTRG;
+            else
+            {
+                /* Nothing to do */
+            }
+            u32Ctrl = UI2C_CTL_PTRG;
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ACKIF_Msk) == UI2C_PROTSTS_ACKIF_Msk)
         {
@@ -1665,36 +1906,45 @@ uint32_t UI2C_ReadMultiBytesTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t 
 
             if(m_Event == MASTER_SEND_ADDRESS)
             {
-                UI2C_SET_DATA(UI2C0, (uint8_t)(u16DataAddr & 0xFF00) >> 8);
+                UI2C_SET_DATA(ui2c, (uint8_t)(((uint32_t)u16DataAddr & 0xFF00UL) >> 8));
                 m_Event = MASTER_SEND_DATA;
-                u8Ctrl = UI2C_CTL_PTRG;
+                u32Ctrl = UI2C_CTL_PTRG;
             }
             else if(m_Event == MASTER_SEND_DATA)
             {
-                if(u8Addr)
+                if(u8Addr != 0U)
                 {
-                    UI2C_SET_DATA(ui2c, (uint8_t)(u16DataAddr & 0xFF));              /* Write Lo byte address of register */
-                    u8Ctrl = UI2C_CTL_PTRG;
+                    UI2C_SET_DATA(ui2c, (uint8_t)((uint32_t)u16DataAddr & 0xFFUL));              /* Write Lo byte address of register */
+                    u32Ctrl = UI2C_CTL_PTRG;
                     u8Addr = 0;
                 }
                 else
                 {
                     m_Event = MASTER_SEND_REPEAT_START;
-                    u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STA;
+                    u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STA;
                 }
             }
             else if(m_Event == MASTER_SEND_H_RD_ADDRESS)
             {
                 m_Event = MASTER_READ_DATA;
-                u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_AA;
+                u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_AA;
             }
             else if(m_Event == MASTER_READ_DATA)
             {
-                rdata[u32rxLen++] = (unsigned char) UI2C_GET_DATA(ui2c);              /* Receive Data */
-                if(u32rxLen<(u32rLen-1))
-                    u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_AA;                             /* Clear SI and set ACK */
+                rdata[u32rxLen] = (uint8_t)UI2C_GET_DATA(ui2c);              /* Receive Data */
+                u32rxLen++;
+                if(u32rxLen < (u32rLen - 1UL))
+                {
+                    u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_AA;                             /* Clear SI and set ACK */
+                }
                 else
-                    u8Ctrl = UI2C_CTL_PTRG;                                           /* Clear SI */
+                {
+                    u32Ctrl = UI2C_CTL_PTRG;                                           /* Clear SI */
+                }
+            }
+            else
+            {
+                /* Nothing to do */
             }
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_NACKIF_Msk) == UI2C_PROTSTS_NACKIF_Msk)
@@ -1703,14 +1953,15 @@ uint32_t UI2C_ReadMultiBytesTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t 
             if(m_Event == MASTER_READ_DATA)
             {
                 m_Event = MASTER_STOP;
-                rdata[u32rxLen++] = (unsigned char) UI2C_GET_DATA(ui2c);              /* Receive Data */
+                rdata[u32rxLen] = (uint8_t)UI2C_GET_DATA(ui2c);              /* Receive Data */
+                u32rxLen++;
                 u8Xfering = 0;
             }
             else
             {
                 u8Err = 1;
             }
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;                                    /* Send STOP signal */
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;                                    /* Send STOP signal */
         }
         else if((ui2c->PROTSTS & UI2C_PROTSTS_STORIF_Msk) == UI2C_PROTSTS_STORIF_Msk)
         {
@@ -1720,11 +1971,15 @@ uint32_t UI2C_ReadMultiBytesTwoRegs(UI2C_T *ui2c, uint8_t u8SlaveAddr, uint16_t 
         else if((ui2c->PROTSTS & UI2C_PROTSTS_ARBLOIF_Msk) == UI2C_PROTSTS_ARBLOIF_Msk)
         {
             UI2C_CLR_PROT_INT_FLAG(ui2c, UI2C_PROTSTS_ARBLOIF_Msk);                   /* Clear Arbitration Lost INT Flag */
-            u8Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
+            u32Ctrl = UI2C_CTL_PTRG | UI2C_CTL_STO;
             u8Err = 1;
         }
+        else
+        {
+            /* Nothing to do */
+        }
 
-        UI2C_SET_CONTROL_REG(ui2c, u8Ctrl);                                           /* Write controlbit to UI2C_CTL register */
+        UI2C_SET_CONTROL_REG(ui2c, u32Ctrl);                                           /* Write controlbit to UI2C_CTL register */
     }
     return u32rxLen;                                                                  /* Return bytes length that have been received */
 }

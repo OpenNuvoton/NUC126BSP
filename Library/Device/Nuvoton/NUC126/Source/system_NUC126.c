@@ -21,9 +21,9 @@
   Clock Variable definitions
  *----------------------------------------------------------------------------*/
 uint32_t SystemCoreClock  = __HSI;              /*!< System Clock Frequency (Core Clock) */
-uint32_t CyclesPerUs      = (__HSI / 1000000);  /*!< Cycles per micro second             */
+uint32_t CyclesPerUs      = (__HSI / 1000000UL);  /*!< Cycles per micro second             */
 uint32_t PllClock         = __HSI;              /*!< PLL Output Clock Frequency          */
-const uint32_t gau32ClkSrcTbl[] = {__HXT, __LXT, __HSI, __LIRC, __HIRC48, 0UL, 0UL, __HIRC};
+const uint32_t gau32ClkSrcTbl[8] = {__HXT, __LXT, __HSI, __LIRC, __HIRC48, 0UL, 0UL, __HIRC};
 
 
 /**
@@ -38,7 +38,8 @@ const uint32_t gau32ClkSrcTbl[] = {__HXT, __LXT, __HSI, __LIRC, __HIRC48, 0UL, 0
  */
 void SystemCoreClockUpdate(void)
 {
-    uint32_t u32Freq, u32ClkSrc;
+    uint32_t u32Freq;
+    uint32_t u32ClkSrc;
     uint32_t u32HclkDiv;
 
     u32ClkSrc = CLK->CLKSEL0 & CLK_CLKSEL0_HCLKSEL_Msk;
@@ -57,12 +58,12 @@ void SystemCoreClockUpdate(void)
         u32Freq = PllClock;
     }
 
-    u32HclkDiv = (CLK->CLKDIV0 & CLK_CLKDIV0_HCLKDIV_Msk) + 1;
+    u32HclkDiv = (CLK->CLKDIV0 & CLK_CLKDIV0_HCLKDIV_Msk) + 1UL;
 
     /* Update System Core Clock */
     SystemCoreClock = u32Freq / u32HclkDiv;
 
-    CyclesPerUs = (SystemCoreClock + 500000) / 1000000;
+    CyclesPerUs = (SystemCoreClock + 500000UL) / 1000000UL;
 }
 
 
@@ -82,7 +83,7 @@ void SystemInit(void)
     uint32_t u32HclkSelect;
     int8_t i8IsPllEn;
 
-    PllClock = 0;
+    PllClock = 0UL;
     i8IsPllEn = 0;
     u32HclkSelect = CLK->CLKSEL0 & CLK_CLKSEL0_HCLKSEL_Msk;
     if(u32HclkSelect == CLK_CLKSEL0_HCLKSEL_HXT)
@@ -91,11 +92,14 @@ void SystemInit(void)
         CLK->PLLCTL = CLK_PLLCTL_72MHz_HXT;
 
         /* Waiting for PLL ready */
-        i32TimeoutCnt = (__HXT / 1000); /* Timeout is about 1ms */
-        while((CLK->STATUS & CLK_STATUS_PLLSTB_Msk) == 0)
+        i32TimeoutCnt = (int32_t)(__HXT / 1000UL); /* Timeout is about 1ms */
+        while((CLK->STATUS & CLK_STATUS_PLLSTB_Msk) == 0UL)
         {
-            if(i32TimeoutCnt-- <= 0)
+            if(i32TimeoutCnt <= 0)
+            {
                 break;
+            }
+            i32TimeoutCnt--;
         }
 
         i8IsPllEn = 1;
@@ -106,17 +110,20 @@ void SystemInit(void)
         CLK->PLLCTL = CLK_PLLCTL_72MHz_HIRC;
 
         /* Waiting for PLL ready */
-        i32TimeoutCnt = (__HIRC / 1000); /* Timeout is about 1ms */
-        while((CLK->STATUS & CLK_STATUS_PLLSTB_Msk) == 0)
+        i32TimeoutCnt = (int32_t)(__HIRC / 1000UL); /* Timeout is about 1ms */
+        while((CLK->STATUS & CLK_STATUS_PLLSTB_Msk) == 0UL)
         {
-            if(i32TimeoutCnt-- <= 0)
+            if(i32TimeoutCnt <= 0)
+            {
                 break;
+            }
+            i32TimeoutCnt--;
         }
 
         i8IsPllEn = 1;
     }
 
-    if(i8IsPllEn)
+    if(i8IsPllEn != 0)
     {
         /* Set PLL as HCLK clock source (HCLK_S is locked setting)*/
         SYS_UnlockReg();
@@ -126,7 +133,7 @@ void SystemInit(void)
 #endif
 }
 
-#if USE_ASSERT
+#if defined(USE_ASSERT) && (USE_ASSERT)
 
 /**
  * @brief      Assert Error Message
@@ -142,9 +149,9 @@ void SystemInit(void)
 void AssertError(uint8_t * file, uint32_t line)
 {
 
-    printf("[%s] line %d : wrong parameters.\r\n", file, line);
+    (void)printf("[%s] line %u : wrong parameters.\r\n", file, line);
 
     /* Infinite loop */
-    while(1) ;
+    while(1) {}
 }
 #endif

@@ -59,7 +59,7 @@ void WWDT_Open(uint32_t u32PreScale,
 {
     WWDT->CTL = u32PreScale |
                 (u32CmpValue << WWDT_CTL_CMPDAT_Pos) |
-                ((u32EnableInt == TRUE) ? WWDT_CTL_INTEN_Msk : 0) |
+                ((u32EnableInt == (uint32_t)TRUE) ? WWDT_CTL_INTEN_Msk : 0UL) |
                 WWDT_CTL_WWDTEN_Msk;
 }
 

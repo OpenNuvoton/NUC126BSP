@@ -115,9 +115,13 @@ void CLK_Idle(void)
 uint32_t CLK_GetHXTFreq(void)
 {
     if(CLK->PWRCTL & CLK_PWRCTL_HXTEN_Msk)
+    {
         return __HXT;
+    }
     else
+    {
         return 0;
+    }
 }
 
 /**
@@ -129,9 +133,13 @@ uint32_t CLK_GetHXTFreq(void)
 uint32_t CLK_GetLXTFreq(void)
 {
     if(CLK->PWRCTL & CLK_PWRCTL_LXTEN_Msk)
+    {
         return __LXT;
+    }
     else
+    {
         return 0;
+    }
 }
 
 /**
@@ -156,9 +164,13 @@ uint32_t CLK_GetPCLK0Freq(void)
 {
     SystemCoreClockUpdate();
     if(CLK->CLKSEL0 & CLK_CLKSEL0_PCLK0SEL_Msk)
+    {
         return SystemCoreClock >> 1;
+    }
     else
+    {
         return SystemCoreClock;
+    }
 }
 
 /**
@@ -171,9 +183,13 @@ uint32_t CLK_GetPCLK1Freq(void)
 {
     SystemCoreClockUpdate();
     if(CLK->CLKSEL0 & CLK_CLKSEL0_PCLK1SEL_Msk)
+    {
         return SystemCoreClock >> 1;
+    }
     else
+    {
         return SystemCoreClock;
+    }
 }
 
 /**
@@ -200,30 +216,37 @@ uint32_t CLK_GetCPUFreq(void)
 uint32_t CLK_SetCoreClock(uint32_t u32Hclk)
 {
     uint32_t u32HIRCSTB;
+    uint32_t u32HclkFreq = u32Hclk;
 
     /* Read HIRC clock source stable flag */
     u32HIRCSTB = CLK->STATUS & CLK_STATUS_HIRCSTB_Msk;
 
     /* The range of u32Hclk is 25 MHz ~ 72 MHz */
-    if(u32Hclk > FREQ_72MHZ)
-        u32Hclk = FREQ_72MHZ;
-    if(u32Hclk < FREQ_25MHZ)
-        u32Hclk = FREQ_25MHZ;
+    if(u32HclkFreq > FREQ_72MHZ)
+    {
+        u32HclkFreq = FREQ_72MHZ;
+    }
+    if(u32HclkFreq < FREQ_25MHZ)
+    {
+        u32HclkFreq = FREQ_25MHZ;
+    }
 
     /* Switch HCLK clock source to HIRC clock for safe */
     CLK->PWRCTL |= CLK_PWRCTL_HIRCEN_Msk;
-    CLK_WaitClockReady(CLK_STATUS_HIRCSTB_Msk);
+    (void)CLK_WaitClockReady(CLK_STATUS_HIRCSTB_Msk);
     CLK->CLKSEL0 |= CLK_CLKSEL0_HCLKSEL_Msk;
     CLK->CLKDIV0 &= (~CLK_CLKDIV0_HCLKDIV_Msk);
 
     /* Configure PLL setting if HXT clock is stable */
     if(CLK->STATUS & CLK_STATUS_HXTSTB_Msk)
-        u32Hclk = CLK_EnablePLL(CLK_PLLCTL_PLLSRC_HXT, (u32Hclk << 1));
+    {
+        u32HclkFreq = CLK_EnablePLL(CLK_PLLCTL_PLLSRC_HXT, (u32HclkFreq << 1));
+    }
 
     /* Configure PLL setting if HXT clock is not stable */
     else
     {
-        u32Hclk = CLK_EnablePLL(CLK_PLLCTL_PLLSRC_HIRC, (u32Hclk << 1));
+        u32HclkFreq = CLK_EnablePLL(CLK_PLLCTL_PLLSRC_HIRC, (u32HclkFreq << 1));
 
         /* Read HIRC clock source stable flag */
         u32HIRCSTB = CLK->STATUS & CLK_STATUS_HIRCSTB_Msk;
@@ -233,14 +256,16 @@ uint32_t CLK_SetCoreClock(uint32_t u32Hclk)
        Select HCLK clock source divider as 2
        and update system core clock
     */
-    CLK_SetHCLK(CLK_CLKSEL0_HCLKSEL_PLL, CLK_CLKDIV0_HCLK(2));
+    CLK_SetHCLK(CLK_CLKSEL0_HCLKSEL_PLL, CLK_CLKDIV0_HCLK(2UL));
 
     /* Disable HIRC if HIRC is disabled before setting core clock */
-    if(u32HIRCSTB == 0)
+    if(u32HIRCSTB == 0UL)
+    {
         CLK->PWRCTL &= ~CLK_PWRCTL_HIRCEN_Msk;
+    }
 
     /* Return actually HCLK frequency is PLL frequency divide 2 */
-    return u32Hclk >> 1;
+    return u32HclkFreq >> 1;
 }
 
 /**
@@ -267,7 +292,7 @@ void CLK_SetHCLK(uint32_t u32ClkSrc, uint32_t u32ClkDiv)
 
     /* Switch to HIRC for Safe. Avoid HCLK too high when applying new divider. */
     CLK->PWRCTL |= CLK_PWRCTL_HIRCEN_Msk;
-    CLK_WaitClockReady(CLK_STATUS_HIRCSTB_Msk);
+    (void)CLK_WaitClockReady(CLK_STATUS_HIRCSTB_Msk);
     CLK->CLKSEL0 = (CLK->CLKSEL0 & (~CLK_CLKSEL0_HCLKSEL_Msk)) | CLK_CLKSEL0_HCLKSEL_HIRC;
 
     /* Apply new Divider */
@@ -280,8 +305,10 @@ void CLK_SetHCLK(uint32_t u32ClkSrc, uint32_t u32ClkDiv)
     SystemCoreClockUpdate();
 
     /* Disable HIRC if HIRC is disabled before switching HCLK source */
-    if(u32HIRCSTB == 0)
+    if(u32HIRCSTB == 0UL)
+    {
         CLK->PWRCTL &= ~CLK_PWRCTL_HIRCEN_Msk;
+    }
 }
 /**
   * @brief      This function set selected module clock source and module clock divider
@@ -371,22 +398,22 @@ void CLK_SetHCLK(uint32_t u32ClkSrc, uint32_t u32ClkDiv)
   */
 void CLK_SetModuleClock(uint32_t u32ModuleIdx, uint32_t u32ClkSrc, uint32_t u32ClkDiv)
 {
-    uint32_t u32sel = 0, u32div = 0;
-    uint32_t u32SelTbl[4] = {0x0, 0x4, 0xC, 0x24};
-    uint32_t u32DivTbl[2] = {0x0, 0x20};
-
     if(MODULE_CLKDIV_Msk(u32ModuleIdx) != MODULE_NoMsk)
     {
+        const uint32_t u32DivTbl[2] = {0x0UL, 0x20UL};
+
         /* Get clock divider control register address */
-        u32div = (uint32_t)&CLK->CLKDIV0 + (u32DivTbl[MODULE_CLKDIV(u32ModuleIdx)]);
+        uint32_t u32div = (uint32_t)&CLK->CLKDIV0 + (u32DivTbl[MODULE_CLKDIV(u32ModuleIdx)]);
         /* Apply new divider */
         M32(u32div) = (M32(u32div) & (~(MODULE_CLKDIV_Msk(u32ModuleIdx) << MODULE_CLKDIV_Pos(u32ModuleIdx)))) | u32ClkDiv;
     }
 
     if(MODULE_CLKSEL_Msk(u32ModuleIdx) != MODULE_NoMsk)
     {
+        const uint32_t u32SelTbl[4] = {0x0UL, 0x4UL, 0xCUL, 0x24UL};
+
         /* Get clock select control register address */
-        u32sel = (uint32_t)&CLK->CLKSEL0 + (u32SelTbl[MODULE_CLKSEL(u32ModuleIdx)]);
+        uint32_t u32sel = (uint32_t)&CLK->CLKSEL0 + (u32SelTbl[MODULE_CLKSEL(u32ModuleIdx)]);
         /* Set new clock selection setting */
         M32(u32sel) = (M32(u32sel) & (~(MODULE_CLKSEL_Msk(u32ModuleIdx) << MODULE_CLKSEL_Pos(u32ModuleIdx)))) | u32ClkSrc;
     }
@@ -484,9 +511,9 @@ void CLK_DisableXtalRC(uint32_t u32ClkMask)
   */
 void CLK_EnableModuleClock(uint32_t u32ModuleIdx)
 {
-    uint32_t u32ClkTbl[3] = {0x0, 0x4, 0x2C};
+    const uint32_t u32ClkTbl[3] = {0x0UL, 0x4UL, 0x2CUL};
 
-    *(volatile uint32_t *)((uint32_t)&CLK->AHBCLK + (u32ClkTbl[MODULE_APBCLK(u32ModuleIdx)]))  |= 1 << MODULE_IP_EN_Pos(u32ModuleIdx);
+    *(volatile uint32_t *)((uint32_t)&CLK->AHBCLK + (u32ClkTbl[MODULE_APBCLK(u32ModuleIdx)]))  |= 1UL << MODULE_IP_EN_Pos(u32ModuleIdx);
 }
 
 /**
@@ -530,9 +557,9 @@ void CLK_EnableModuleClock(uint32_t u32ModuleIdx)
   */
 void CLK_DisableModuleClock(uint32_t u32ModuleIdx)
 {
-    uint32_t u32ClkTbl[3] = {0x0, 0x4, 0x2C};
+    const uint32_t u32ClkTbl[3] = {0x0UL, 0x4UL, 0x2CUL};
 
-    *(volatile uint32_t *)((uint32_t)&CLK->AHBCLK + (u32ClkTbl[MODULE_APBCLK(u32ModuleIdx)]))  &= ~(1 << MODULE_IP_EN_Pos(u32ModuleIdx));
+    *(volatile uint32_t *)((uint32_t)&CLK->AHBCLK + (u32ClkTbl[MODULE_APBCLK(u32ModuleIdx)]))  &= ~(1UL << MODULE_IP_EN_Pos(u32ModuleIdx));
 }
 
 
@@ -548,8 +575,16 @@ void CLK_DisableModuleClock(uint32_t u32ModuleIdx)
   */
 uint32_t CLK_EnablePLL(uint32_t u32PllClkSrc, uint32_t u32PllFreq)
 {
-    uint32_t u32PllSrcClk, u32NR, u32NF, u32NO, u32CLK_SRC;
-    uint32_t u32Tmp, u32Tmp2, u32Tmp3, u32Min, u32MinNF, u32MinNR;
+    uint32_t u32PllSrcClk;
+    uint32_t u32NR;
+    uint32_t u32NO;
+    uint32_t u32CLK_SRC;
+    uint32_t u32Min;
+    uint32_t u32MinNF;
+    uint32_t u32MinNR;
+    uint32_t u32TargetFreq;
+    uint32_t u32PllOut;
+    uint32_t u32Valid = 1UL;
 
     /* Disable PLL first to avoid unstable when setting PLL */
     CLK->PLLCTL |= CLK_PLLCTL_PD_Msk;
@@ -561,14 +596,14 @@ uint32_t CLK_EnablePLL(uint32_t u32PllClkSrc, uint32_t u32PllFreq)
         CLK->PWRCTL |= CLK_PWRCTL_HXTEN_Msk;
 
         /* Wait for HXT clock ready */
-        CLK_WaitClockReady(CLK_STATUS_HXTSTB_Msk);
+        (void)CLK_WaitClockReady(CLK_STATUS_HXTSTB_Msk);
 
         /* Select PLL source clock from HXT */
         u32CLK_SRC = CLK_PLLCTL_PLLSRC_HXT;
         u32PllSrcClk = __HXT;
 
         /* u32NR start from 2 */
-        u32NR = 2;
+        u32NR = 2UL;
     }
 
     /* PLL source clock is from HIRC */
@@ -578,89 +613,115 @@ uint32_t CLK_EnablePLL(uint32_t u32PllClkSrc, uint32_t u32PllFreq)
         CLK->PWRCTL |= CLK_PWRCTL_HIRCEN_Msk;
 
         /* Wait for HIRC clock ready */
-        CLK_WaitClockReady(CLK_STATUS_HIRCSTB_Msk);
+        (void)CLK_WaitClockReady(CLK_STATUS_HIRCSTB_Msk);
 
         /* Select PLL source clock from HIRC */
         u32CLK_SRC = CLK_PLLCTL_PLLSRC_HIRC;
         u32PllSrcClk = __HIRC;
 
         /* u32NR start from 4 when FIN = 22.1184MHz to avoid calculation overflow */
-        u32NR = 4;
+        u32NR = 4UL;
     }
 
     /* Select "NO" according to request frequency */
     if((u32PllFreq <= FREQ_200MHZ) && (u32PllFreq > FREQ_100MHZ))
     {
-        u32NO = 0;
+        u32NO = 0UL;
+        u32TargetFreq = u32PllFreq;
     }
     else if((u32PllFreq <= FREQ_100MHZ) && (u32PllFreq > FREQ_50MHZ))
     {
-        u32NO = 1;
-        u32PllFreq = u32PllFreq << 1;
+        u32NO = 1UL;
+        u32TargetFreq = u32PllFreq << 1;
     }
     else if((u32PllFreq <= FREQ_50MHZ) && (u32PllFreq >= FREQ_25MHZ))
     {
-        u32NO = 3;
-        u32PllFreq = u32PllFreq << 2;
+        u32NO = 3UL;
+        u32TargetFreq = u32PllFreq << 2;
     }
     else
     {
         /* Wrong frequency request. Just return default setting. */
-        goto lexit;
+        u32NO = 0UL;
+        u32TargetFreq = 0UL;
+        u32Valid = 0UL;
     }
 
     /* Find best solution */
-    u32Min = (uint32_t) - 1;
-    u32MinNR = 0;
-    u32MinNF = 0;
-    for(; u32NR <= 33; u32NR++)
+    u32Min = 0xFFFFFFFFUL;
+    u32MinNR = 0UL;
+    u32MinNF = 0UL;
+    if(u32Valid != 0UL)
     {
-        u32Tmp = u32PllSrcClk / u32NR;
-        if((u32Tmp > 1600000) && (u32Tmp < 16000000))
+        for(; u32NR <= 33UL; u32NR++)
         {
-            for(u32NF = 2; u32NF <= 513; u32NF++)
+            uint32_t u32Tmp = u32PllSrcClk / u32NR;
+            if((u32Tmp > 1600000UL) && (u32Tmp < 16000000UL))
             {
-                u32Tmp2 = u32Tmp * u32NF;
-                if((u32Tmp2 >= 100000000) && (u32Tmp2 <= 200000000))
-                {
-                    u32Tmp3 = (u32Tmp2 > u32PllFreq) ? u32Tmp2 - u32PllFreq : u32PllFreq - u32Tmp2;
-                    if(u32Tmp3 < u32Min)
-                    {
-                        u32Min = u32Tmp3;
-                        u32MinNR = u32NR;
-                        u32MinNF = u32NF;
+                uint32_t u32NF;
 
-                        /* Break when get good results */
-                        if(u32Min == 0)
-                            break;
+                for(u32NF = 2UL; u32NF <= 513UL; u32NF++)
+                {
+                    uint32_t u32Tmp2 = u32Tmp * u32NF;
+
+                    if((u32Tmp2 >= 100000000UL) && (u32Tmp2 <= 200000000UL))
+                    {
+                        uint32_t u32Tmp3 = (u32Tmp2 > u32TargetFreq) ? (u32Tmp2 - u32TargetFreq) : (u32TargetFreq - u32Tmp2);
+
+                        if(u32Tmp3 < u32Min)
+                        {
+                            u32Min = u32Tmp3;
+                            u32MinNR = u32NR;
+                            u32MinNF = u32NF;
+
+                            /* Break when get good results */
+                            if(u32Min == 0UL)
+                            {
+                                break;
+                            }
+                        }
                     }
                 }
             }
         }
+
+        /* No valid NR/NF combination found. Just return default setting. */
+        if(u32MinNR == 0UL)
+        {
+            u32Valid = 0UL;
+        }
     }
 
-    /* Enable and apply new PLL setting. */
-    CLK->PLLCTL = u32CLK_SRC | (u32NO << 14) | ((u32MinNR - 2) << 9) | (u32MinNF - 2);
+    if(u32Valid != 0UL)
+    {
+        /* Enable and apply new PLL setting. */
+        CLK->PLLCTL = u32CLK_SRC | (u32NO << 14) | ((u32MinNR - 2UL) << 9) | (u32MinNF - 2UL);
 
-    /* Wait for PLL clock stable */
-    CLK_WaitClockReady(CLK_STATUS_PLLSTB_Msk);
+        /* Wait for PLL clock stable */
+        (void)CLK_WaitClockReady(CLK_STATUS_PLLSTB_Msk);
 
-    /* Return actual PLL output clock frequency */
-    return u32PllSrcClk / ((u32NO + 1) * u32MinNR) * u32MinNF;
-
-lexit:
-
-    /* Apply default PLL setting and return */
-    if(u32PllClkSrc == CLK_PLLCTL_PLLSRC_HXT)
-        CLK->PLLCTL = CLK_PLLCTL_72MHz_HXT; /* 72MHz */
+        /* Return actual PLL output clock frequency */
+        u32PllOut = (u32PllSrcClk / ((u32NO + 1UL) * u32MinNR)) * u32MinNF;
+    }
     else
-        CLK->PLLCTL = CLK_PLLCTL_72MHz_HIRC; /* 71.8848MHz */
+    {
+        /* Apply default PLL setting and return */
+        if(u32PllClkSrc == CLK_PLLCTL_PLLSRC_HXT)
+        {
+            CLK->PLLCTL = CLK_PLLCTL_72MHz_HXT; /* 72MHz */
+        }
+        else
+        {
+            CLK->PLLCTL = CLK_PLLCTL_72MHz_HIRC; /* 71.8848MHz */
+        }
 
-    /* Wait for PLL clock stable */
-    CLK_WaitClockReady(CLK_STATUS_PLLSTB_Msk);
+        /* Wait for PLL clock stable */
+        (void)CLK_WaitClockReady(CLK_STATUS_PLLSTB_Msk);
 
-    return CLK_GetPLLClockFreq();
+        u32PllOut = CLK_GetPLLClockFreq();
+    }
 
+    return u32PllOut;
 }
 
 /**

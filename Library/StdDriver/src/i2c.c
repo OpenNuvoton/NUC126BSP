@@ -53,13 +53,13 @@ uint32_t I2C_Open(I2C_T *i2c, uint32_t u32BusClock)
         u32Pclk = CLK_GetPCLK0Freq();
     }
 
-    u32Div = (uint32_t)(((u32Pclk * 10) / (u32BusClock * 4) + 5) / 10 - 1); /* Compute proper divider for I2C clock */
+    u32Div = (uint32_t)(((((u32Pclk * 10UL) / (u32BusClock * 4UL)) + 5UL) / 10UL) - 1UL); /* Compute proper divider for I2C clock */
     i2c->CLKDIV = u32Div;
 
     /* Enable I2C */
     i2c->CTL |= I2C_CTL_I2CEN_Msk;
 
-    return (u32Pclk / ((u32Div + 1) << 2));
+    return (u32Pclk / ((u32Div + 1UL) << 2));
 }
 
 /**
@@ -85,6 +85,10 @@ void I2C_Close(I2C_T *i2c)
     {
         SYS->IPRST1 |= SYS_IPRST1_I2C1RST_Msk;
         SYS->IPRST1 &= ~SYS_IPRST1_I2C1RST_Msk;
+    }
+    else
+    {
+        /* Invalid I2C port, nothing to reset */
     }
 
     /* Disable I2C */
@@ -122,18 +126,26 @@ void I2C_ClearTimeoutFlag(I2C_T *i2c)
   */
 void I2C_Trigger(I2C_T *i2c, uint8_t u8Start, uint8_t u8Stop, uint8_t u8Si, uint8_t u8Ack)
 {
-    uint32_t u32Reg = 0;
+    uint32_t u32Reg = 0UL;
 
     if(u8Start)
+    {
         u32Reg |= I2C_CTL_STA;
+    }
     if(u8Stop)
+    {
         u32Reg |= I2C_CTL_STO;
+    }
     if(u8Si)
+    {
         u32Reg |= I2C_CTL_SI;
+    }
     if(u8Ack)
+    {
         u32Reg |= I2C_CTL_AA;
+    }
 
-    i2c->CTL = (i2c->CTL & ~0x3C) | u32Reg;
+    i2c->CTL = (i2c->CTL & ~0x3CUL) | u32Reg;
 }
 
 /**
@@ -175,7 +187,7 @@ void I2C_EnableInt(I2C_T *i2c)
  *
  * @details    To get the actual I2C Bus clock frequency.
  */
-uint32_t I2C_GetBusClockFreq(I2C_T *i2c)
+uint32_t I2C_GetBusClockFreq(const I2C_T *i2c)
 {
     uint32_t u32Divider;
     uint32_t u32Pclk;
@@ -191,7 +203,7 @@ uint32_t I2C_GetBusClockFreq(I2C_T *i2c)
 
     u32Divider = i2c->CLKDIV;
 
-    return (u32Pclk / ((u32Divider + 1) << 2));
+    return (u32Pclk / ((u32Divider + 1UL) << 2));
 }
 
 /**
@@ -218,10 +230,10 @@ uint32_t I2C_SetBusClockFreq(I2C_T *i2c, uint32_t u32BusClock)
         u32Pclk = CLK_GetPCLK0Freq();
     }
 
-    u32Div = (uint32_t)(((u32Pclk * 10) / (u32BusClock * 4) + 5) / 10 - 1); /* Compute proper divider for I2C clock */
+    u32Div = (uint32_t)(((((u32Pclk * 10UL) / (u32BusClock * 4UL)) + 5UL) / 10UL) - 1UL); /* Compute proper divider for I2C clock */
     i2c->CLKDIV = u32Div;
 
-    return (u32Pclk / ((u32Div + 1) << 2));
+    return (u32Pclk / ((u32Div + 1UL) << 2));
 }
 
 /**
@@ -233,7 +245,7 @@ uint32_t I2C_SetBusClockFreq(I2C_T *i2c, uint32_t u32BusClock)
  *
  * @details    To get I2C Bus interrupt flag.
  */
-uint32_t I2C_GetIntFlag(I2C_T *i2c)
+uint32_t I2C_GetIntFlag(const I2C_T *i2c)
 {
     return ((i2c->CTL & I2C_CTL_SI_Msk) == I2C_CTL_SI_Msk ? 1 : 0);
 }
@@ -247,7 +259,7 @@ uint32_t I2C_GetIntFlag(I2C_T *i2c)
  *
  * @details    To get I2C Bus Status Code.
  */
-uint32_t I2C_GetStatus(I2C_T *i2c)
+uint32_t I2C_GetStatus(const I2C_T *i2c)
 {
     return (i2c->STATUS);
 }
@@ -261,7 +273,7 @@ uint32_t I2C_GetStatus(I2C_T *i2c)
  *
  * @details    To read a bytes data from specify I2C port.
  */
-uint8_t I2C_GetData(I2C_T *i2c)
+uint8_t I2C_GetData(const I2C_T *i2c)
 {
     return (i2c->DAT);
 }
@@ -302,17 +314,17 @@ void I2C_SetSlaveAddr(I2C_T *i2c, uint8_t u8SlaveNo, uint8_t u8SlaveAddr, uint8_
     switch(u8SlaveNo)
     {
         case 1:
-            i2c->ADDR1  = (u8SlaveAddr << 1) | u8GCMode;
+            i2c->ADDR1  = ((uint32_t)u8SlaveAddr << 1) | (uint32_t)u8GCMode;
             break;
         case 2:
-            i2c->ADDR2  = (u8SlaveAddr << 1) | u8GCMode;
+            i2c->ADDR2  = ((uint32_t)u8SlaveAddr << 1) | (uint32_t)u8GCMode;
             break;
         case 3:
-            i2c->ADDR3  = (u8SlaveAddr << 1) | u8GCMode;
+            i2c->ADDR3  = ((uint32_t)u8SlaveAddr << 1) | (uint32_t)u8GCMode;
             break;
         case 0:
         default:
-            i2c->ADDR0  = (u8SlaveAddr << 1) | u8GCMode;
+            i2c->ADDR0  = ((uint32_t)u8SlaveAddr << 1) | (uint32_t)u8GCMode;
             break;
     }
 }
@@ -334,17 +346,17 @@ void I2C_SetSlaveAddrMask(I2C_T *i2c, uint8_t u8SlaveNo, uint8_t u8SlaveAddrMask
     switch(u8SlaveNo)
     {
         case 1:
-            i2c->ADDRMSK1  = u8SlaveAddrMask << 1;
+            i2c->ADDRMSK1  = (uint32_t)u8SlaveAddrMask << 1;
             break;
         case 2:
-            i2c->ADDRMSK2  = u8SlaveAddrMask << 1;
+            i2c->ADDRMSK2  = (uint32_t)u8SlaveAddrMask << 1;
             break;
         case 3:
-            i2c->ADDRMSK3  = u8SlaveAddrMask << 1;
+            i2c->ADDRMSK3  = (uint32_t)u8SlaveAddrMask << 1;
             break;
         case 0:
         default:
-            i2c->ADDRMSK0  = u8SlaveAddrMask << 1;
+            i2c->ADDRMSK0  = (uint32_t)u8SlaveAddrMask << 1;
             break;
     }
 }
@@ -364,9 +376,13 @@ void I2C_SetSlaveAddrMask(I2C_T *i2c, uint8_t u8SlaveNo, uint8_t u8SlaveAddrMask
 void I2C_EnableTimeout(I2C_T *i2c, uint8_t u8LongTimeout)
 {
     if(u8LongTimeout)
+    {
         i2c->TOCTL |= I2C_TOCTL_TOCDIV4_Msk;
+    }
     else
+    {
         i2c->TOCTL &= ~I2C_TOCTL_TOCDIV4_Msk;
+    }
 
     i2c->TOCTL |= I2C_TOCTL_TOCEN_Msk;
 }
@@ -464,8 +480,11 @@ uint8_t I2C_WriteByte(I2C_T *i2c, uint8_t u8SlaveAddr, const uint8_t data)
 
 uint32_t I2C_WriteMultiBytes(I2C_T *i2c, uint8_t u8SlaveAddr, const uint8_t *data, uint32_t u32wLen)
 {
-    uint8_t u8Xfering = 1u, u8Err = 0u, u8Ctrl = 0u;
-    uint32_t u32txLen = 0u, u32TimeOutCount = 0u;
+    uint8_t u8Xfering = 1u;
+    uint8_t u8Err = 0u;
+    uint32_t u32Ctrl = 0UL;
+    uint32_t u32txLen = 0u;
+    uint32_t u32TimeOutCount = 0u;
 
     g_I2C_i32ErrCode = 0;
 
@@ -475,7 +494,7 @@ uint32_t I2C_WriteMultiBytes(I2C_T *i2c, uint8_t u8SlaveAddr, const uint8_t *dat
         u32TimeOutCount = I2C_TIMEOUT;
         I2C_WAIT_READY(i2c)
         {
-            if(--u32TimeOutCount == 0)
+            if(--u32TimeOutCount == 0UL)
             {
                 g_I2C_i32ErrCode = I2C_ERR_TIMEOUT;
                 u8Err = 1u;
@@ -486,42 +505,43 @@ uint32_t I2C_WriteMultiBytes(I2C_T *i2c, uint8_t u8SlaveAddr, const uint8_t *dat
         switch(I2C_GET_STATUS(i2c))
         {
             case 0x08u:
-                I2C_SET_DATA(i2c, (uint8_t)((u8SlaveAddr << 1u) | 0x00u));  /* Write SLA+W to Register I2CDAT */
-                u8Ctrl = I2C_CTL_SI;                                        /* Clear SI */
+                I2C_SET_DATA(i2c, (uint8_t)(u8SlaveAddr << 1u));  /* Write SLA+W to Register I2CDAT */
+                u32Ctrl = I2C_CTL_SI;                                        /* Clear SI */
                 break;
 
             case 0x18u:                                                     /* Slave Address ACK */
             case 0x28u:
                 if (u32txLen < u32wLen)
                 {
-                    I2C_SET_DATA(i2c, data[u32txLen++]);                    /* Write Data to I2CDAT */
+                    I2C_SET_DATA(i2c, data[u32txLen]);                    /* Write Data to I2CDAT */
+                    u32txLen++;
                 }
                 else
                 {
-                    u8Ctrl = I2C_CTL_STO_SI;                                /* Clear SI and send STOP */
+                    u32Ctrl = I2C_CTL_STO_SI;                                /* Clear SI and send STOP */
                     u8Xfering = 0u;
                 }
                 break;
 
             case 0x20u:                                                     /* Slave Address NACK */
             case 0x30u:                                                     /* Master transmit data NACK */
-                u8Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
+                u32Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
                 u8Err = 1u;
                 break;
 
             case 0x38u:                                                     /* Arbitration Lost */
             default:                                                        /* Unknow status */
-                u8Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
+                u32Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
                 u8Err = 1u;
                 break;
         }
-        I2C_SET_CONTROL_REG(i2c, u8Ctrl);                                   /* Write controlbit to I2C_CTL register */
+        I2C_SET_CONTROL_REG(i2c, u32Ctrl);                                   /* Write controlbit to I2C_CTL register */
     }
 
     u32TimeOutCount = I2C_TIMEOUT;
     while ((i2c)->CTL & I2C_CTL_STO_Msk)
     {
-        if(--u32TimeOutCount == 0)
+        if(--u32TimeOutCount == 0UL)
         {
             g_I2C_i32ErrCode = I2C_ERR_TIMEOUT;
             break;
@@ -582,8 +602,11 @@ uint8_t I2C_WriteByteOneReg(I2C_T *i2c, uint8_t u8SlaveAddr, uint8_t u8DataAddr,
 
 uint32_t I2C_WriteMultiBytesOneReg(I2C_T *i2c, uint8_t u8SlaveAddr, uint8_t u8DataAddr, const uint8_t *data, uint32_t u32wLen)
 {
-    uint8_t u8Xfering = 1u, u8Err = 0u, u8Ctrl = 0u;
-    uint32_t u32txLen = 0u, u32TimeOutCount = 0u;
+    uint8_t u8Xfering = 1u;
+    uint8_t u8Err = 0u;
+    uint32_t u32Ctrl = 0UL;
+    uint32_t u32txLen = 0u;
+    uint32_t u32TimeOutCount = 0u;
 
     g_I2C_i32ErrCode = 0;
 
@@ -593,7 +616,7 @@ uint32_t I2C_WriteMultiBytesOneReg(I2C_T *i2c, uint8_t u8SlaveAddr, uint8_t u8Da
         u32TimeOutCount = I2C_TIMEOUT;
         I2C_WAIT_READY(i2c)
         {
-            if(--u32TimeOutCount == 0)
+            if(--u32TimeOutCount == 0UL)
             {
                 g_I2C_i32ErrCode = I2C_ERR_TIMEOUT;
                 u8Err = 1u;
@@ -604,8 +627,8 @@ uint32_t I2C_WriteMultiBytesOneReg(I2C_T *i2c, uint8_t u8SlaveAddr, uint8_t u8Da
         switch(I2C_GET_STATUS(i2c))
         {
             case 0x08u:
-                I2C_SET_DATA(i2c, (uint8_t)((u8SlaveAddr << 1u) | 0x00u));  /* Write SLA+W to Register I2CDAT */
-                u8Ctrl = I2C_CTL_SI;
+                I2C_SET_DATA(i2c, (uint8_t)(u8SlaveAddr << 1u));  /* Write SLA+W to Register I2CDAT */
+                u32Ctrl = I2C_CTL_SI;
                 break;
 
             case 0x18u:                                                     /* Slave Address ACK */
@@ -614,35 +637,36 @@ uint32_t I2C_WriteMultiBytesOneReg(I2C_T *i2c, uint8_t u8SlaveAddr, uint8_t u8Da
 
             case 0x20u:                                                     /* Slave Address NACK */
             case 0x30u:                                                     /* Master transmit data NACK */
-                u8Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
+                u32Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
                 u8Err = 1u;
                 break;
 
             case 0x28u:
                 if (u32txLen < u32wLen)
                 {
-                    I2C_SET_DATA(i2c, data[u32txLen++]);
+                    I2C_SET_DATA(i2c, data[u32txLen]);
+                    u32txLen++;
                 }
                 else
                 {
-                    u8Ctrl = I2C_CTL_STO_SI;                                /* Clear SI and send STOP */
+                    u32Ctrl = I2C_CTL_STO_SI;                                /* Clear SI and send STOP */
                     u8Xfering = 0u;
                 }
                 break;
-                
+
             case 0x38u:                                                     /* Arbitration Lost */
             default:                                                        /* Unknow status */
-                u8Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
+                u32Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
                 u8Err = 1u;
                 break;
         }
-        I2C_SET_CONTROL_REG(i2c, u8Ctrl);                                   /* Write controlbit to I2C_CTL register */
+        I2C_SET_CONTROL_REG(i2c, u32Ctrl);                                   /* Write controlbit to I2C_CTL register */
     }
 
     u32TimeOutCount = I2C_TIMEOUT;
     while ((i2c)->CTL & I2C_CTL_STO_Msk)
     {
-        if(--u32TimeOutCount == 0)
+        if(--u32TimeOutCount == 0UL)
         {
             g_I2C_i32ErrCode = I2C_ERR_TIMEOUT;
             break;
@@ -703,8 +727,12 @@ uint8_t I2C_WriteByteTwoRegs(I2C_T *i2c, uint8_t u8SlaveAddr, uint16_t u16DataAd
 
 uint32_t I2C_WriteMultiBytesTwoRegs(I2C_T *i2c, uint8_t u8SlaveAddr, uint16_t u16DataAddr, const uint8_t *data, uint32_t u32wLen)
 {
-    uint8_t u8Xfering = 1u, u8Err = 0u, u8Addr = 1, u8Ctrl = 0u;
-    uint32_t u32txLen = 0u, u32TimeOutCount = 0u;
+    uint8_t u8Xfering = 1u;
+    uint8_t u8Err = 0u;
+    uint8_t u8Addr = 1;
+    uint32_t u32Ctrl = 0UL;
+    uint32_t u32txLen = 0u;
+    uint32_t u32TimeOutCount = 0u;
 
     g_I2C_i32ErrCode = 0;
 
@@ -714,7 +742,7 @@ uint32_t I2C_WriteMultiBytesTwoRegs(I2C_T *i2c, uint8_t u8SlaveAddr, uint16_t u1
         u32TimeOutCount = I2C_TIMEOUT;
         I2C_WAIT_READY(i2c)
         {
-            if(--u32TimeOutCount == 0)
+            if(--u32TimeOutCount == 0UL)
             {
                 g_I2C_i32ErrCode = I2C_ERR_TIMEOUT;
                 u8Err = 1u;
@@ -725,8 +753,8 @@ uint32_t I2C_WriteMultiBytesTwoRegs(I2C_T *i2c, uint8_t u8SlaveAddr, uint16_t u1
         switch(I2C_GET_STATUS(i2c))
         {
             case 0x08u:
-                I2C_SET_DATA(i2c, (uint8_t)((u8SlaveAddr << 1u) | 0x00u));  /* Write SLA+W to Register I2CDAT */
-                u8Ctrl = I2C_CTL_SI;                                        /* Clear SI */
+                I2C_SET_DATA(i2c, (uint8_t)(u8SlaveAddr << 1u));  /* Write SLA+W to Register I2CDAT */
+                u32Ctrl = I2C_CTL_SI;                                        /* Clear SI */
                 break;
 
             case 0x18u:                                                     /* Slave Address ACK */
@@ -735,7 +763,7 @@ uint32_t I2C_WriteMultiBytesTwoRegs(I2C_T *i2c, uint8_t u8SlaveAddr, uint16_t u1
 
             case 0x20u:                                                     /* Slave Address NACK */
             case 0x30u:                                                     /* Master transmit data NACK */
-                u8Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
+                u32Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
                 u8Err = 1u;
                 break;
 
@@ -745,30 +773,31 @@ uint32_t I2C_WriteMultiBytesTwoRegs(I2C_T *i2c, uint8_t u8SlaveAddr, uint16_t u1
                     I2C_SET_DATA(i2c, (uint8_t)(u16DataAddr & 0xFFu));      /* Write Lo byte address of register */
                     u8Addr = 0u;
                 }
-                else if ((u32txLen < u32wLen) && (u8Addr == 0u))
+                else if (u32txLen < u32wLen)
                 {
-                    I2C_SET_DATA(i2c, data[u32txLen++]);                    /* Write data to Register I2CDAT*/
+                    I2C_SET_DATA(i2c, data[u32txLen]);                    /* Write data to Register I2CDAT*/
+                    u32txLen++;
                 }
                 else
                 {
-                    u8Ctrl = I2C_CTL_STO_SI;                                /* Clear SI and send STOP */
+                    u32Ctrl = I2C_CTL_STO_SI;                                /* Clear SI and send STOP */
                     u8Xfering = 0u;
-                }                 
+                }
                 break;
 
             case 0x38u:                                                     /* Arbitration Lost */
             default:                                                        /* Unknow status */
-                u8Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */                  
+                u32Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
                 u8Err = 1u;
                 break;
         }
-        I2C_SET_CONTROL_REG(i2c, u8Ctrl);                                   /* Write controlbit to I2C_CTL register */ 
+        I2C_SET_CONTROL_REG(i2c, u32Ctrl);                                   /* Write controlbit to I2C_CTL register */
     }
 
     u32TimeOutCount = I2C_TIMEOUT;
     while ((i2c)->CTL & I2C_CTL_STO_Msk)
     {
-        if(--u32TimeOutCount == 0)
+        if(--u32TimeOutCount == 0UL)
         {
             g_I2C_i32ErrCode = I2C_ERR_TIMEOUT;
             break;
@@ -825,8 +854,11 @@ uint8_t I2C_ReadByte(I2C_T *i2c, uint8_t u8SlaveAddr)
   */
 uint32_t I2C_ReadMultiBytes(I2C_T *i2c, uint8_t u8SlaveAddr, uint8_t *rdata, uint32_t u32rLen)
 {
-    uint8_t u8Xfering = 1u, u8Err = 0u, u8Ctrl = 0u;
-    uint32_t u32rxLen = 0u, u32TimeOutCount = 0u;
+    uint8_t u8Xfering = 1u;
+    uint8_t u8Err = 0u;
+    uint32_t u32Ctrl = 0UL;
+    uint32_t u32rxLen = 0u;
+    uint32_t u32TimeOutCount = 0u;
 
     g_I2C_i32ErrCode = 0;
 
@@ -836,7 +868,7 @@ uint32_t I2C_ReadMultiBytes(I2C_T *i2c, uint8_t u8SlaveAddr, uint8_t *rdata, uin
         u32TimeOutCount = I2C_TIMEOUT;
         I2C_WAIT_READY(i2c)
         {
-            if(--u32TimeOutCount == 0)
+            if(--u32TimeOutCount == 0UL)
             {
                 g_I2C_i32ErrCode = I2C_ERR_TIMEOUT;
                 u8Err = 1u;
@@ -848,56 +880,58 @@ uint32_t I2C_ReadMultiBytes(I2C_T *i2c, uint8_t u8SlaveAddr, uint8_t *rdata, uin
         {
             case 0x08u:
                 I2C_SET_DATA(i2c, (uint8_t)((u8SlaveAddr << 1u) | 0x01u));  /* Write SLA+R to Register I2CDAT */
-                u8Ctrl = I2C_CTL_SI;                                        /* Clear SI */
+                u32Ctrl = I2C_CTL_SI;                                        /* Clear SI */
                 break;
 
             case 0x40u:                                                     /* Slave Address ACK */
                 if (u32rLen == 1u)
                 {
-                    u8Ctrl = I2C_CTL_SI;                                    /* Clear SI */
+                    u32Ctrl = I2C_CTL_SI;                                    /* Clear SI */
                 }
                 else
                 {
-                    u8Ctrl = I2C_CTL_SI_AA;                                 /* Clear SI and set ACK */
+                    u32Ctrl = I2C_CTL_SI_AA;                                 /* Clear SI and set ACK */
                 }
                 break;
 
             case 0x48u:                                                     /* Slave Address NACK */
-                u8Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
+                u32Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
                 u8Err = 1u;
                 break;
 
             case 0x50u:
-                rdata[u32rxLen++] = (uint8_t) I2C_GET_DATA(i2c);            /* Receive Data */
+                rdata[u32rxLen] = (uint8_t) I2C_GET_DATA(i2c);            /* Receive Data */
+                u32rxLen++;
                 if (u32rxLen < (u32rLen - 1u))
                 {
-                    u8Ctrl = I2C_CTL_SI_AA;                                 /* Clear SI and set ACK */
+                    u32Ctrl = I2C_CTL_SI_AA;                                 /* Clear SI and set ACK */
                 }
                 else
                 {
-                    u8Ctrl = I2C_CTL_SI;                                    /* Clear SI */
+                    u32Ctrl = I2C_CTL_SI;                                    /* Clear SI */
                 }
                 break;
 
             case 0x58u:
-                rdata[u32rxLen++] = (uint8_t) I2C_GET_DATA(i2c);            /* Receive Data */
-                u8Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
+                rdata[u32rxLen] = (uint8_t) I2C_GET_DATA(i2c);            /* Receive Data */
+                u32rxLen++;
+                u32Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
                 u8Xfering = 0u;
                 break;
 
             case 0x38u:                                                     /* Arbitration Lost */
             default:                                                        /* Unknow status */
-                u8Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
+                u32Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
                 u8Err = 1u;
                 break;
         }
-        I2C_SET_CONTROL_REG(i2c, u8Ctrl);                                   /* Write controlbit to I2C_CTL register */
+        I2C_SET_CONTROL_REG(i2c, u32Ctrl);                                   /* Write controlbit to I2C_CTL register */
     }
 
     u32TimeOutCount = I2C_TIMEOUT;
     while ((i2c)->CTL & I2C_CTL_STO_Msk)
     {
-        if(--u32TimeOutCount == 0)
+        if(--u32TimeOutCount == 0UL)
         {
             g_I2C_i32ErrCode = I2C_ERR_TIMEOUT;
             break;
@@ -956,8 +990,11 @@ uint8_t I2C_ReadByteOneReg(I2C_T *i2c, uint8_t u8SlaveAddr, uint8_t u8DataAddr)
   */
 uint32_t I2C_ReadMultiBytesOneReg(I2C_T *i2c, uint8_t u8SlaveAddr, uint8_t u8DataAddr, uint8_t *rdata, uint32_t u32rLen)
 {
-    uint8_t u8Xfering = 1u, u8Err = 0u, u8Ctrl = 0u;
-    uint32_t u32rxLen = 0u, u32TimeOutCount = 0u;
+    uint8_t u8Xfering = 1u;
+    uint8_t u8Err = 0u;
+    uint32_t u32Ctrl = 0UL;
+    uint32_t u32rxLen = 0u;
+    uint32_t u32TimeOutCount = 0u;
 
     g_I2C_i32ErrCode = 0;
 
@@ -967,7 +1004,7 @@ uint32_t I2C_ReadMultiBytesOneReg(I2C_T *i2c, uint8_t u8SlaveAddr, uint8_t u8Dat
         u32TimeOutCount = I2C_TIMEOUT;
         I2C_WAIT_READY(i2c)
         {
-            if(--u32TimeOutCount == 0)
+            if(--u32TimeOutCount == 0UL)
             {
                 g_I2C_i32ErrCode = I2C_ERR_TIMEOUT;
                 u8Err = 1u;
@@ -978,8 +1015,8 @@ uint32_t I2C_ReadMultiBytesOneReg(I2C_T *i2c, uint8_t u8SlaveAddr, uint8_t u8Dat
         switch(I2C_GET_STATUS(i2c))
         {
             case 0x08u:
-                I2C_SET_DATA(i2c, (uint8_t)((u8SlaveAddr << 1u) | 0x00u));  /* Write SLA+W to Register I2CDAT */
-                u8Ctrl = I2C_CTL_SI;                                        /* Clear SI */
+                I2C_SET_DATA(i2c, (uint8_t)(u8SlaveAddr << 1u));  /* Write SLA+W to Register I2CDAT */
+                u32Ctrl = I2C_CTL_SI;                                        /* Clear SI */
                 break;
 
             case 0x18u:                                                     /* Slave Address ACK */
@@ -988,66 +1025,68 @@ uint32_t I2C_ReadMultiBytesOneReg(I2C_T *i2c, uint8_t u8SlaveAddr, uint8_t u8Dat
 
             case 0x20u:                                                     /* Slave Address NACK */
             case 0x30u:                                                     /* Master transmit data NACK */
-                u8Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
+                u32Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
                 u8Err = 1u;
                 break;
 
             case 0x28u:
-                u8Ctrl = I2C_CTL_STA_SI;                                    /* Send repeat START */
+                u32Ctrl = I2C_CTL_STA_SI;                                    /* Send repeat START */
                 break;
 
             case 0x10u:
                 I2C_SET_DATA(i2c, (uint8_t)((u8SlaveAddr << 1u) | 0x01u));  /* Write SLA+R to Register I2CDAT */
-                u8Ctrl = I2C_CTL_SI;                                        /* Clear SI */
+                u32Ctrl = I2C_CTL_SI;                                        /* Clear SI */
                 break;
 
             case 0x40u:                                                     /* Slave Address ACK */
                 if (u32rLen == 1u)
                 {
-                    u8Ctrl = I2C_CTL_SI;                                    /* Clear SI */
+                    u32Ctrl = I2C_CTL_SI;                                    /* Clear SI */
                 }
                 else
                 {
-                    u8Ctrl = I2C_CTL_SI_AA;                                 /* Clear SI and set ACK */
+                    u32Ctrl = I2C_CTL_SI_AA;                                 /* Clear SI and set ACK */
                 }
                 break;
 
             case 0x48u:                                                     /* Slave Address NACK */
-                u8Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
+                u32Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
                 u8Err = 1u;
                 break;
 
             case 0x50u:
-                rdata[u32rxLen++] = (uint8_t) I2C_GET_DATA(i2c);            /* Receive Data */
+                rdata[u32rxLen] = (uint8_t) I2C_GET_DATA(i2c);            /* Receive Data */
+                u32rxLen++;
                 if (u32rxLen < (u32rLen - 1u))
                 {
-                    u8Ctrl = I2C_CTL_SI_AA;                                 /* Clear SI and set ACK */
+                    u32Ctrl = I2C_CTL_SI_AA;                                 /* Clear SI and set ACK */
                 }
                 else
                 {
-                    u8Ctrl = I2C_CTL_SI;                                    /* Clear SI */
+                    u32Ctrl = I2C_CTL_SI;                                    /* Clear SI */
                 }
                 break;
 
             case 0x58u:
-                rdata[u32rxLen++] = (uint8_t) I2C_GET_DATA(i2c);            /* Receive Data */
-                u8Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
+                rdata[u32rxLen] = (uint8_t) I2C_GET_DATA(i2c);            /* Receive Data */
+                u32rxLen++;
+                u32Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
                 u8Xfering = 0u;
                 break;
 
             case 0x38u:                                                     /* Arbitration Lost */
             default:                                                        /* Unknow status */
-                u8Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
+                u32Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
                 u8Err = 1u;
                 break;
         }
-        I2C_SET_CONTROL_REG(i2c, u8Ctrl);                                   /* Write controlbit to I2C_CTL register */
+        I2C_SET_CONTROL_REG(i2c, u32Ctrl);                                   /* Write controlbit to I2C_CTL register */
     }
 
     u32TimeOutCount = I2C_TIMEOUT;
     while ((i2c)->CTL & I2C_CTL_STO_Msk)
     {
-        if(--u32TimeOutCount == 0)
+        if(--u32TimeOutCount == 0UL)
         {
             g_I2C_i32ErrCode = I2C_ERR_TIMEOUT;
             break;
@@ -1105,8 +1144,12 @@ uint8_t I2C_ReadByteTwoRegs(I2C_T *i2c, uint8_t u8SlaveAddr, uint16_t u16DataAdd
   */
 uint32_t I2C_ReadMultiBytesTwoRegs(I2C_T *i2c, uint8_t u8SlaveAddr, uint16_t u16DataAddr, uint8_t *rdata, uint32_t u32rLen)
 {
-    uint8_t u8Xfering = 1u, u8Err = 0u, u8Addr = 1, u8Ctrl = 0u;
-    uint32_t u32rxLen = 0u, u32TimeOutCount = 0u;
+    uint8_t u8Xfering = 1u;
+    uint8_t u8Err = 0u;
+    uint8_t u8Addr = 1;
+    uint32_t u32Ctrl = 0UL;
+    uint32_t u32rxLen = 0u;
+    uint32_t u32TimeOutCount = 0u;
 
     g_I2C_i32ErrCode = 0;
 
@@ -1116,7 +1159,7 @@ uint32_t I2C_ReadMultiBytesTwoRegs(I2C_T *i2c, uint8_t u8SlaveAddr, uint16_t u16
         u32TimeOutCount = I2C_TIMEOUT;
         I2C_WAIT_READY(i2c)
         {
-            if(--u32TimeOutCount == 0)
+            if(--u32TimeOutCount == 0UL)
             {
                 g_I2C_i32ErrCode = I2C_ERR_TIMEOUT;
                 u8Err = 1u;
@@ -1127,8 +1170,8 @@ uint32_t I2C_ReadMultiBytesTwoRegs(I2C_T *i2c, uint8_t u8SlaveAddr, uint16_t u16
         switch(I2C_GET_STATUS(i2c))
         {
             case 0x08u:
-                I2C_SET_DATA(i2c, (uint8_t)((u8SlaveAddr << 1u) | 0x00u));  /* Write SLA+W to Register I2CDAT */
-                u8Ctrl = I2C_CTL_SI;                                        /* Clear SI */
+                I2C_SET_DATA(i2c, (uint8_t)(u8SlaveAddr << 1u));  /* Write SLA+W to Register I2CDAT */
+                u32Ctrl = I2C_CTL_SI;                                        /* Clear SI */
                 break;
 
             case 0x18u:                                                     /* Slave Address ACK */
@@ -1137,7 +1180,7 @@ uint32_t I2C_ReadMultiBytesTwoRegs(I2C_T *i2c, uint8_t u8SlaveAddr, uint16_t u16
 
             case 0x20u:                                                     /* Slave Address NACK */
             case 0x30u:                                                     /* Master transmit data NACK */
-                u8Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
+                u32Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
                 u8Err = 1u;
                 break;
 
@@ -1149,62 +1192,64 @@ uint32_t I2C_ReadMultiBytesTwoRegs(I2C_T *i2c, uint8_t u8SlaveAddr, uint16_t u16
                 }
                 else
                 {
-                    u8Ctrl = I2C_CTL_STA_SI;                                /* Clear SI and send repeat START */
+                    u32Ctrl = I2C_CTL_STA_SI;                                /* Clear SI and send repeat START */
                 }
                 break;
 
             case 0x10u:
                 I2C_SET_DATA(i2c, (uint8_t)((u8SlaveAddr << 1u) | 0x01u));  /* Write SLA+R to Register I2CDAT */
-                u8Ctrl = I2C_CTL_SI;                                        /* Clear SI */
+                u32Ctrl = I2C_CTL_SI;                                        /* Clear SI */
                 break;
 
             case 0x40u:                                                     /* Slave Address ACK */
                 if (u32rLen == 1u)
                 {
-                    u8Ctrl = I2C_CTL_SI;                                    /* Clear SI */
+                    u32Ctrl = I2C_CTL_SI;                                    /* Clear SI */
                 }
                 else
                 {
-                    u8Ctrl = I2C_CTL_SI_AA;                                 /* Clear SI and set ACK */
+                    u32Ctrl = I2C_CTL_SI_AA;                                 /* Clear SI and set ACK */
                 }
                 break;
 
             case 0x48u:                                                     /* Slave Address NACK */
-                u8Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
+                u32Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
                 u8Err = 1u;
                 break;
 
             case 0x50u:
-                rdata[u32rxLen++] = (uint8_t) I2C_GET_DATA(i2c);            /* Receive Data */
+                rdata[u32rxLen] = (uint8_t) I2C_GET_DATA(i2c);            /* Receive Data */
+                u32rxLen++;
                 if (u32rxLen < (u32rLen - 1u))
                 {
-                    u8Ctrl = I2C_CTL_SI_AA;                                 /* Clear SI and set ACK */
+                    u32Ctrl = I2C_CTL_SI_AA;                                 /* Clear SI and set ACK */
                 }
                 else
                 {
-                    u8Ctrl = I2C_CTL_SI;                                    /* Clear SI */
+                    u32Ctrl = I2C_CTL_SI;                                    /* Clear SI */
                 }
                 break;
 
             case 0x58u:
-                rdata[u32rxLen++] = (uint8_t) I2C_GET_DATA(i2c);            /* Receive Data */
-                u8Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
+                rdata[u32rxLen] = (uint8_t) I2C_GET_DATA(i2c);            /* Receive Data */
+                u32rxLen++;
+                u32Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
                 u8Xfering = 0u;
                 break;
 
             case 0x38u:                                                     /* Arbitration Lost */
             default:                                                        /* Unknow status */
-                u8Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
+                u32Ctrl = I2C_CTL_STO_SI;                                    /* Clear SI and send STOP */
                 u8Err = 1u;
                 break;
         }
-        I2C_SET_CONTROL_REG(i2c, u8Ctrl);                                   /* Write controlbit to I2C_CTL register */
+        I2C_SET_CONTROL_REG(i2c, u32Ctrl);                                   /* Write controlbit to I2C_CTL register */
     }
-    
+
     u32TimeOutCount = I2C_TIMEOUT;
     while ((i2c)->CTL & I2C_CTL_STO_Msk)
     {
-        if(--u32TimeOutCount == 0)
+        if(--u32TimeOutCount == 0UL)
         {
             g_I2C_i32ErrCode = I2C_ERR_TIMEOUT;
             break;

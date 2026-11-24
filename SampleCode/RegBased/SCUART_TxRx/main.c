@@ -149,7 +149,7 @@ uint32_t SCUART_Open(SC_T* sc, uint32_t u32baudrate)
 /*---------------------------------------------------------------------------------------------------------*/
 /* Write data to SC UART interface                                                                         */
 /*---------------------------------------------------------------------------------------------------------*/
-uint32_t SCUART_Write(SC_T* sc, uint8_t *pu8TxBuf, uint32_t u32WriteBytes)
+uint32_t SCUART_Write(SC_T* sc, const uint8_t *pu8TxBuf, uint32_t u32WriteBytes)
 {
     uint32_t u32Count, u32TimeOutCnt;
 

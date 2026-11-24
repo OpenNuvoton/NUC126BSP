@@ -46,21 +46,33 @@ void UART_ClearIntFlag(UART_T* uart, uint32_t u32InterruptFlag)
 {
 
     if(u32InterruptFlag & UART_INTSTS_RLSINT_Msk)       /* Clear Receive Line Status Interrupt */
+    {
         uart->FIFOSTS = UART_FIFOSTS_BIF_Msk | UART_FIFOSTS_FEF_Msk | UART_FIFOSTS_PEF_Msk | UART_FIFOSTS_ADDRDETF_Msk;
+    }
 
     if(u32InterruptFlag & UART_INTSTS_MODEMINT_Msk)     /* Clear MODEM Status Interrupt */
+    {
         uart->MODEMSTS |= UART_MODEMSTS_CTSDETF_Msk;
+    }
 
     if(u32InterruptFlag & UART_INTSTS_BUFERRINT_Msk)    /* Clear Buffer Error Interrupt */
+    {
         uart->FIFOSTS = UART_FIFOSTS_RXOVIF_Msk | UART_FIFOSTS_TXOVIF_Msk;
+    }
 
     if(u32InterruptFlag & UART_INTSTS_WKINT_Msk)        /* Clear Wake-up Interrupt */
-        uart->WKSTS = uart->WKSTS;
+    {
+        uint32_t u32WkSts = uart->WKSTS;    /* Write 1 to clear all asserted wake-up flags */
+        uart->WKSTS = u32WkSts;
+    }
 
     if(u32InterruptFlag & UART_INTSTS_LININT_Msk)       /* Clear LIN Bus Interrupt */
     {
+        uint32_t u32LinSts;
+
         uart->INTSTS = UART_INTSTS_LINIF_Msk;
-        uart->LINSTS = uart->LINSTS;
+        u32LinSts = uart->LINSTS;           /* Write 1 to clear all asserted LIN flags */
+        uart->LINSTS = u32LinSts;
     }
 
 }
@@ -123,11 +135,17 @@ void UART_DisableInt(UART_T*  uart, uint32_t u32InterruptFlag)
 
     /* Disable NVIC UART IRQ */
     if(uart == UART0)
+    {
         NVIC_DisableIRQ(UART02_IRQn);
+    }
     else if(uart == UART1)
+    {
         NVIC_DisableIRQ(UART1_IRQn);
+    }
     else
+    {
         NVIC_DisableIRQ(UART02_IRQn);
+    }
 }
 
 
@@ -181,11 +199,17 @@ void UART_EnableInt(UART_T*  uart, uint32_t u32InterruptFlag)
 
     /* Enable NVIC UART IRQ */
     if(uart == UART0)
+    {
         NVIC_EnableIRQ(UART02_IRQn);
+    }
     else if(uart == UART1)
+    {
         NVIC_EnableIRQ(UART1_IRQn);
+    }
     else
+    {
         NVIC_EnableIRQ(UART02_IRQn);
+    }
 
 }
 
@@ -202,15 +226,15 @@ void UART_EnableInt(UART_T*  uart, uint32_t u32InterruptFlag)
  */
 void UART_Open(UART_T* uart, uint32_t u32baudrate)
 {
-    uint8_t u8UartClkSrcSel, u8UartClkDivNum;
-    uint32_t au32ClkTbl[4] = {__HXT, 0, __LXT, __HIRC};
-    uint32_t u32Baud_Div = 0;
+    uint32_t u32UartClkSrcSel;
+    uint32_t u32UartClkDivNum;
+    uint32_t au32ClkTbl[4] = {__HXT, 0UL, __LXT, __HIRC};
 
     /* Get UART clock source selection */
-    u8UartClkSrcSel = (CLK->CLKSEL1 & CLK_CLKSEL1_UARTSEL_Msk) >> CLK_CLKSEL1_UARTSEL_Pos;
+    u32UartClkSrcSel = (CLK->CLKSEL1 & CLK_CLKSEL1_UARTSEL_Msk) >> CLK_CLKSEL1_UARTSEL_Pos;
 
     /* Get UART clock divider number */
-    u8UartClkDivNum = (CLK->CLKDIV0 & CLK_CLKDIV0_UARTDIV_Msk) >> CLK_CLKDIV0_UARTDIV_Pos;
+    u32UartClkDivNum = (CLK->CLKDIV0 & CLK_CLKDIV0_UARTDIV_Msk) >> CLK_CLKDIV0_UARTDIV_Pos;
 
     /* Select UART function */
     uart->FUNCSEL = UART_FUNCSEL_UART;
@@ -222,18 +246,24 @@ void UART_Open(UART_T* uart, uint32_t u32baudrate)
     uart->FIFO &= ~(UART_FIFO_RFITL_Msk | UART_FIFO_RTSTRGLV_Msk);
 
     /* Get PLL clock frequency if UART clock source selection is PLL */
-    if(u8UartClkSrcSel == 1)
-        au32ClkTbl[u8UartClkSrcSel] = CLK_GetPLLClockFreq();
+    if(u32UartClkSrcSel == 1UL)
+    {
+        au32ClkTbl[u32UartClkSrcSel] = CLK_GetPLLClockFreq();
+    }
 
     /* Set UART baud rate */
-    if(u32baudrate != 0)
+    if(u32baudrate != 0UL)
     {
-        u32Baud_Div = UART_BAUD_MODE2_DIVIDER((au32ClkTbl[u8UartClkSrcSel]) / (u8UartClkDivNum + 1), u32baudrate);
+        uint32_t u32Baud_Div = UART_BAUD_MODE2_DIVIDER((au32ClkTbl[u32UartClkSrcSel]) / (u32UartClkDivNum + 1UL), u32baudrate);
 
-        if(u32Baud_Div > 0xFFFF)
-            uart->BAUD = (UART_BAUD_MODE0 | UART_BAUD_MODE0_DIVIDER((au32ClkTbl[u8UartClkSrcSel]) / (u8UartClkDivNum + 1), u32baudrate));
+        if(u32Baud_Div > 0xFFFFUL)
+        {
+            uart->BAUD = (UART_BAUD_MODE0 | UART_BAUD_MODE0_DIVIDER((au32ClkTbl[u32UartClkSrcSel]) / (u32UartClkDivNum + 1UL), u32baudrate));
+        }
         else
+        {
             uart->BAUD = (UART_BAUD_MODE2 | u32Baud_Div);
+        }
     }
 }
 
@@ -249,21 +279,23 @@ void UART_Open(UART_T* uart, uint32_t u32baudrate)
  *
  *    @details      The function is used to read Rx data from RX FIFO and the data will be stored in pu8RxBuf.
  */
-uint32_t UART_Read(UART_T* uart, uint8_t *pu8RxBuf, uint32_t u32ReadBytes)
+uint32_t UART_Read(const UART_T* uart, uint8_t *pu8RxBuf, uint32_t u32ReadBytes)
 {
-    uint32_t  u32Count, u32delayno;
+    uint32_t  u32Count;
 
-    for(u32Count = 0; u32Count < u32ReadBytes; u32Count++)
+    for(u32Count = 0UL; u32Count < u32ReadBytes; u32Count++)
     {
-        u32delayno = 0;
+        uint32_t  u32delayno = 0UL;
 
         while(uart->FIFOSTS & UART_FIFOSTS_RXEMPTY_Msk)   /* Check RX empty => failed */
         {
             u32delayno++;
-            if(u32delayno >= 0x40000000)
+            if(u32delayno >= 0x40000000UL)
+            {
                 return u32Count;
+            }
         }
-        pu8RxBuf[u32Count] = uart->DAT;    /* Get Data from UART RX  */
+        pu8RxBuf[u32Count] = (uint8_t)uart->DAT;    /* Get Data from UART RX  */
     }
 
     return u32Count;
@@ -299,29 +331,35 @@ uint32_t UART_Read(UART_T* uart, uint8_t *pu8RxBuf, uint32_t u32ReadBytes)
  */
 void UART_SetLine_Config(UART_T* uart, uint32_t u32baudrate, uint32_t u32data_width, uint32_t u32parity, uint32_t  u32stop_bits)
 {
-    uint8_t u8UartClkSrcSel, u8UartClkDivNum;
-    uint32_t au32ClkTbl[4] = {__HXT, 0, __LXT, __HIRC};
-    uint32_t u32Baud_Div = 0;
+    uint32_t u32UartClkSrcSel;
+    uint32_t u32UartClkDivNum;
+    uint32_t au32ClkTbl[4] = {__HXT, 0UL, __LXT, __HIRC};
 
     /* Get UART clock source selection */
-    u8UartClkSrcSel = (CLK->CLKSEL1 & CLK_CLKSEL1_UARTSEL_Msk) >> CLK_CLKSEL1_UARTSEL_Pos;
+    u32UartClkSrcSel = (CLK->CLKSEL1 & CLK_CLKSEL1_UARTSEL_Msk) >> CLK_CLKSEL1_UARTSEL_Pos;
 
     /* Get UART clock divider number */
-    u8UartClkDivNum = (CLK->CLKDIV0 & CLK_CLKDIV0_UARTDIV_Msk) >> CLK_CLKDIV0_UARTDIV_Pos;
+    u32UartClkDivNum = (CLK->CLKDIV0 & CLK_CLKDIV0_UARTDIV_Msk) >> CLK_CLKDIV0_UARTDIV_Pos;
 
     /* Get PLL clock frequency if UART clock source selection is PLL */
-    if(u8UartClkSrcSel == 1)
-        au32ClkTbl[u8UartClkSrcSel] = CLK_GetPLLClockFreq();
+    if(u32UartClkSrcSel == 1UL)
+    {
+        au32ClkTbl[u32UartClkSrcSel] = CLK_GetPLLClockFreq();
+    }
 
     /* Set UART baud rate */
-    if(u32baudrate != 0)
+    if(u32baudrate != 0UL)
     {
-        u32Baud_Div = UART_BAUD_MODE2_DIVIDER((au32ClkTbl[u8UartClkSrcSel]) / (u8UartClkDivNum + 1), u32baudrate);
+        uint32_t u32Baud_Div = UART_BAUD_MODE2_DIVIDER((au32ClkTbl[u32UartClkSrcSel]) / (u32UartClkDivNum + 1UL), u32baudrate);
 
-        if(u32Baud_Div > 0xFFFF)
-            uart->BAUD = (UART_BAUD_MODE0 | UART_BAUD_MODE0_DIVIDER((au32ClkTbl[u8UartClkSrcSel]) / (u8UartClkDivNum + 1), u32baudrate));
+        if(u32Baud_Div > 0xFFFFUL)
+        {
+            uart->BAUD = (UART_BAUD_MODE0 | UART_BAUD_MODE0_DIVIDER((au32ClkTbl[u32UartClkSrcSel]) / (u32UartClkDivNum + 1UL), u32baudrate));
+        }
         else
+        {
             uart->BAUD = (UART_BAUD_MODE2 | u32Baud_Div);
+        }
     }
 
     /* Set UART line configuration */
@@ -364,30 +402,34 @@ void UART_SetTimeoutCnt(UART_T* uart, uint32_t u32TOC)
  */
 void UART_SelectIrDAMode(UART_T* uart, uint32_t u32Buadrate, uint32_t u32Direction)
 {
-    uint8_t u8UartClkSrcSel, u8UartClkDivNum;
-    uint32_t au32ClkTbl[4] = {__HXT, 0, __LXT, __HIRC};
-    uint32_t u32Baud_Div;
+    uint32_t u32UartClkSrcSel;
+    uint32_t u32UartClkDivNum;
+    uint32_t au32ClkTbl[4] = {__HXT, 0UL, __LXT, __HIRC};
 
     /* Select IrDA function mode */
     uart->FUNCSEL = UART_FUNCSEL_IrDA;
 
     /* Get UART clock source selection */
-    u8UartClkSrcSel = (CLK->CLKSEL1 & CLK_CLKSEL1_UARTSEL_Msk) >> CLK_CLKSEL1_UARTSEL_Pos;
+    u32UartClkSrcSel = (CLK->CLKSEL1 & CLK_CLKSEL1_UARTSEL_Msk) >> CLK_CLKSEL1_UARTSEL_Pos;
 
     /* Get UART clock divider number */
-    u8UartClkDivNum = (CLK->CLKDIV0 & CLK_CLKDIV0_UARTDIV_Msk) >> CLK_CLKDIV0_UARTDIV_Pos;
+    u32UartClkDivNum = (CLK->CLKDIV0 & CLK_CLKDIV0_UARTDIV_Msk) >> CLK_CLKDIV0_UARTDIV_Pos;
 
     /* Get PLL clock frequency if UART clock source selection is PLL */
-    if(u8UartClkSrcSel == 1)
-        au32ClkTbl[u8UartClkSrcSel] = CLK_GetPLLClockFreq();
+    if(u32UartClkSrcSel == 1UL)
+    {
+        au32ClkTbl[u32UartClkSrcSel] = CLK_GetPLLClockFreq();
+    }
 
     /* Set UART IrDA baud rate in mode 0 */
-    if(u32Buadrate != 0)
+    if(u32Buadrate != 0UL)
     {
-        u32Baud_Div = UART_BAUD_MODE0_DIVIDER((au32ClkTbl[u8UartClkSrcSel]) / (u8UartClkDivNum + 1), u32Buadrate);
+        uint32_t u32Baud_Div = UART_BAUD_MODE0_DIVIDER((au32ClkTbl[u32UartClkSrcSel]) / (u32UartClkDivNum + 1UL), u32Buadrate);
 
-        if(u32Baud_Div < 0xFFFF)
+        if(u32Baud_Div < 0xFFFFUL)
+        {
             uart->BAUD = (UART_BAUD_MODE0 | u32Baud_Div);
+        }
     }
 
     /* Configure IrDA relative settings */
@@ -465,18 +507,21 @@ void UART_SelectLINMode(UART_T* uart, uint32_t u32Mode, uint32_t u32BreakLength)
  *
  *    @details      The function is to write data into TX buffer to transmit data by UART.
  */
-uint32_t UART_Write(UART_T* uart, uint8_t *pu8TxBuf, uint32_t u32WriteBytes)
+uint32_t UART_Write(UART_T* uart, const uint8_t *pu8TxBuf, uint32_t u32WriteBytes)
 {
-    uint32_t  u32Count, u32delayno;
+    uint32_t  u32Count;
 
-    for(u32Count = 0; u32Count != u32WriteBytes; u32Count++)
+    for(u32Count = 0UL; u32Count != u32WriteBytes; u32Count++)
     {
-        u32delayno = 0;
+        uint32_t u32delayno = 0UL;
+
         while(UART_IS_TX_FULL(uart))     /* Wait Tx not full or Time-out manner */
         {
             u32delayno++;
-            if(u32delayno >= 0x40000000)
+            if(u32delayno >= 0x40000000UL)
+            {
                 return u32Count;
+            }
         }
         uart->DAT = pu8TxBuf[u32Count];    /* Send UART Data from buffer */
     }

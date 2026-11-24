@@ -73,25 +73,25 @@ enum UI2C_SLAVE_EVENT
 /*---------------------------------------------------------------------------------------------------------*/
 /*  USCI_I2C GCMode constant definitions.                                                                  */
 /*---------------------------------------------------------------------------------------------------------*/
-#define UI2C_GCMODE_ENABLE         1    /*!< Enable  USCI_I2C GC Mode */
-#define UI2C_GCMODE_DISABLE        0    /*!< Disable USCI_I2C GC Mode */
+#define UI2C_GCMODE_ENABLE         1UL    /*!< Enable  USCI_I2C GC Mode */
+#define UI2C_GCMODE_DISABLE        0UL    /*!< Disable USCI_I2C GC Mode */
 
 /*---------------------------------------------------------------------------------------------------------*/
 /*  USCI_I2C Wakeup Mode constant definitions.                                                             */
 /*---------------------------------------------------------------------------------------------------------*/
-#define UI2C_DATA_TOGGLE_WK        (0x0 << UI2C_WKCTL_WKADDREN_Pos)    /*!< Wakeup according data toggle */
-#define UI2C_ADDR_MATCH_WK         (0x1 << UI2C_WKCTL_WKADDREN_Pos)    /*!< Wakeup according address match */
+#define UI2C_DATA_TOGGLE_WK        (0x0UL << UI2C_WKCTL_WKADDREN_Pos)    /*!< Wakeup according data toggle */
+#define UI2C_ADDR_MATCH_WK         (0x1UL << UI2C_WKCTL_WKADDREN_Pos)    /*!< Wakeup according address match */
 
 /*---------------------------------------------------------------------------------------------------------*/
 /* USCI_I2C interrupt mask definitions                                                                     */
 /*---------------------------------------------------------------------------------------------------------*/
-#define UI2C_TO_INT_MASK           (0x001)    /*!< Time-out interrupt mask */
-#define UI2C_STAR_INT_MASK         (0x002)    /*!< Start condition received interrupt mask */
-#define UI2C_STOR_INT_MASK         (0x004)    /*!< Stop condition received interrupt mask */
-#define UI2C_NACK_INT_MASK         (0x008)    /*!< Non-acknowledge interrupt mask */
-#define UI2C_ARBLO_INT_MASK        (0x010)    /*!< Arbitration lost interrupt mask */
-#define UI2C_ERR_INT_MASK          (0x020)    /*!< Error interrupt mask */
-#define UI2C_ACK_INT_MASK          (0x040)    /*!< Acknowledge interrupt mask */
+#define UI2C_TO_INT_MASK           (0x001UL)    /*!< Time-out interrupt mask */
+#define UI2C_STAR_INT_MASK         (0x002UL)    /*!< Start condition received interrupt mask */
+#define UI2C_STOR_INT_MASK         (0x004UL)    /*!< Stop condition received interrupt mask */
+#define UI2C_NACK_INT_MASK         (0x008UL)    /*!< Non-acknowledge interrupt mask */
+#define UI2C_ARBLO_INT_MASK        (0x010UL)    /*!< Arbitration lost interrupt mask */
+#define UI2C_ERR_INT_MASK          (0x020UL)    /*!< Error interrupt mask */
+#define UI2C_ACK_INT_MASK          (0x040UL)    /*!< Acknowledge interrupt mask */
 
 /*---------------------------------------------------------------------------------------------------------*/
 /* USCI_I2C Define Error Code                                                                              */
@@ -119,7 +119,7 @@ extern int32_t g_UI2C_i32ErrCode;
  *
  *    @details      Set UI2C_PROTCTL register to control USCI_I2C bus conditions of START, STOP, SI, ACK.
  */
-#define UI2C_SET_CONTROL_REG(ui2c, u8Ctrl) ((ui2c)->PROTCTL = ((ui2c)->PROTCTL & ~0x2E) | (u8Ctrl))
+#define UI2C_SET_CONTROL_REG(ui2c, u8Ctrl) ((ui2c)->PROTCTL = ((ui2c)->PROTCTL & ~0x2EUL) | (uint32_t)(u8Ctrl))
 
 /**
  *    @brief        This macro only set START bit to protocol control register of USCI_I2C module.
@@ -141,7 +141,7 @@ extern int32_t g_UI2C_i32ErrCode;
  *
  *    @details      Set the USCI_I2C bus STOP condition in UI2C_PROTCTL register.
  */
-#define UI2C_STOP(ui2c) ((ui2c)->PROTCTL = ((ui2c)->PROTCTL & ~0x2E) | (UI2C_PROTCTL_PTRG_Msk | UI2C_PROTCTL_STO_Msk))
+#define UI2C_STOP(ui2c) ((ui2c)->PROTCTL = ((ui2c)->PROTCTL & ~0x2EUL) | (UI2C_PROTCTL_PTRG_Msk | UI2C_PROTCTL_STO_Msk))
 
 /**
  *    @brief        This macro returns the data stored in data register of USCI_I2C module
@@ -176,7 +176,7 @@ extern int32_t g_UI2C_i32ErrCode;
  *
  *    @details      USCI_I2C bus occurs time-out event, the time-out flag will be set. If not occurs time-out event, this bit is cleared.
  */
-#define UI2C_GET_TIMEOUT_FLAG(ui2c) (((ui2c)->PROTSTS & UI2C_PROTSTS_TOIF_Msk) == UI2C_PROTSTS_TOIF_Msk ? 1:0)
+#define UI2C_GET_TIMEOUT_FLAG(ui2c) (((ui2c)->PROTSTS & UI2C_PROTSTS_TOIF_Msk) == UI2C_PROTSTS_TOIF_Msk ? 1UL : 0UL)
 
 /**
  *    @brief        This macro returns wake-up flag
@@ -188,7 +188,7 @@ extern int32_t g_UI2C_i32ErrCode;
  *
  *    @details      USCI_I2C controller wake-up flag will be set when USCI_I2C bus occurs wake-up from deep-sleep.
  */
-#define UI2C_GET_WAKEUP_FLAG(ui2c) (((ui2c)->WKSTS & UI2C_WKSTS_WKF_Msk) == UI2C_WKSTS_WKF_Msk ? 1:0)
+#define UI2C_GET_WAKEUP_FLAG(ui2c) (((ui2c)->WKSTS & UI2C_WKSTS_WKF_Msk) == UI2C_WKSTS_WKF_Msk ? 1UL : 0UL)
 
 /**
  *    @brief        This macro is used to clear USCI_I2C wake-up flag
@@ -292,11 +292,11 @@ void UI2C_ClearTimeoutFlag(UI2C_T *ui2c);
 void UI2C_Trigger(UI2C_T *ui2c, uint8_t u8Start, uint8_t u8Stop, uint8_t u8Ptrg, uint8_t u8Ack);
 void UI2C_DisableInt(UI2C_T *ui2c, uint32_t u32Mask);
 void UI2C_EnableInt(UI2C_T *ui2c, uint32_t u32Mask);
-uint32_t UI2C_GetBusClockFreq(UI2C_T *ui2c);
+uint32_t UI2C_GetBusClockFreq(const UI2C_T *ui2c);
 uint32_t UI2C_SetBusClockFreq(UI2C_T *ui2c, uint32_t u32BusClock);
-uint32_t UI2C_GetIntFlag(UI2C_T *ui2c, uint32_t u32Mask);
+uint32_t UI2C_GetIntFlag(const UI2C_T *ui2c, uint32_t u32Mask);
 void UI2C_ClearIntFlag(UI2C_T* ui2c, uint32_t u32Mask);
-uint32_t UI2C_GetData(UI2C_T *ui2c);
+uint32_t UI2C_GetData(const UI2C_T *ui2c);
 void UI2C_SetData(UI2C_T *ui2c, uint8_t u8Data);
 void UI2C_SetSlaveAddr(UI2C_T *ui2c, uint8_t u8SlaveNo, uint16_t u16SlaveAddr, uint8_t u8GCMode);
 void UI2C_SetSlaveAddrMask(UI2C_T *ui2c, uint8_t u8SlaveNo, uint16_t u16SlaveAddrMask);

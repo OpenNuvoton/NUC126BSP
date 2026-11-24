@@ -42,7 +42,7 @@ extern "C"
     /**
      * @cond HIDDEN_SYMBOLS
      */
-    static volatile uint8_t *g_usbd_CtrlInPointer = 0;
+    static const uint8_t * volatile g_usbd_CtrlInPointer = NULL;
     static volatile uint32_t g_usbd_CtrlInSize = 0;
     static volatile uint8_t *g_usbd_CtrlOutPointer = 0;
     static volatile uint32_t g_usbd_CtrlOutSize = 0;
@@ -555,7 +555,7 @@ extern "C"
       * @details    Prepare data for Control IN transfer.
       *
       */
-    void USBD_PrepareCtrlIn(uint8_t *pu8Buf, uint32_t u32Size)
+    void USBD_PrepareCtrlIn(const uint8_t *pu8Buf, uint32_t u32Size)
     {
         DBG_PRINTF("Prepare Ctrl In %d\n", u32Size);
         if(u32Size > g_usbd_CtrlMaxPktSize)
@@ -597,7 +597,7 @@ extern "C"
             if(g_usbd_CtrlInSize > g_usbd_CtrlMaxPktSize)
             {
                 // Data size > MXPLD
-                USBD_MemCopy((uint8_t *)USBD_BUF_BASE + USBD_GET_EP_BUF_ADDR(EP0), (uint8_t *)g_usbd_CtrlInPointer, g_usbd_CtrlMaxPktSize);
+                USBD_MemCopy((uint8_t *)USBD_BUF_BASE + USBD_GET_EP_BUF_ADDR(EP0), g_usbd_CtrlInPointer, g_usbd_CtrlMaxPktSize);
                 USBD_SET_PAYLOAD_LEN(EP0, g_usbd_CtrlMaxPktSize);
                 g_usbd_CtrlInPointer += g_usbd_CtrlMaxPktSize;
                 g_usbd_CtrlInSize -= g_usbd_CtrlMaxPktSize;
@@ -605,9 +605,9 @@ extern "C"
             else
             {
                 // Data size <= MXPLD
-                USBD_MemCopy((uint8_t *)USBD_BUF_BASE + USBD_GET_EP_BUF_ADDR(EP0), (uint8_t *)g_usbd_CtrlInPointer, g_usbd_CtrlInSize);
+                USBD_MemCopy((uint8_t *)USBD_BUF_BASE + USBD_GET_EP_BUF_ADDR(EP0), g_usbd_CtrlInPointer, g_usbd_CtrlInSize);
                 USBD_SET_PAYLOAD_LEN(EP0, g_usbd_CtrlInSize);
-                g_usbd_CtrlInPointer = 0;
+                g_usbd_CtrlInPointer = NULL;
                 g_usbd_CtrlInSize = 0;
             }
         }

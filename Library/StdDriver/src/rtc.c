@@ -18,8 +18,18 @@
 /*---------------------------------------------------------------------------------------------------------*/
 /* Global file scope (static) variables                                                                    */
 /*---------------------------------------------------------------------------------------------------------*/
-static volatile uint32_t g_u32hiYear, g_u32loYear, g_u32hiMonth, g_u32loMonth, g_u32hiDay, g_u32loDay;
-static volatile uint32_t g_u32hiHour, g_u32loHour, g_u32hiMin, g_u32loMin, g_u32hiSec, g_u32loSec;
+static volatile uint32_t g_u32hiYear;
+static volatile uint32_t g_u32loYear;
+static volatile uint32_t g_u32hiMonth;
+static volatile uint32_t g_u32loMonth;
+static volatile uint32_t g_u32hiDay;
+static volatile uint32_t g_u32loDay;
+static volatile uint32_t g_u32hiHour;
+static volatile uint32_t g_u32loHour;
+static volatile uint32_t g_u32hiMin;
+static volatile uint32_t g_u32loMin;
+static volatile uint32_t g_u32hiSec;
+static volatile uint32_t g_u32loSec;
 
 /// @endcond HIDDEN_SYMBOLS
 
@@ -72,10 +82,15 @@ int32_t RTC_Open(S_RTC_TIME_DATA_T *sPt)
         RTC->INIT = RTC_INIT_KEY;
         u32TimeOutCnt = RTC_TIMEOUT;
         while(RTC->INIT != RTC_INIT_ACTIVE_Msk)
-            if(--u32TimeOutCnt == 0) return -1;
+        {
+            if(--u32TimeOutCnt == 0)
+            {
+                return -1;
+            }
+        }
     }
 
-    if(sPt != 0)
+    if(sPt != NULL)
     {
         /* Set RTC date and time */
         RTC_SetDateAndTime(sPt);
@@ -83,7 +98,12 @@ int32_t RTC_Open(S_RTC_TIME_DATA_T *sPt)
         /* Waiting for RTC settings stable */
         u32TimeOutCnt = RTC_TIMEOUT;
         while((RTC->RWEN & RTC_RWEN_RWENF_Msk) == RTC_RWEN_RWENF_Msk)
-            if(--u32TimeOutCnt == 0) return -1;
+        {
+            if(--u32TimeOutCnt == 0)
+            {
+                return -1;
+            }
+        }
     }
 
     return 0;
@@ -121,8 +141,8 @@ void RTC_32KCalibration(uint32_t u32FrequencyX100)
         Formula for 32K compensation is
             FREQADJ = 0x200000 * (32768 / LXT_freq)
     */
-    fFactor = (float)3276800 / u32FrequencyX100;
-    u32Freqadj = (uint32_t)(0x200000 * fFactor);
+    fFactor = 3276800.0f / (float)u32FrequencyX100;
+    u32Freqadj = (uint32_t)((float)0x200000UL * fFactor);
 
     RTC_WaitAccessEnable();
     RTC->FREQADJ = u32Freqadj;
@@ -170,54 +190,54 @@ void RTC_GetDateAndTime(S_RTC_TIME_DATA_T *sPt)
     g_u32loSec  = (RTC->TIME & RTC_TIME_SEC_Msk) >> RTC_TIME_SEC_Pos;
 
     /* Compute to 20XX year */
-    u32Tmp  = (g_u32hiYear * 10);
+    u32Tmp  = (g_u32hiYear * 10UL);
     u32Tmp += g_u32loYear;
     sPt->u32Year = u32Tmp + RTC_YEAR2000;
 
     /* Compute 0~12 month */
-    u32Tmp = (g_u32hiMonth * 10);
+    u32Tmp = (g_u32hiMonth * 10UL);
     sPt->u32Month = u32Tmp + g_u32loMonth;
 
     /* Compute 0~31 day */
-    u32Tmp = (g_u32hiDay * 10);
+    u32Tmp = (g_u32hiDay * 10UL);
     sPt->u32Day =  u32Tmp  + g_u32loDay;
 
     /* Compute 12/24 hour */
     if(sPt->u32TimeScale == RTC_CLOCK_12)
     {
-        u32Tmp = (g_u32hiHour * 10);
+        u32Tmp = (g_u32hiHour * 10UL);
         u32Tmp += g_u32loHour;
         sPt->u32Hour = u32Tmp;          /* AM: 1~12. PM: 21~32. */
 
-        if(sPt->u32Hour >= 21)
+        if(sPt->u32Hour >= 21UL)
         {
             sPt->u32AmPm  = RTC_PM;
-            sPt->u32Hour -= 20;
+            sPt->u32Hour -= 20UL;
         }
         else
         {
             sPt->u32AmPm = RTC_AM;
         }
 
-        u32Tmp  = (g_u32hiMin  * 10);
+        u32Tmp  = (g_u32hiMin  * 10UL);
         u32Tmp += g_u32loMin;
         sPt->u32Minute = u32Tmp;
 
-        u32Tmp  = (g_u32hiSec  * 10);
+        u32Tmp  = (g_u32hiSec  * 10UL);
         u32Tmp += g_u32loSec;
         sPt->u32Second = u32Tmp;
     }
     else
     {
-        u32Tmp  = (g_u32hiHour * 10);
+        u32Tmp  = (g_u32hiHour * 10UL);
         u32Tmp += g_u32loHour;
         sPt->u32Hour = u32Tmp;
 
-        u32Tmp  = (g_u32hiMin * 10);
+        u32Tmp  = (g_u32hiMin * 10UL);
         u32Tmp +=  g_u32loMin;
         sPt->u32Minute = u32Tmp;
 
-        u32Tmp  = (g_u32hiSec * 10);
+        u32Tmp  = (g_u32hiSec * 10UL);
         u32Tmp += g_u32loSec;
         sPt->u32Second = u32Tmp;
     }
@@ -267,54 +287,54 @@ void RTC_GetAlarmDateAndTime(S_RTC_TIME_DATA_T *sPt)
     g_u32loSec  = (RTC->TALM & RTC_TALM_SEC_Msk) >> RTC_TALM_SEC_Pos;
 
     /* Compute to 20XX year */
-    u32Tmp  = (g_u32hiYear * 10);
+    u32Tmp  = (g_u32hiYear * 10UL);
     u32Tmp += g_u32loYear;
     sPt->u32Year = u32Tmp + RTC_YEAR2000;
 
     /* Compute 0~12 month */
-    u32Tmp = (g_u32hiMonth * 10);
+    u32Tmp = (g_u32hiMonth * 10UL);
     sPt->u32Month = u32Tmp + g_u32loMonth;
 
     /* Compute 0~31 day */
-    u32Tmp = (g_u32hiDay * 10);
+    u32Tmp = (g_u32hiDay * 10UL);
     sPt->u32Day = u32Tmp + g_u32loDay;
 
     /* Compute 12/24 hour */
     if(sPt->u32TimeScale == RTC_CLOCK_12)
     {
-        u32Tmp  = (g_u32hiHour * 10);
+        u32Tmp  = (g_u32hiHour * 10UL);
         u32Tmp += g_u32loHour;
         sPt->u32Hour = u32Tmp;          /* AM: 1~12. PM: 21~32. */
 
-        if(sPt->u32Hour >= 21)
+        if(sPt->u32Hour >= 21UL)
         {
             sPt->u32AmPm  = RTC_PM;
-            sPt->u32Hour -= 20;
+            sPt->u32Hour -= 20UL;
         }
         else
         {
             sPt->u32AmPm = RTC_AM;
         }
 
-        u32Tmp  = (g_u32hiMin * 10);
+        u32Tmp  = (g_u32hiMin * 10UL);
         u32Tmp += g_u32loMin;
         sPt->u32Minute = u32Tmp;
 
-        u32Tmp  = (g_u32hiSec * 10);
+        u32Tmp  = (g_u32hiSec * 10UL);
         u32Tmp += g_u32loSec;
         sPt->u32Second = u32Tmp;
     }
     else
     {
-        u32Tmp  = (g_u32hiHour * 10);
+        u32Tmp  = (g_u32hiHour * 10UL);
         u32Tmp +=  g_u32loHour;
         sPt->u32Hour = u32Tmp;
 
-        u32Tmp  = (g_u32hiMin * 10);
+        u32Tmp  = (g_u32hiMin * 10UL);
         u32Tmp += g_u32loMin;
         sPt->u32Minute = u32Tmp;
 
-        u32Tmp  = (g_u32hiSec * 10);
+        u32Tmp  = (g_u32hiSec * 10UL);
         u32Tmp += g_u32loSec;
         sPt->u32Second = u32Tmp;
     }
@@ -342,10 +362,13 @@ void RTC_GetAlarmDateAndTime(S_RTC_TIME_DATA_T *sPt)
   */
 void RTC_SetDateAndTime(S_RTC_TIME_DATA_T *sPt)
 {
-    uint32_t u32RegCAL, u32RegTIME;
+    uint32_t u32RegCAL;
+    uint32_t u32RegTIME;
 
-    if(sPt == 0)
+    if(sPt == NULL)
+    {
         return ;
+    }
 
     /*-----------------------------------------------------------------------------------------------------*/
     /* Set RTC 24/12 hour setting and Day of the Week                                                      */
@@ -359,7 +382,9 @@ void RTC_SetDateAndTime(S_RTC_TIME_DATA_T *sPt)
         /* Important, range of 12-hour PM mode is 21 up to 32                                              */
         /*-------------------------------------------------------------------------------------------------*/
         if(sPt->u32AmPm == RTC_PM)
-            sPt->u32Hour += 20;
+        {
+            sPt->u32Hour += 20UL;
+        }
     }
     else
     {
@@ -372,19 +397,19 @@ void RTC_SetDateAndTime(S_RTC_TIME_DATA_T *sPt)
     /*-----------------------------------------------------------------------------------------------------*/
     /* Set RTC Current Date and Time                                                                       */
     /*-----------------------------------------------------------------------------------------------------*/
-    u32RegCAL  = ((sPt->u32Year - RTC_YEAR2000) / 10) << 20;
-    u32RegCAL |= (((sPt->u32Year - RTC_YEAR2000) % 10) << 16);
-    u32RegCAL |= ((sPt->u32Month  / 10) << 12);
-    u32RegCAL |= ((sPt->u32Month  % 10) << 8);
-    u32RegCAL |= ((sPt->u32Day    / 10) << 4);
-    u32RegCAL |= (sPt->u32Day     % 10);
+    u32RegCAL  = ((sPt->u32Year - RTC_YEAR2000) / 10UL) << 20;
+    u32RegCAL |= (((sPt->u32Year - RTC_YEAR2000) % 10UL) << 16);
+    u32RegCAL |= ((sPt->u32Month  / 10UL) << 12);
+    u32RegCAL |= ((sPt->u32Month  % 10UL) << 8);
+    u32RegCAL |= ((sPt->u32Day    / 10UL) << 4);
+    u32RegCAL |= (sPt->u32Day     % 10UL);
 
-    u32RegTIME  = ((sPt->u32Hour   / 10) << 20);
-    u32RegTIME |= ((sPt->u32Hour   % 10) << 16);
-    u32RegTIME |= ((sPt->u32Minute / 10) << 12);
-    u32RegTIME |= ((sPt->u32Minute % 10) << 8);
-    u32RegTIME |= ((sPt->u32Second / 10) << 4);
-    u32RegTIME |= (sPt->u32Second % 10);
+    u32RegTIME  = ((sPt->u32Hour   / 10UL) << 20);
+    u32RegTIME |= ((sPt->u32Hour   % 10UL) << 16);
+    u32RegTIME |= ((sPt->u32Minute / 10UL) << 12);
+    u32RegTIME |= ((sPt->u32Minute % 10UL) << 8);
+    u32RegTIME |= ((sPt->u32Second / 10UL) << 4);
+    u32RegTIME |= (sPt->u32Second % 10UL);
 
     /*-----------------------------------------------------------------------------------------------------*/
     /* Set RTC Calender and Time Loading                                                                   */
@@ -416,10 +441,13 @@ void RTC_SetDateAndTime(S_RTC_TIME_DATA_T *sPt)
   */
 void RTC_SetAlarmDateAndTime(S_RTC_TIME_DATA_T *sPt)
 {
-    uint32_t u32RegCALM, u32RegTALM;
+    uint32_t u32RegCALM;
+    uint32_t u32RegTALM;
 
-    if(sPt == 0)
+    if(sPt == NULL)
+    {
         return ;
+    }
 
     /*-----------------------------------------------------------------------------------------------------*/
     /* Set RTC 24/12 hour setting and Day of the Week                                                      */
@@ -433,7 +461,9 @@ void RTC_SetAlarmDateAndTime(S_RTC_TIME_DATA_T *sPt)
         /* Important, range of 12-hour PM mode is 21 up to 32                                               */
         /*-------------------------------------------------------------------------------------------------*/
         if(sPt->u32AmPm == RTC_PM)
-            sPt->u32Hour += 20;
+        {
+            sPt->u32Hour += 20UL;
+        }
     }
     else
     {
@@ -446,19 +476,19 @@ void RTC_SetAlarmDateAndTime(S_RTC_TIME_DATA_T *sPt)
     /*-----------------------------------------------------------------------------------------------------*/
     /* Set RTC Alarm Date and Time                                                                         */
     /*-----------------------------------------------------------------------------------------------------*/
-    u32RegCALM  = ((sPt->u32Year - RTC_YEAR2000) / 10) << 20;
-    u32RegCALM |= (((sPt->u32Year - RTC_YEAR2000) % 10) << 16);
-    u32RegCALM |= ((sPt->u32Month  / 10) << 12);
-    u32RegCALM |= ((sPt->u32Month  % 10) << 8);
-    u32RegCALM |= ((sPt->u32Day    / 10) << 4);
-    u32RegCALM |= (sPt->u32Day    % 10);
+    u32RegCALM  = ((sPt->u32Year - RTC_YEAR2000) / 10UL) << 20;
+    u32RegCALM |= (((sPt->u32Year - RTC_YEAR2000) % 10UL) << 16);
+    u32RegCALM |= ((sPt->u32Month  / 10UL) << 12);
+    u32RegCALM |= ((sPt->u32Month  % 10UL) << 8);
+    u32RegCALM |= ((sPt->u32Day    / 10UL) << 4);
+    u32RegCALM |= (sPt->u32Day    % 10UL);
 
-    u32RegTALM  = ((sPt->u32Hour   / 10) << 20);
-    u32RegTALM |= ((sPt->u32Hour   % 10) << 16);
-    u32RegTALM |= ((sPt->u32Minute / 10) << 12);
-    u32RegTALM |= ((sPt->u32Minute % 10) << 8);
-    u32RegTALM |= ((sPt->u32Second / 10) << 4);
-    u32RegTALM |= (sPt->u32Second % 10);
+    u32RegTALM  = ((sPt->u32Hour   / 10UL) << 20);
+    u32RegTALM |= ((sPt->u32Hour   % 10UL) << 16);
+    u32RegTALM |= ((sPt->u32Minute / 10UL) << 12);
+    u32RegTALM |= ((sPt->u32Minute % 10UL) << 8);
+    u32RegTALM |= ((sPt->u32Second / 10UL) << 4);
+    u32RegTALM |= (sPt->u32Second % 10UL);
 
     RTC_WaitAccessEnable();
     RTC->CALM = (uint32_t)u32RegCALM;
@@ -483,12 +513,12 @@ void RTC_SetDate(uint32_t u32Year, uint32_t u32Month, uint32_t u32Day, uint32_t 
 {
     uint32_t u32RegCAL;
 
-    u32RegCAL  = ((u32Year - RTC_YEAR2000) / 10) << 20;
-    u32RegCAL |= (((u32Year - RTC_YEAR2000) % 10) << 16);
-    u32RegCAL |= ((u32Month / 10) << 12);
-    u32RegCAL |= ((u32Month % 10) << 8);
-    u32RegCAL |= ((u32Day   / 10) << 4);
-    u32RegCAL |= (u32Day   % 10);
+    u32RegCAL  = ((u32Year - RTC_YEAR2000) / 10UL) << 20;
+    u32RegCAL |= (((u32Year - RTC_YEAR2000) % 10UL) << 16);
+    u32RegCAL |= ((u32Month / 10UL) << 12);
+    u32RegCAL |= ((u32Month % 10UL) << 8);
+    u32RegCAL |= ((u32Day   / 10UL) << 4);
+    u32RegCAL |= (u32Day   % 10UL);
 
     RTC_WaitAccessEnable();
 
@@ -515,17 +545,20 @@ void RTC_SetDate(uint32_t u32Year, uint32_t u32Month, uint32_t u32Day, uint32_t 
 void RTC_SetTime(uint32_t u32Hour, uint32_t u32Minute, uint32_t u32Second, uint32_t u32TimeMode, uint32_t u32AmPm)
 {
     uint32_t u32RegTIME;
+    uint32_t u32HourReg = u32Hour;
 
     /* Important, range of 12-hour PM mode is 21 up to 32 */
     if((u32TimeMode == RTC_CLOCK_12) && (u32AmPm == RTC_PM))
-        u32Hour += 20;
+    {
+        u32HourReg += 20UL;
+    }
 
-    u32RegTIME  = ((u32Hour   / 10) << 20);
-    u32RegTIME |= ((u32Hour   % 10) << 16);
-    u32RegTIME |= ((u32Minute / 10) << 12);
-    u32RegTIME |= ((u32Minute % 10) << 8);
-    u32RegTIME |= ((u32Second / 10) << 4);
-    u32RegTIME |= (u32Second % 10);
+    u32RegTIME  = ((u32HourReg   / 10UL) << 20);
+    u32RegTIME |= ((u32HourReg   % 10UL) << 16);
+    u32RegTIME |= ((u32Minute / 10UL) << 12);
+    u32RegTIME |= ((u32Minute % 10UL) << 8);
+    u32RegTIME |= ((u32Second / 10UL) << 4);
+    u32RegTIME |= (u32Second % 10UL);
 
     /*-----------------------------------------------------------------------------------------------------*/
     /* Set RTC 24/12 hour setting and Day of the Week                                                      */
@@ -558,12 +591,12 @@ void RTC_SetAlarmDate(uint32_t u32Year, uint32_t u32Month, uint32_t u32Day)
 {
     uint32_t u32RegCALM;
 
-    u32RegCALM  = ((u32Year - RTC_YEAR2000) / 10) << 20;
-    u32RegCALM |= (((u32Year - RTC_YEAR2000) % 10) << 16);
-    u32RegCALM |= ((u32Month / 10) << 12);
-    u32RegCALM |= ((u32Month % 10) << 8);
-    u32RegCALM |= ((u32Day   / 10) << 4);
-    u32RegCALM |= (u32Day   % 10);
+    u32RegCALM  = ((u32Year - RTC_YEAR2000) / 10UL) << 20;
+    u32RegCALM |= (((u32Year - RTC_YEAR2000) % 10UL) << 16);
+    u32RegCALM |= ((u32Month / 10UL) << 12);
+    u32RegCALM |= ((u32Month % 10UL) << 8);
+    u32RegCALM |= ((u32Day   / 10UL) << 4);
+    u32RegCALM |= (u32Day   % 10UL);
 
     RTC_WaitAccessEnable();
 
@@ -587,17 +620,20 @@ void RTC_SetAlarmDate(uint32_t u32Year, uint32_t u32Month, uint32_t u32Day)
 void RTC_SetAlarmTime(uint32_t u32Hour, uint32_t u32Minute, uint32_t u32Second, uint32_t u32TimeMode, uint32_t u32AmPm)
 {
     uint32_t u32RegTALM;
+    uint32_t u32HourReg = u32Hour;
 
     /* Important, range of 12-hour PM mode is 21 up to 32 */
     if((u32TimeMode == RTC_CLOCK_12) && (u32AmPm == RTC_PM))
-        u32Hour += 20;
+    {
+        u32HourReg += 20UL;
+    }
 
-    u32RegTALM  = ((u32Hour   / 10) << 20);
-    u32RegTALM |= ((u32Hour   % 10) << 16);
-    u32RegTALM |= ((u32Minute / 10) << 12);
-    u32RegTALM |= ((u32Minute % 10) << 8);
-    u32RegTALM |= ((u32Second / 10) << 4);
-    u32RegTALM |= (u32Second % 10);
+    u32RegTALM  = ((u32HourReg   / 10UL) << 20);
+    u32RegTALM |= ((u32HourReg   % 10UL) << 16);
+    u32RegTALM |= ((u32Minute / 10UL) << 12);
+    u32RegTALM |= ((u32Minute % 10UL) << 8);
+    u32RegTALM |= ((u32Second / 10UL) << 4);
+    u32RegTALM |= (u32Second % 10UL);
 
     /*-----------------------------------------------------------------------------------------------------*/
     /* Set RTC 24/12 hour setting and Day of the Week                                                      */
@@ -633,12 +669,12 @@ void RTC_SetAlarmTime(uint32_t u32Hour, uint32_t u32Minute, uint32_t u32Second, 
 void RTC_SetAlarmDateMask(uint8_t u8IsTenYMsk, uint8_t u8IsYMsk, uint8_t u8IsTenMMsk, uint8_t u8IsMMsk, uint8_t u8IsTenDMsk, uint8_t u8IsDMsk)
 {
     RTC_WaitAccessEnable();
-    RTC->CAMSK = (u8IsTenYMsk << RTC_CAMSK_MTENYEAR_Pos) |
-                 (u8IsYMsk    << RTC_CAMSK_MYEAR_Pos) |
-                 (u8IsTenMMsk << RTC_CAMSK_MTENMON_Pos) |
-                 (u8IsMMsk    << RTC_CAMSK_MMON_Pos) |
-                 (u8IsTenDMsk << RTC_CAMSK_MTENDAY_Pos) |
-                 (u8IsDMsk    << RTC_CAMSK_MDAY_Pos);
+    RTC->CAMSK = ((uint32_t)u8IsTenYMsk << RTC_CAMSK_MTENYEAR_Pos) |
+                 ((uint32_t)u8IsYMsk    << RTC_CAMSK_MYEAR_Pos) |
+                 ((uint32_t)u8IsTenMMsk << RTC_CAMSK_MTENMON_Pos) |
+                 ((uint32_t)u8IsMMsk    << RTC_CAMSK_MMON_Pos) |
+                 ((uint32_t)u8IsTenDMsk << RTC_CAMSK_MTENDAY_Pos) |
+                 ((uint32_t)u8IsDMsk    << RTC_CAMSK_MDAY_Pos);
 }
 
 /**
@@ -658,12 +694,12 @@ void RTC_SetAlarmDateMask(uint8_t u8IsTenYMsk, uint8_t u8IsYMsk, uint8_t u8IsTen
 void RTC_SetAlarmTimeMask(uint8_t u8IsTenHMsk, uint8_t u8IsHMsk, uint8_t u8IsTenMMsk, uint8_t u8IsMMsk, uint8_t u8IsTenSMsk, uint8_t u8IsSMsk)
 {
     RTC_WaitAccessEnable();
-    RTC->TAMSK = (u8IsTenHMsk << RTC_TAMSK_MTENHR_Pos) |
-                 (u8IsHMsk    << RTC_TAMSK_MHR_Pos) |
-                 (u8IsTenMMsk << RTC_TAMSK_MTENMIN_Pos) |
-                 (u8IsMMsk    << RTC_TAMSK_MMIN_Pos) |
-                 (u8IsTenSMsk << RTC_TAMSK_MTENSEC_Pos) |
-                 (u8IsSMsk    << RTC_TAMSK_MSEC_Pos);
+    RTC->TAMSK = ((uint32_t)u8IsTenHMsk << RTC_TAMSK_MTENHR_Pos) |
+                 ((uint32_t)u8IsHMsk    << RTC_TAMSK_MHR_Pos) |
+                 ((uint32_t)u8IsTenMMsk << RTC_TAMSK_MTENMIN_Pos) |
+                 ((uint32_t)u8IsMMsk    << RTC_TAMSK_MMIN_Pos) |
+                 ((uint32_t)u8IsTenSMsk << RTC_TAMSK_MTENSEC_Pos) |
+                 ((uint32_t)u8IsSMsk    << RTC_TAMSK_MSEC_Pos);
 }
 
 /**

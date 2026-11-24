@@ -46,8 +46,8 @@ extern "C"
 /*---------------------------------------------------------------------------------------------------------*/
 /*  Constants for EBI data bus width                                                                       */
 /*---------------------------------------------------------------------------------------------------------*/
-#define EBI_BUSWIDTH_8BIT       8   /*!< EBI bus width is 8-bit */
-#define EBI_BUSWIDTH_16BIT      16  /*!< EBI bus width is 16-bit */
+#define EBI_BUSWIDTH_8BIT       8UL   /*!< EBI bus width is 8-bit */
+#define EBI_BUSWIDTH_16BIT      16UL  /*!< EBI bus width is 16-bit */
 
 /*---------------------------------------------------------------------------------------------------------*/
 /*  Constants for EBI CS Active Level                                                                      */

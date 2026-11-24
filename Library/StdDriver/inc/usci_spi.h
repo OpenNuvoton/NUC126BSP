@@ -31,37 +31,37 @@ extern "C"
   @{
 */
 
-#define USPI_MODE_0        (0x0 << USPI_PROTCTL_SCLKMODE_Pos)        /*!< SCLK idle low; data transmit with falling edge and receive with rising edge */
-#define USPI_MODE_1        (0x1 << USPI_PROTCTL_SCLKMODE_Pos)        /*!< SCLK idle low; data transmit with rising edge and receive with falling edge */
-#define USPI_MODE_2        (0x2 << USPI_PROTCTL_SCLKMODE_Pos)        /*!< SCLK idle high; data transmit with rising edge and receive with falling edge */
-#define USPI_MODE_3        (0x3 << USPI_PROTCTL_SCLKMODE_Pos)        /*!< SCLK idle high; data transmit with falling edge and receive with rising edge */
+#define USPI_MODE_0        (0x0UL << USPI_PROTCTL_SCLKMODE_Pos)        /*!< SCLK idle low; data transmit with falling edge and receive with rising edge */
+#define USPI_MODE_1        (0x1UL << USPI_PROTCTL_SCLKMODE_Pos)        /*!< SCLK idle low; data transmit with rising edge and receive with falling edge */
+#define USPI_MODE_2        (0x2UL << USPI_PROTCTL_SCLKMODE_Pos)        /*!< SCLK idle high; data transmit with rising edge and receive with falling edge */
+#define USPI_MODE_3        (0x3UL << USPI_PROTCTL_SCLKMODE_Pos)        /*!< SCLK idle high; data transmit with falling edge and receive with rising edge */
 
 #define USPI_SLAVE         (USPI_PROTCTL_SLAVE_Msk)                  /*!< Set as slave */
-#define USPI_MASTER        (0x0)                                     /*!< Set as master */
+#define USPI_MASTER        (0x0UL)                                   /*!< Set as master */
 
 #define USPI_SS                (USPI_PROTCTL_SS_Msk)                 /*!< Set SS */
-#define USPI_SS_ACTIVE_HIGH    (0x0)                                 /*!< SS active high */
+#define USPI_SS_ACTIVE_HIGH    (0x0UL)                               /*!< SS active high */
 #define USPI_SS_ACTIVE_LOW     (USPI_LINECTL_CTLOINV_Msk)            /*!< SS active low */
 
 /* USCI_SPI Interrupt Mask */
-#define USPI_SSINACT_INT_MASK        (0x001)                         /*!< Slave Slave Inactive interrupt mask */
-#define USPI_SSACT_INT_MASK          (0x002)                         /*!< Slave Slave Active interrupt mask */
-#define USPI_SLVTO_INT_MASK          (0x004)                         /*!< Slave Mode Time-out interrupt mask */
-#define USPI_SLVBE_INT_MASK          (0x008)                         /*!< Slave Mode Bit Count Error interrupt mask */
-#define USPI_TXUDR_INT_MASK          (0x010)                         /*!< Slave Transmit Under Run interrupt mask */
-#define USPI_RXOV_INT_MASK           (0x020)                         /*!< Receive Buffer Overrun interrupt mask */
-#define USPI_TXST_INT_MASK           (0x040)                         /*!< Transmit Start interrupt mask */
-#define USPI_TXEND_INT_MASK          (0x080)                         /*!< Transmit End interrupt mask */
-#define USPI_RXST_INT_MASK           (0x100)                         /*!< Receive Start interrupt mask */
-#define USPI_RXEND_INT_MASK          (0x200)                         /*!< Receive End interrupt mask */
+#define USPI_SSINACT_INT_MASK        (0x001UL)                         /*!< Slave Slave Inactive interrupt mask */
+#define USPI_SSACT_INT_MASK          (0x002UL)                         /*!< Slave Slave Active interrupt mask */
+#define USPI_SLVTO_INT_MASK          (0x004UL)                         /*!< Slave Mode Time-out interrupt mask */
+#define USPI_SLVBE_INT_MASK          (0x008UL)                         /*!< Slave Mode Bit Count Error interrupt mask */
+#define USPI_TXUDR_INT_MASK          (0x010UL)                         /*!< Slave Transmit Under Run interrupt mask */
+#define USPI_RXOV_INT_MASK           (0x020UL)                         /*!< Receive Buffer Overrun interrupt mask */
+#define USPI_TXST_INT_MASK           (0x040UL)                         /*!< Transmit Start interrupt mask */
+#define USPI_TXEND_INT_MASK          (0x080UL)                         /*!< Transmit End interrupt mask */
+#define USPI_RXST_INT_MASK           (0x100UL)                         /*!< Receive Start interrupt mask */
+#define USPI_RXEND_INT_MASK          (0x200UL)                         /*!< Receive End interrupt mask */
 
 /* USCI_SPI Status Mask */
-#define USPI_BUSY_MASK               (0x01)                          /*!< Busy status mask */
-#define USPI_RX_EMPTY_MASK           (0x02)                          /*!< RX empty status mask */
-#define USPI_RX_FULL_MASK            (0x04)                          /*!< RX full status mask */
-#define USPI_TX_EMPTY_MASK           (0x08)                          /*!< TX empty status mask */
-#define USPI_TX_FULL_MASK            (0x10)                          /*!< TX full status mask */
-#define USPI_SSLINE_STS_MASK         (0x20)                          /*!< USCI_SPI_SS line status mask */
+#define USPI_BUSY_MASK               (0x01UL)                          /*!< Busy status mask */
+#define USPI_RX_EMPTY_MASK           (0x02UL)                          /*!< RX empty status mask */
+#define USPI_RX_FULL_MASK            (0x04UL)                          /*!< RX full status mask */
+#define USPI_TX_EMPTY_MASK           (0x08UL)                          /*!< TX empty status mask */
+#define USPI_TX_FULL_MASK            (0x10UL)                          /*!< TX full status mask */
+#define USPI_SSLINE_STS_MASK         (0x20UL)                          /*!< USCI_SPI_SS line status mask */
 
 /*@}*/ /* end of group USCI_SPI_EXPORTED_CONSTANTS */
 
@@ -131,7 +131,7 @@ extern "C"
   * @return None
   * \hideinitializer
   */
-#define USPI_WRITE_TX(uspi, u32TxData) ( (uspi)->TXDAT = u32TxData )
+#define USPI_WRITE_TX(uspi, u32TxData) ( (uspi)->TXDAT = (u32TxData) )
 
 /**
   * @brief      Set USCI_SPI_SS pin to high state.
@@ -166,7 +166,7 @@ extern "C"
   * @return None
   * \hideinitializer
   */
-#define USPI_SET_SUSPEND_CYCLE(uspi, u32SuspCycle) ( (uspi)->PROTCTL = ((uspi)->PROTCTL & ~USPI_PROTCTL_SUSPITV_Msk) | (u32SuspCycle << USPI_PROTCTL_SUSPITV_Pos) )
+#define USPI_SET_SUSPEND_CYCLE(uspi, u32SuspCycle) ( (uspi)->PROTCTL = ((uspi)->PROTCTL & ~USPI_PROTCTL_SUSPITV_Msk) | ((u32SuspCycle) << USPI_PROTCTL_SUSPITV_Pos) )
 
 /**
   * @brief  Set the USCI_SPI transfer sequence with LSB first.
@@ -193,10 +193,14 @@ extern "C"
   */
 static __INLINE void USPI_SET_DATA_WIDTH(USPI_T *uspi, uint32_t u32Width)
 {
-    if(u32Width == 16)
-        u32Width = 0;
+    uint32_t u32DWidth = u32Width;
 
-    uspi->LINECTL = (uspi->LINECTL & ~USPI_LINECTL_DWIDTH_Msk) | (u32Width << USPI_LINECTL_DWIDTH_Pos);
+    if(u32DWidth == 16UL)
+    {
+        u32DWidth = 0UL;
+    }
+
+    uspi->LINECTL = (uspi->LINECTL & ~USPI_LINECTL_DWIDTH_Msk) | (u32DWidth << USPI_LINECTL_DWIDTH_Pos);
 }
 
 /**
@@ -250,7 +254,7 @@ static __INLINE void USPI_SET_DATA_WIDTH(USPI_T *uspi, uint32_t u32Width)
   * @return None
   * \hideinitializer
   */
-#define USPI_CLR_PROT_INT_FLAG(uspi,u32IntTypeFlag)    ( (uspi)->PROTSTS = u32IntTypeFlag)
+#define USPI_CLR_PROT_INT_FLAG(uspi,u32IntTypeFlag)    ( (uspi)->PROTSTS = (u32IntTypeFlag))
 
 /**
   * @brief Get buffer interrupt flag/status.
@@ -269,7 +273,7 @@ static __INLINE void USPI_SET_DATA_WIDTH(USPI_T *uspi, uint32_t u32Width)
   * @return None
   * \hideinitializer
   */
-#define USPI_CLR_BUF_INT_FLAG(uspi,u32IntTypeFlag)    ( (uspi)->BUFSTS = u32IntTypeFlag)
+#define USPI_CLR_BUF_INT_FLAG(uspi,u32IntTypeFlag)    ( (uspi)->BUFSTS = (u32IntTypeFlag))
 
 /**
   * @brief Enable specified protocol interrupt.
@@ -352,12 +356,12 @@ void USPI_ClearTxBuf(USPI_T *uspi);
 void USPI_DisableAutoSS(USPI_T *uspi);
 void USPI_EnableAutoSS(USPI_T *uspi, uint32_t u32SSPinMask, uint32_t u32ActiveLevel);
 uint32_t USPI_SetBusClock(USPI_T *uspi, uint32_t u32BusClock);
-uint32_t USPI_GetBusClock(USPI_T *uspi);
+uint32_t USPI_GetBusClock(const USPI_T *uspi);
 void USPI_EnableInt(USPI_T *uspi, uint32_t u32Mask);
 void USPI_DisableInt(USPI_T *uspi, uint32_t u32Mask);
-uint32_t USPI_GetIntFlag(USPI_T *uspi, uint32_t u32Mask);
+uint32_t USPI_GetIntFlag(const USPI_T *uspi, uint32_t u32Mask);
 void USPI_ClearIntFlag(USPI_T *uspi, uint32_t u32Mask);
-uint32_t USPI_GetStatus(USPI_T *uspi, uint32_t u32Mask);
+uint32_t USPI_GetStatus(const USPI_T *uspi, uint32_t u32Mask);
 void USPI_EnableWakeup(USPI_T *uspi);
 void USPI_DisableWakeup(USPI_T *uspi);
 

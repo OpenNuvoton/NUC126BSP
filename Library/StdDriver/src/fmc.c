@@ -44,9 +44,13 @@ int32_t g_FMC_i32ErrCode = 0; /*!< FMC global error code */
 void FMC_SetBootSource(int32_t i32BootSrc)
 {
     if(i32BootSrc)
+    {
         FMC->ISPCTL |= FMC_ISPCTL_BS_Msk; /* Boot from LDROM */
+    }
     else
+    {
         FMC->ISPCTL &= ~FMC_ISPCTL_BS_Msk;/* Boot from APROM */
+    }
 }
 
 
@@ -206,9 +210,13 @@ void FMC_EnableSPUpdate(void)
 int32_t FMC_GetBootSource(void)
 {
     if(FMC->ISPCTL & FMC_ISPCTL_BS_Msk)
+    {
         return 1;
+    }
     else
+    {
         return 0;
+    }
 }
 
 
@@ -269,10 +277,13 @@ int32_t FMC_ReadConfig(uint32_t *u32Config, uint32_t u32Count)
 
     g_FMC_i32ErrCode = 0;
 
-    for(i = 0; i < u32Count; i++)
+    for(i = 0UL; i < u32Count; i++)
     {
-        u32Config[i] = FMC_Read(FMC_CONFIG_BASE + i * 4);
-        if (g_FMC_i32ErrCode != 0) i32ret = -1;
+        u32Config[i] = FMC_Read(FMC_CONFIG_BASE + (i * 4UL));
+        if (g_FMC_i32ErrCode != 0)
+        {
+            i32ret = -1;
+        }
     }
 
     return i32ret;
@@ -296,20 +307,29 @@ int32_t FMC_ReadConfig(uint32_t *u32Config, uint32_t u32Count)
   * @note       Global error code g_FMC_i32ErrCode
   *             -1  Program failed or time-out
   */
-int32_t FMC_WriteConfig(uint32_t *u32Config, uint32_t u32Count)
+int32_t FMC_WriteConfig(const uint32_t *u32Config, uint32_t u32Count)
 {
     uint32_t i;
     int32_t i32ret = 0;
 
     g_FMC_i32ErrCode = 0;
 
-    for(i = 0; i < u32Count; i++)
+    for(i = 0UL; i < u32Count; i++)
     {
-        FMC_Write(FMC_CONFIG_BASE + i * 4, u32Config[i]);
-        if (g_FMC_i32ErrCode != 0) i32ret = -1;
+        (void)FMC_Write(FMC_CONFIG_BASE + (i * 4UL), u32Config[i]);
+        if (g_FMC_i32ErrCode != 0)
+        {
+            i32ret = -1;
+        }
 
-        if(FMC_Read(FMC_CONFIG_BASE + i * 4) != u32Config[i]) i32ret = -1;
-        if (g_FMC_i32ErrCode != 0) i32ret = -1;
+        if(FMC_Read(FMC_CONFIG_BASE + (i * 4UL)) != u32Config[i])
+        {
+            i32ret = -1;
+        }
+        if (g_FMC_i32ErrCode != 0)
+        {
+            i32ret = -1;
+        }
     }
 
     return i32ret;

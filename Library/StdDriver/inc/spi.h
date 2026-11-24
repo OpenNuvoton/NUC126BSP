@@ -37,82 +37,82 @@ extern "C"
 #define SPI_MODE_3        (SPI_CTL_CLKPOL_Msk | SPI_CTL_TXNEG_Msk)        /*!< CLKPOL=1; RXNEG=0; TXNEG=1 */
 
 #define SPI_SLAVE         (SPI_CTL_SLAVE_Msk)                             /*!< Set as slave */
-#define SPI_MASTER        (0x0)                                           /*!< Set as master */
+#define SPI_MASTER        (0x0UL)                                         /*!< Set as master */
 
 #define SPI_SS                (SPI_SSCTL_SS_Msk)                          /*!< Set SS */
 #define SPI_SS_ACTIVE_HIGH    (SPI_SSCTL_SSACTPOL_Msk)                    /*!< SS active high */
-#define SPI_SS_ACTIVE_LOW     (0x0)                                       /*!< SS active low */
+#define SPI_SS_ACTIVE_LOW     (0x0UL)                                     /*!< SS active low */
 
 /* SPI Interrupt Mask */
-#define SPI_UNIT_INT_MASK                (0x001)                          /*!< Unit transfer interrupt mask */
-#define SPI_SSACT_INT_MASK               (0x002)                          /*!< Slave selection signal active interrupt mask */
-#define SPI_SSINACT_INT_MASK             (0x004)                          /*!< Slave selection signal inactive interrupt mask */
-#define SPI_SLVUR_INT_MASK               (0x008)                          /*!< Slave under run interrupt mask */
-#define SPI_SLVBE_INT_MASK               (0x010)                          /*!< Slave bit count error interrupt mask */
-#define SPI_TXUF_INT_MASK                (0x040)                          /*!< Slave TX underflow interrupt mask */
-#define SPI_FIFO_TXTH_INT_MASK           (0x080)                          /*!< FIFO TX threshold interrupt mask */
-#define SPI_FIFO_RXTH_INT_MASK           (0x100)                          /*!< FIFO RX threshold interrupt mask */
-#define SPI_FIFO_RXOV_INT_MASK           (0x200)                          /*!< FIFO RX overrun interrupt mask */
-#define SPI_FIFO_RXTO_INT_MASK           (0x400)                          /*!< FIFO RX time-out interrupt mask */
+#define SPI_UNIT_INT_MASK                (0x001UL)                          /*!< Unit transfer interrupt mask */
+#define SPI_SSACT_INT_MASK               (0x002UL)                          /*!< Slave selection signal active interrupt mask */
+#define SPI_SSINACT_INT_MASK             (0x004UL)                          /*!< Slave selection signal inactive interrupt mask */
+#define SPI_SLVUR_INT_MASK               (0x008UL)                          /*!< Slave under run interrupt mask */
+#define SPI_SLVBE_INT_MASK               (0x010UL)                          /*!< Slave bit count error interrupt mask */
+#define SPI_TXUF_INT_MASK                (0x040UL)                          /*!< Slave TX underflow interrupt mask */
+#define SPI_FIFO_TXTH_INT_MASK           (0x080UL)                          /*!< FIFO TX threshold interrupt mask */
+#define SPI_FIFO_RXTH_INT_MASK           (0x100UL)                          /*!< FIFO RX threshold interrupt mask */
+#define SPI_FIFO_RXOV_INT_MASK           (0x200UL)                          /*!< FIFO RX overrun interrupt mask */
+#define SPI_FIFO_RXTO_INT_MASK           (0x400UL)                          /*!< FIFO RX time-out interrupt mask */
 
 /* SPI Status Mask */
-#define SPI_BUSY_MASK                    (0x01)                           /*!< Busy status mask */
-#define SPI_RX_EMPTY_MASK                (0x02)                           /*!< RX empty status mask */
-#define SPI_RX_FULL_MASK                 (0x04)                           /*!< RX full status mask */
-#define SPI_TX_EMPTY_MASK                (0x08)                           /*!< TX empty status mask */
-#define SPI_TX_FULL_MASK                 (0x10)                           /*!< TX full status mask */
-#define SPI_TXRX_RESET_MASK              (0x20)                           /*!< TX or RX reset status mask */
-#define SPI_SPIEN_STS_MASK               (0x40)                           /*!< SPIEN status mask */
-#define SPI_SSLINE_STS_MASK              (0x80)                           /*!< SPIx_SS line status mask */
+#define SPI_BUSY_MASK                    (0x01UL)                           /*!< Busy status mask */
+#define SPI_RX_EMPTY_MASK                (0x02UL)                           /*!< RX empty status mask */
+#define SPI_RX_FULL_MASK                 (0x04UL)                           /*!< RX full status mask */
+#define SPI_TX_EMPTY_MASK                (0x08UL)                           /*!< TX empty status mask */
+#define SPI_TX_FULL_MASK                 (0x10UL)                           /*!< TX full status mask */
+#define SPI_TXRX_RESET_MASK              (0x20UL)                           /*!< TX or RX reset status mask */
+#define SPI_SPIEN_STS_MASK               (0x40UL)                           /*!< SPIEN status mask */
+#define SPI_SSLINE_STS_MASK              (0x80UL)                           /*!< SPIx_SS line status mask */
 
 
 /* SPII2S Data Width */
-#define SPII2S_DATABIT_8           (0 << SPI_I2SCTL_WDWIDTH_Pos)      /*!< SPII2S data width is 8-bit */
-#define SPII2S_DATABIT_16          (1 << SPI_I2SCTL_WDWIDTH_Pos)      /*!< SPII2S data width is 16-bit */
-#define SPII2S_DATABIT_24          (2 << SPI_I2SCTL_WDWIDTH_Pos)      /*!< SPII2S data width is 24-bit */
-#define SPII2S_DATABIT_32          (3 << SPI_I2SCTL_WDWIDTH_Pos)      /*!< SPII2S data width is 32-bit */
+#define SPII2S_DATABIT_8           (0UL << SPI_I2SCTL_WDWIDTH_Pos)      /*!< SPII2S data width is 8-bit */
+#define SPII2S_DATABIT_16          (1UL << SPI_I2SCTL_WDWIDTH_Pos)      /*!< SPII2S data width is 16-bit */
+#define SPII2S_DATABIT_24          (2UL << SPI_I2SCTL_WDWIDTH_Pos)      /*!< SPII2S data width is 24-bit */
+#define SPII2S_DATABIT_32          (3UL << SPI_I2SCTL_WDWIDTH_Pos)      /*!< SPII2S data width is 32-bit */
 
 /* SPII2S Audio Format */
 #define SPII2S_MONO                SPI_I2SCTL_MONO_Msk                /*!< Monaural channel */
-#define SPII2S_STEREO              0                                  /*!< Stereo channel */
+#define SPII2S_STEREO              0UL                                  /*!< Stereo channel */
 
 /* SPII2S Data Format */
-#define SPII2S_FORMAT_I2S          (0<<SPI_I2SCTL_FORMAT_Pos)         /*!< I2S data format */
-#define SPII2S_FORMAT_MSB          (1<<SPI_I2SCTL_FORMAT_Pos)         /*!< MSB justified data format */
-#define SPII2S_FORMAT_PCMA         (2<<SPI_I2SCTL_FORMAT_Pos)         /*!< PCM mode A data format */
-#define SPII2S_FORMAT_PCMB         (3<<SPI_I2SCTL_FORMAT_Pos)         /*!< PCM mode B data format */
+#define SPII2S_FORMAT_I2S          (0UL<<SPI_I2SCTL_FORMAT_Pos)         /*!< I2S data format */
+#define SPII2S_FORMAT_MSB          (1UL<<SPI_I2SCTL_FORMAT_Pos)         /*!< MSB justified data format */
+#define SPII2S_FORMAT_PCMA         (2UL<<SPI_I2SCTL_FORMAT_Pos)         /*!< PCM mode A data format */
+#define SPII2S_FORMAT_PCMB         (3UL<<SPI_I2SCTL_FORMAT_Pos)         /*!< PCM mode B data format */
 
 /* SPII2S Operation mode */
 #define SPII2S_MODE_SLAVE          SPI_I2SCTL_SLAVE_Msk               /*!< As slave mode */
-#define SPII2S_MODE_MASTER         0                                  /*!< As master mode */
+#define SPII2S_MODE_MASTER         0UL                                  /*!< As master mode */
 
 /* SPII2S TX FIFO Threshold */
-#define SPII2S_FIFO_TX_LEVEL_WORD_0    0                              /*!< TX threshold is 0 word */
-#define SPII2S_FIFO_TX_LEVEL_WORD_1    (1 << SPI_FIFOCTL_TXTH_Pos)    /*!< TX threshold is 1 word */
-#define SPII2S_FIFO_TX_LEVEL_WORD_2    (2 << SPI_FIFOCTL_TXTH_Pos)    /*!< TX threshold is 2 words */
-#define SPII2S_FIFO_TX_LEVEL_WORD_3    (3 << SPI_FIFOCTL_TXTH_Pos)    /*!< TX threshold is 3 words */
+#define SPII2S_FIFO_TX_LEVEL_WORD_0    0UL                              /*!< TX threshold is 0 word */
+#define SPII2S_FIFO_TX_LEVEL_WORD_1    (1UL << SPI_FIFOCTL_TXTH_Pos)    /*!< TX threshold is 1 word */
+#define SPII2S_FIFO_TX_LEVEL_WORD_2    (2UL << SPI_FIFOCTL_TXTH_Pos)    /*!< TX threshold is 2 words */
+#define SPII2S_FIFO_TX_LEVEL_WORD_3    (3UL << SPI_FIFOCTL_TXTH_Pos)    /*!< TX threshold is 3 words */
 /* SPII2S RX FIFO Threshold */
-#define SPII2S_FIFO_RX_LEVEL_WORD_1    0                              /*!< RX threshold is 1 word */
-#define SPII2S_FIFO_RX_LEVEL_WORD_2    (1 << SPI_FIFOCTL_RXTH_Pos)    /*!< RX threshold is 2 words */
-#define SPII2S_FIFO_RX_LEVEL_WORD_3    (2 << SPI_FIFOCTL_RXTH_Pos)    /*!< RX threshold is 3 words */
-#define SPII2S_FIFO_RX_LEVEL_WORD_4    (3 << SPI_FIFOCTL_RXTH_Pos)    /*!< RX threshold is 4 words */
+#define SPII2S_FIFO_RX_LEVEL_WORD_1    0UL                              /*!< RX threshold is 1 word */
+#define SPII2S_FIFO_RX_LEVEL_WORD_2    (1UL << SPI_FIFOCTL_RXTH_Pos)    /*!< RX threshold is 2 words */
+#define SPII2S_FIFO_RX_LEVEL_WORD_3    (2UL << SPI_FIFOCTL_RXTH_Pos)    /*!< RX threshold is 3 words */
+#define SPII2S_FIFO_RX_LEVEL_WORD_4    (3UL << SPI_FIFOCTL_RXTH_Pos)    /*!< RX threshold is 4 words */
 
 /* SPII2S Record Channel */
-#define SPII2S_MONO_RIGHT          0                                  /*!< Record mono right channel */
+#define SPII2S_MONO_RIGHT          0UL                                  /*!< Record mono right channel */
 #define SPII2S_MONO_LEFT           SPI_I2SCTL_RXLCH_Msk               /*!< Record mono left channel */
 
 /* SPII2S Channel */
-#define SPII2S_RIGHT               0                                  /*!< Select right channel */
-#define SPII2S_LEFT                1                                  /*!< Select left channel */
+#define SPII2S_RIGHT               0UL                                /*!< Select right channel */
+#define SPII2S_LEFT                1UL                                /*!< Select left channel */
 
 /* SPII2S Interrupt Mask */
-#define SPII2S_FIFO_TXTH_INT_MASK           (0x01)                          /*!< TX FIFO threshold interrupt mask */
-#define SPII2S_FIFO_RXTH_INT_MASK           (0x02)                          /*!< RX FIFO threshold interrupt mask */
-#define SPII2S_FIFO_RXOV_INT_MASK           (0x04)                          /*!< RX FIFO overrun interrupt mask */
-#define SPII2S_FIFO_RXTO_INT_MASK           (0x08)                          /*!< RX FIFO time-out interrupt mask */
-#define SPII2S_TXUF_INT_MASK                (0x10)                          /*!< TX FIFO underflow interrupt mask */
-#define SPII2S_RIGHT_ZC_INT_MASK            (0x20)                          /*!< Right channel zero cross interrupt mask */
-#define SPII2S_LEFT_ZC_INT_MASK             (0x40)                          /*!< Left channel zero cross interrupt mask */
+#define SPII2S_FIFO_TXTH_INT_MASK           (0x01UL)                          /*!< TX FIFO threshold interrupt mask */
+#define SPII2S_FIFO_RXTH_INT_MASK           (0x02UL)                          /*!< RX FIFO threshold interrupt mask */
+#define SPII2S_FIFO_RXOV_INT_MASK           (0x04UL)                          /*!< RX FIFO overrun interrupt mask */
+#define SPII2S_FIFO_RXTO_INT_MASK           (0x08UL)                          /*!< RX FIFO time-out interrupt mask */
+#define SPII2S_TXUF_INT_MASK                (0x10UL)                          /*!< TX FIFO underflow interrupt mask */
+#define SPII2S_RIGHT_ZC_INT_MASK            (0x20UL)                          /*!< Right channel zero cross interrupt mask */
+#define SPII2S_LEFT_ZC_INT_MASK             (0x40UL)                          /*!< Left channel zero cross interrupt mask */
 
 /*@}*/ /* end of group SPI_EXPORTED_CONSTANTS */
 
@@ -294,7 +294,7 @@ extern "C"
   * @return     None.
   * @details    The data width can be 8 ~ 32 bits.
   */
-#define SPI_SET_DATA_WIDTH(spi, u32Width)   ((spi)->CTL = ((spi)->CTL & ~SPI_CTL_DWIDTH_Msk) | (((u32Width)&0x1F) << SPI_CTL_DWIDTH_Pos))
+#define SPI_SET_DATA_WIDTH(spi, u32Width)   ((spi)->CTL = ((spi)->CTL & ~SPI_CTL_DWIDTH_Msk) | (((u32Width)&0x1FUL) << SPI_CTL_DWIDTH_Pos))
 
 /**
   * @brief      Get the SPI busy state.
@@ -334,9 +334,13 @@ extern "C"
 static __INLINE void SPII2S_ENABLE_TX_ZCD(SPI_T *i2s, uint32_t u32ChMask)
 {
     if(u32ChMask == SPII2S_RIGHT)
+    {
         i2s->I2SCTL |= SPI_I2SCTL_RZCEN_Msk;
+    }
     else
+    {
         i2s->I2SCTL |= SPI_I2SCTL_LZCEN_Msk;
+    }
 }
 
 /**
@@ -351,9 +355,13 @@ static __INLINE void SPII2S_ENABLE_TX_ZCD(SPI_T *i2s, uint32_t u32ChMask)
 static __INLINE void SPII2S_DISABLE_TX_ZCD(SPI_T *i2s, uint32_t u32ChMask)
 {
     if(u32ChMask == SPII2S_RIGHT)
+    {
         i2s->I2SCTL &= ~SPI_I2SCTL_RZCEN_Msk;
+    }
     else
+    {
         i2s->I2SCTL &= ~SPI_I2SCTL_LZCEN_Msk;
+    }
 }
 
 /**
@@ -524,19 +532,19 @@ static __INLINE void SPII2S_SET_MONO_RX_CHANNEL(SPI_T *i2s, uint32_t u32Ch)
 
 /* Function prototype declaration */
 uint32_t SPI_Open(SPI_T *spi, uint32_t u32MasterSlave, uint32_t u32SPIMode, uint32_t u32DataWidth, uint32_t u32BusClock);
-void SPI_Close(SPI_T *spi);
+void SPI_Close(const SPI_T *spi);
 void SPI_ClearRxFIFO(SPI_T *spi);
 void SPI_ClearTxFIFO(SPI_T *spi);
 void SPI_DisableAutoSS(SPI_T *spi);
 void SPI_EnableAutoSS(SPI_T *spi, uint32_t u32SSPinMask, uint32_t u32ActiveLevel);
 uint32_t SPI_SetBusClock(SPI_T *spi, uint32_t u32BusClock);
 void SPI_SetFIFO(SPI_T *spi, uint32_t u32TxThreshold, uint32_t u32RxThreshold);
-uint32_t SPI_GetBusClock(SPI_T *spi);
+uint32_t SPI_GetBusClock(const SPI_T *spi);
 void SPI_EnableInt(SPI_T *spi, uint32_t u32Mask);
 void SPI_DisableInt(SPI_T *spi, uint32_t u32Mask);
-uint32_t SPI_GetIntFlag(SPI_T *spi, uint32_t u32Mask);
+uint32_t SPI_GetIntFlag(const SPI_T *spi, uint32_t u32Mask);
 void SPI_ClearIntFlag(SPI_T *spi, uint32_t u32Mask);
-uint32_t SPI_GetStatus(SPI_T *spi, uint32_t u32Mask);
+uint32_t SPI_GetStatus(const SPI_T *spi, uint32_t u32Mask);
 
 uint32_t SPII2S_Open(SPI_T *i2s, uint32_t u32MasterSlave, uint32_t u32SampleRate, uint32_t u32WordWidth, uint32_t u32Channels, uint32_t u32DataFormat);
 void SPII2S_Close(SPI_T *i2s);

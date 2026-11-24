@@ -59,35 +59,48 @@ void TPWM_SetCounterClockSource(TIMER_T *timer, uint32_t u32CntClkSrc)
   */
 uint32_t TPWM_ConfigOutputFreqAndDuty(TIMER_T *timer, uint32_t u32Frequency, uint32_t u32DutyCycle)
 {
-    uint32_t u32PWMClockFreq, u32TargetFreq;
-    uint32_t u32Prescaler = 0x1000, u32Period, u32CMP;
+    uint32_t u32PWMClockFreq;
+    uint32_t u32TargetFreq;
+    uint32_t u32Prescaler = 0x1000;
+    uint32_t u32Period;
+    uint32_t u32CMP;
 
     SystemCoreClockUpdate();
     if((timer == TIMER0) || (timer == TIMER1))
     {
         if(CLK->CLKSEL0 & CLK_CLKSEL0_PCLK0SEL_Msk)
+        {
             u32PWMClockFreq = (SystemCoreClock >> 1);
+        }
         else
+        {
             u32PWMClockFreq = SystemCoreClock;
+        }
 
     }
     else
     {
         if(CLK->CLKSEL0 & CLK_CLKSEL0_PCLK1SEL_Msk)
+        {
             u32PWMClockFreq = (SystemCoreClock >> 1);
+        }
         else
+        {
             u32PWMClockFreq = SystemCoreClock;
+        }
 
     }
 
     /* Calculate u16PERIOD and u16PSC */
-    for(u32Prescaler = 1; u32Prescaler <= 0x1000; u32Prescaler++)
+    for(u32Prescaler = 1UL; u32Prescaler <= 0x1000UL; u32Prescaler++)
     {
         u32Period = (u32PWMClockFreq / u32Prescaler) / u32Frequency;
 
         /* If target u32Period is larger than 0x10000, need to use a larger prescaler */
-        if(u32Period > 0x10000)
+        if(u32Period > 0x10000UL)
+        {
             continue;
+        }
 
         break;
     }
@@ -101,16 +114,16 @@ uint32_t TPWM_ConfigOutputFreqAndDuty(TIMER_T *timer, uint32_t u32Frequency, uin
     timer->PWMCTL = (timer->PWMCTL & ~TIMER_PWMCTL_CNTMODE_Msk) | (TPWM_AUTO_RELOAD_MODE << TIMER_PWMCTL_CNTMODE_Pos);
 
     /* Convert to real register value */
-    TPWM_SET_PRESCALER(timer, (u32Prescaler - 1));
+    TPWM_SET_PRESCALER(timer, (u32Prescaler - 1UL));
 
-    TPWM_SET_PERIOD(timer, (u32Period - 1));
+    TPWM_SET_PERIOD(timer, (u32Period - 1UL));
     if(u32DutyCycle)
     {
-        u32CMP = (u32DutyCycle * u32Period) / 100;
+        u32CMP = (u32DutyCycle * u32Period) / 100UL;
     }
     else
     {
-        u32CMP = 0;
+        u32CMP = 0UL;
     }
 
     TPWM_SET_CMPDAT(timer, u32CMP);
@@ -262,8 +275,8 @@ void TPWM_DisableTriggerADC(TIMER_T *timer)
   */
 void TPWM_EnableFaultBrake(TIMER_T *timer, uint32_t u32CH0Level, uint32_t u32CH1Level, uint32_t u32BrakeSource)
 {
-    timer->PWMFAILBRK |= ((u32BrakeSource >> 16) & 0xF);
-    timer->PWMBRKCTL |= (u32BrakeSource & 0xFFFF) | (u32CH0Level << TIMER_PWMBRKCTL_BRKAEVEN_Pos) | (u32CH1Level << TIMER_PWMBRKCTL_BRKAODD_Pos);
+    timer->PWMFAILBRK |= ((u32BrakeSource >> 16) & 0xFUL);
+    timer->PWMBRKCTL |= (u32BrakeSource & 0xFFFFUL) | (u32CH0Level << TIMER_PWMBRKCTL_BRKAEVEN_Pos) | (u32CH1Level << TIMER_PWMBRKCTL_BRKAODD_Pos);
 }
 
 /**
@@ -316,9 +329,9 @@ void TPWM_DisableFaultBrakeInt(TIMER_T *timer, uint32_t u32IntSource)
   *
   * @details    This function is used to indicate fault brake interrupt flag occurred or not of selected source.
   */
-uint32_t TPWM_GetFaultBrakeIntFlag(TIMER_T *timer, uint32_t u32IntSource)
+uint32_t TPWM_GetFaultBrakeIntFlag(const TIMER_T *timer, uint32_t u32IntSource)
 {
-    return ((timer->PWMINTSTS1 & (0x3 << u32IntSource)) ? 1 : 0);
+    return (((timer->PWMINTSTS1 & (0x3UL << u32IntSource)) != 0UL) ? 1UL : 0UL);
 }
 
 /**
@@ -336,7 +349,7 @@ uint32_t TPWM_GetFaultBrakeIntFlag(TIMER_T *timer, uint32_t u32IntSource)
   */
 void TPWM_ClearFaultBrakeIntFlag(TIMER_T *timer, uint32_t u32IntSource)
 {
-    timer->PWMINTSTS1 = (0x3 << u32IntSource);
+    timer->PWMINTSTS1 = (0x3UL << u32IntSource);
 }
 
 /**

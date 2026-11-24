@@ -73,13 +73,13 @@ uint32_t CRC_GetChecksum(void)
     {
         case CRC_CCITT:
         case CRC_16:
-            return (CRC->CHECKSUM & 0xFFFF);
+            return (CRC->CHECKSUM & 0xFFFFUL);
 
         case CRC_32:
             return (CRC->CHECKSUM);
 
         case CRC_8:
-            return (CRC->CHECKSUM & 0xFF);
+            return (CRC->CHECKSUM & 0xFFUL);
 
         default:
             return 0;

@@ -260,7 +260,7 @@ static __INLINE int32_t FMC_Write(uint32_t u32Addr, uint32_t u32Data)
     FMC->ISPCMD = FMC_ISPCMD_PROGRAM;
     FMC->ISPADDR = u32Addr;
     FMC->ISPDAT = u32Data;
-    FMC->ISPTRG = 0x1;
+    FMC->ISPTRG = 0x1UL;
 #if ISBEN
     __ISB();
 #endif
@@ -268,7 +268,7 @@ static __INLINE int32_t FMC_Write(uint32_t u32Addr, uint32_t u32Data)
     u32TimeOutCnt = FMC_TIMEOUT_WRITE;
     while(FMC->ISPTRG)
     {
-        if(--u32TimeOutCnt == 0)
+        if(--u32TimeOutCnt == 0UL)
         {
             g_FMC_i32ErrCode = -1;
             return -1;
@@ -305,14 +305,14 @@ static __INLINE int32_t FMC_Write8(uint32_t u32Addr, uint32_t u32Data0, uint32_t
     FMC->ISPADDR = u32Addr;
     FMC->MPDAT0 = u32Data0;
     FMC->MPDAT1 = u32Data1;
-    FMC->ISPTRG = 0x1;
+    FMC->ISPTRG = 0x1UL;
 #if ISBEN
     __ISB();
 #endif
     u32TimeOutCnt = FMC_TIMEOUT_WRITE;
     while(FMC->ISPTRG)
     {
-        if(--u32TimeOutCnt == 0)
+        if(--u32TimeOutCnt == 0UL)
         {
             g_FMC_i32ErrCode = -1;
             return -1;
@@ -344,18 +344,18 @@ static __INLINE uint32_t FMC_Read(uint32_t u32Addr)
 
     FMC->ISPCMD = FMC_ISPCMD_READ;
     FMC->ISPADDR = u32Addr;
-    FMC->ISPDAT = 0;
-    FMC->ISPTRG = 0x1;
+    FMC->ISPDAT = 0UL;
+    FMC->ISPTRG = 0x1UL;
 #if ISBEN
     __ISB();
 #endif
     u32TimeOutCnt = FMC_TIMEOUT_READ;
     while(FMC->ISPTRG)
     {
-        if(--u32TimeOutCnt == 0)
+        if(--u32TimeOutCnt == 0UL)
         {
             g_FMC_i32ErrCode = -1;
-            return 0xFFFFFFFF;
+            return 0xFFFFFFFFUL;
         }
     }
 
@@ -387,15 +387,17 @@ static __INLINE int32_t FMC_Erase(uint32_t u32Addr)
     FMC->ISPCMD = FMC_ISPCMD_PAGE_ERASE;
     FMC->ISPADDR = u32Addr;
     if(u32Addr == FMC_SPROM_BASE)
+    {
         FMC->ISPDAT = 0x0055AA03;
-    FMC->ISPTRG = 0x1;
+    }
+    FMC->ISPTRG = 0x1UL;
 #if ISBEN
     __ISB();
 #endif
     u32TimeOutCnt = FMC_TIMEOUT_ERASE;
     while(FMC->ISPTRG)
     {
-        if(--u32TimeOutCnt == 0)
+        if(--u32TimeOutCnt == 0UL)
         {
             g_FMC_i32ErrCode = -1;
             i32ret = -1;
@@ -433,19 +435,19 @@ static __INLINE uint32_t FMC_ReadUID(uint8_t u8Index)
     g_FMC_i32ErrCode = 0;
 
     FMC->ISPCMD = FMC_ISPCMD_READ_UID;
-    FMC->ISPADDR = (u8Index << 2);
-    FMC->ISPDAT = 0;
-    FMC->ISPTRG = 0x1;
+    FMC->ISPADDR = ((uint32_t)u8Index << 2);
+    FMC->ISPDAT = 0UL;
+    FMC->ISPTRG = 0x1UL;
 #if ISBEN
     __ISB();
 #endif
     u32TimeOutCnt = FMC_TIMEOUT_READ;
     while(FMC->ISPTRG)
     {
-        if(--u32TimeOutCnt == 0)
+        if(--u32TimeOutCnt == 0UL)
         {
             g_FMC_i32ErrCode = -1;
-            return 0xFFFFFFFF;
+            return 0xFFFFFFFFUL;
         }
     }
 
@@ -480,10 +482,10 @@ static __INLINE uint32_t FMC_ReadCID(void)
     u32TimeOutCnt = FMC_TIMEOUT_READ;
     while(FMC->ISPTRG & FMC_ISPTRG_ISPGO_Msk)    /* Waiting for ISP Done */
     {
-        if(--u32TimeOutCnt == 0)
+        if(--u32TimeOutCnt == 0UL)
         {
             g_FMC_i32ErrCode = -1;
-            return 0xFFFFFFFF;
+            return 0xFFFFFFFFUL;
         }
     }
 
@@ -518,10 +520,10 @@ static __INLINE uint32_t FMC_ReadPID(void)
     u32TimeOutCnt = FMC_TIMEOUT_READ;
     while(FMC->ISPTRG & FMC_ISPTRG_ISPGO_Msk)   /* Waiting for ISP Done */
     {
-        if(--u32TimeOutCnt == 0)
+        if(--u32TimeOutCnt == 0UL)
         {
             g_FMC_i32ErrCode = -1;
-            return 0xFFFFFFFF;
+            return 0xFFFFFFFFUL;
         }
     }
 
@@ -548,7 +550,7 @@ static __INLINE uint32_t FMC_ReadUCID(uint32_t u32Index)
     g_FMC_i32ErrCode = 0;
 
     FMC->ISPCMD = FMC_ISPCMD_READ_UID;          /* Set ISP Command Code */
-    FMC->ISPADDR = (0x04 * u32Index) + 0x10;    /* The UCID is at offset 0x10 with word alignment. */
+    FMC->ISPADDR = (0x04UL * u32Index) + 0x10UL;    /* The UCID is at offset 0x10 with word alignment. */
     FMC->ISPTRG = FMC_ISPTRG_ISPGO_Msk;         /* Trigger to start ISP procedure */
 #if ISBEN
     __ISB();                                    /* To make sure ISP/CPU be Synchronized */
@@ -556,10 +558,10 @@ static __INLINE uint32_t FMC_ReadUCID(uint32_t u32Index)
     u32TimeOutCnt = FMC_TIMEOUT_READ;
     while(FMC->ISPTRG & FMC_ISPTRG_ISPGO_Msk)   /* Waiting for ISP Done */
     {
-        if(--u32TimeOutCnt == 0)
+        if(--u32TimeOutCnt == 0UL)
         {
             g_FMC_i32ErrCode = -1;
-            return 0xFFFFFFFF;
+            return 0xFFFFFFFFUL;
         }
     }
 
@@ -591,14 +593,14 @@ static __INLINE int32_t FMC_SetVectorPageAddr(uint32_t u32PageAddr)
 
     FMC->ISPCMD = FMC_ISPCMD_VECMAP; /* Set ISP Command Code */
     FMC->ISPADDR = u32PageAddr;      /* The address of specified page which will be map to address 0x0. It must be page alignment. */
-    FMC->ISPTRG = 0x1;               /* Trigger to start ISP procedure */
+    FMC->ISPTRG = 0x1UL;               /* Trigger to start ISP procedure */
 #if ISBEN
     __ISB();                         /* To make sure ISP/CPU be Synchronized */
 #endif
     u32TimeOutCnt = FMC_TIMEOUT_WRITE;
     while(FMC->ISPTRG)               /* Waiting for ISP Done */
     {
-        if(--u32TimeOutCnt == 0)
+        if(--u32TimeOutCnt == 0UL)
         {
             g_FMC_i32ErrCode = -1;
             return -1;
@@ -646,30 +648,30 @@ static __INLINE uint32_t FMC_GetCheckSum(uint32_t u32Addr, int32_t i32Size)
 
     FMC->ISPCMD = FMC_ISPCMD_CAL_CHECKSUM;
     FMC->ISPADDR = u32Addr;
-    FMC->ISPDAT = i32Size;
-    FMC->ISPTRG = 0x1;
+    FMC->ISPDAT = (uint32_t)i32Size;
+    FMC->ISPTRG = 0x1UL;
 #if ISBEN
     __ISB();
 #endif
     u32TimeOutCnt = FMC_TIMEOUT_CHKSUM;
     while(FMC->ISPTRG)
     {
-        if(--u32TimeOutCnt == 0)
+        if(--u32TimeOutCnt == 0UL)
         {
             g_FMC_i32ErrCode = -1;
-            return 0xFFFFFFFF;
+            return 0xFFFFFFFFUL;
         }
     }
 
     FMC->ISPCMD = FMC_ISPCMD_CHECKSUM;
-    FMC->ISPTRG = 0x1;
+    FMC->ISPTRG = 0x1UL;
     u32TimeOutCnt = FMC_TIMEOUT_CHKSUM;
     while(FMC->ISPTRG)
     {
-        if(--u32TimeOutCnt == 0)
+        if(--u32TimeOutCnt == 0UL)
         {
             g_FMC_i32ErrCode = -1;
-            return 0xFFFFFFFF;
+            return 0xFFFFFFFFUL;
         }
     }
 
@@ -694,126 +696,139 @@ static __INLINE uint32_t FMC_GetCheckSum(uint32_t u32Addr, int32_t i32Size)
  *             -2  Invalid address
  *
  */
-static __INLINE int32_t FMC_Write256(uint32_t u32Addr, uint32_t *pu32Buf)
+static __INLINE int32_t FMC_Write256(uint32_t u32Addr, const uint32_t *pu32Buf)
 {
-    int32_t i, idx;
-    volatile uint32_t *pu32IspData;
+    uint32_t i;
+    uint32_t idx;
     uint32_t u32TimeOutCnt;
-    uint32_t u32MPStatus = 0;
-    //int32_t i32Err;
+    uint32_t u32MPStatus = 0UL;
+    uint32_t u32Retrigger;
 
-    //i32Err = 0;
     g_FMC_i32ErrCode = 0;
-    idx = 0;
+    idx = 0UL;
     FMC->ISPCMD = FMC_ISPCMD_MULTI_PROG;
     FMC->ISPADDR = u32Addr;
 
-    if((u32Addr % 16) != 0)
+    if((u32Addr % 16UL) != 0UL)
     {
         g_FMC_i32ErrCode = -2;
         return -2;
     }
 
-retrigger:
-
-    //if(i32Err)
-    //    printf("idx=%d  ISPADDR = 0x%08x\n",idx, FMC->ISPADDR);
-
-    if(idx >= (256 / 4))
+    do
     {
-        return 0;
-    }
+        volatile uint32_t *pu32IspData;
 
-    FMC->MPDAT0 = pu32Buf[idx + 0];
-    FMC->MPDAT1 = pu32Buf[idx + 1];
-    FMC->MPDAT2 = pu32Buf[idx + 2];
-    FMC->MPDAT3 = pu32Buf[idx + 3];
+        /* Re-trigger the multi-word program from the next un-programmed 16-byte block */
+        u32Retrigger = 0UL;
 
-
-
-    FMC->ISPTRG = 0x1;
-
-    pu32IspData = &FMC->MPDAT0;
-    idx += 4;
-
-    for(i = idx; i < 256 / 4; i += 4) // Max data length is 256 bytes (256/4 words)
-    {
-        u32TimeOutCnt = FMC_TIMEOUT_WRITE;
-        do
+        if(idx >= (256UL / 4UL))
         {
-            if((FMC->MPSTS & FMC_MPSTS_MPBUSY_Msk) == 0)
-            {
-                //printf("%d %x\n", i, FMC->MPADDR);
-                FMC->ISPADDR = (FMC->MPADDR + 8) & (~0xful);
-                idx = (FMC->ISPADDR - u32Addr) / 4;
-                //i32Err = -1;
-                goto retrigger;
-            }
-
-            if(--u32TimeOutCnt== 0)
-            {
-                g_FMC_i32ErrCode = -1;
-                return -1;
-            }
+            return 0;
         }
-        while(FMC->MPSTS & (3 << FMC_MPSTS_D0_Pos));
 
-        // Update new data for D0
-        pu32IspData[0] = pu32Buf[i  ];
-        pu32IspData[1] = pu32Buf[i + 1];
+        FMC->MPDAT0 = pu32Buf[idx];
+        FMC->MPDAT1 = pu32Buf[idx + 1UL];
+        FMC->MPDAT2 = pu32Buf[idx + 2UL];
+        FMC->MPDAT3 = pu32Buf[idx + 3UL];
 
-        u32TimeOutCnt = FMC_TIMEOUT_WRITE;
-        do
-        {
-            if((FMC->MPSTS & FMC_MPSTS_MPBUSY_Msk) == 0)
-            {
-                //printf("%d %x\n", i, FMC->MPADDR);
-                FMC->ISPADDR = (FMC->MPADDR + 8) & (~0xful);
-                idx = (FMC->ISPADDR - u32Addr) / 4;
-                //i32Err = -1;
-                goto retrigger;
-            }
+        FMC->ISPTRG = 0x1UL;
 
-            if(--u32TimeOutCnt== 0)
-            {
-                g_FMC_i32ErrCode = -1;
-                return -1;
-            }
-        }
-        while(FMC->MPSTS & (3 << FMC_MPSTS_D2_Pos));
+        pu32IspData = &FMC->MPDAT0;
+        idx += 4UL;
 
-        // Update new data for D2
-        pu32IspData[2] = pu32Buf[i + 2];
-        pu32IspData[3] = pu32Buf[i + 3];
-
-        if(i + 4u >= (256 / 4u))
+        /* Max data length is 256 bytes (256/4 words) */
+        for(i = idx; (i < (256UL / 4UL)) && (u32Retrigger == 0UL); i += 4UL)
         {
             u32TimeOutCnt = FMC_TIMEOUT_WRITE;
             do
             {
-                u32MPStatus = FMC->MPSTS;
-                if(((u32MPStatus & FMC_MPSTS_MPBUSY_Msk) == 0) && (u32MPStatus & (0xF << FMC_MPSTS_D0_Pos)))
+                if((FMC->MPSTS & FMC_MPSTS_MPBUSY_Msk) == 0UL)
                 {
-                    FMC->ISPADDR = (FMC->MPADDR + 8) & (~0xful);
-                    idx = (FMC->ISPADDR - u32Addr) / 4;
-                    //i32Err = -1;
-                    goto retrigger;
+                    FMC->ISPADDR = (FMC->MPADDR + 8UL) & (~0xFUL);
+                    idx = (FMC->ISPADDR - u32Addr) / 4UL;
+                    u32Retrigger = 1UL;
                 }
-
-                if(--u32TimeOutCnt== 0)
+                else
                 {
-                    g_FMC_i32ErrCode = -1;
-                    return -1;
+                    u32TimeOutCnt--;
+                    if(u32TimeOutCnt == 0UL)
+                    {
+                        g_FMC_i32ErrCode = -1;
+                        return -1;
+                    }
                 }
             }
-            while(u32MPStatus & (0xF << FMC_MPSTS_D0_Pos));
+            while((u32Retrigger == 0UL) && ((FMC->MPSTS & (3UL << FMC_MPSTS_D0_Pos)) != 0UL));
+
+            if(u32Retrigger == 0UL)
+            {
+                /* Update new data for D0 */
+                pu32IspData[0] = pu32Buf[i];
+                pu32IspData[1] = pu32Buf[i + 1UL];
+
+                u32TimeOutCnt = FMC_TIMEOUT_WRITE;
+                do
+                {
+                    if((FMC->MPSTS & FMC_MPSTS_MPBUSY_Msk) == 0UL)
+                    {
+                        FMC->ISPADDR = (FMC->MPADDR + 8UL) & (~0xFUL);
+                        idx = (FMC->ISPADDR - u32Addr) / 4UL;
+                        u32Retrigger = 1UL;
+                    }
+                    else
+                    {
+                        u32TimeOutCnt--;
+                        if(u32TimeOutCnt == 0UL)
+                        {
+                            g_FMC_i32ErrCode = -1;
+                            return -1;
+                        }
+                    }
+                }
+                while((u32Retrigger == 0UL) && ((FMC->MPSTS & (3UL << FMC_MPSTS_D2_Pos)) != 0UL));
+            }
+
+            if(u32Retrigger == 0UL)
+            {
+                /* Update new data for D2 */
+                pu32IspData[2] = pu32Buf[i + 2UL];
+                pu32IspData[3] = pu32Buf[i + 3UL];
+
+                if((i + 4UL) >= (256UL / 4UL))
+                {
+                    u32TimeOutCnt = FMC_TIMEOUT_WRITE;
+                    do
+                    {
+                        u32MPStatus = FMC->MPSTS;
+                        if(((u32MPStatus & FMC_MPSTS_MPBUSY_Msk) == 0UL) && ((u32MPStatus & (0xFUL << FMC_MPSTS_D0_Pos)) != 0UL))
+                        {
+                            FMC->ISPADDR = (FMC->MPADDR + 8UL) & (~0xFUL);
+                            idx = (FMC->ISPADDR - u32Addr) / 4UL;
+                            u32Retrigger = 1UL;
+                        }
+                        else
+                        {
+                            u32TimeOutCnt--;
+                            if(u32TimeOutCnt == 0UL)
+                            {
+                                g_FMC_i32ErrCode = -1;
+                                return -1;
+                            }
+                        }
+                    }
+                    while((u32Retrigger == 0UL) && ((u32MPStatus & (0xFUL << FMC_MPSTS_D0_Pos)) != 0UL));
+                }
+            }
         }
     }
+    while(u32Retrigger != 0UL);
 
     u32TimeOutCnt = FMC_TIMEOUT_WRITE;
-    while(FMC->ISPSTS & FMC_ISPSTS_ISPBUSY_Msk)
+    while((FMC->ISPSTS & FMC_ISPSTS_ISPBUSY_Msk) != 0UL)
     {
-        if(--u32TimeOutCnt== 0)
+        u32TimeOutCnt--;
+        if(u32TimeOutCnt == 0UL)
         {
             g_FMC_i32ErrCode = -1;
             return -1;
@@ -834,7 +849,7 @@ void FMC_DisableLDUpdate(void);
 void FMC_EnableSPUpdate(void);
 void FMC_DisableSPUpdate(void);
 int32_t FMC_ReadConfig(uint32_t *u32Config, uint32_t u32Count);
-int32_t FMC_WriteConfig(uint32_t *u32Config, uint32_t u32Count);
+int32_t FMC_WriteConfig(const uint32_t *u32Config, uint32_t u32Count);
 void FMC_SetBootSource(int32_t i32BootSrc);
 int32_t FMC_GetBootSource(void);
 uint32_t FMC_ReadDataFlashBaseAddr(void);

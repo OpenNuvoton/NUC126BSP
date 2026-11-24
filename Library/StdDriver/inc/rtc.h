@@ -39,10 +39,10 @@ extern "C"
 /*---------------------------------------------------------------------------------------------------------*/
 /*  RTC Time Attribute Constant Definitions                                                                */
 /*---------------------------------------------------------------------------------------------------------*/
-#define RTC_CLOCK_12            0               /*!< RTC as 12-hour time scale with AM and PM indication */
-#define RTC_CLOCK_24            1               /*!< RTC as 24-hour time scale */
-#define RTC_AM                  1               /*!< RTC as AM indication */
-#define RTC_PM                  2               /*!< RTC as PM indication */
+#define RTC_CLOCK_12            0UL               /*!< RTC as 12-hour time scale with AM and PM indication */
+#define RTC_CLOCK_24            1UL               /*!< RTC as 24-hour time scale */
+#define RTC_AM                  1UL               /*!< RTC as AM indication */
+#define RTC_PM                  2UL               /*!< RTC as PM indication */
 
 /*---------------------------------------------------------------------------------------------------------*/
 /*  RTC Tick Period Constant Definitions                                                                   */
@@ -70,7 +70,7 @@ extern "C"
 /*---------------------------------------------------------------------------------------------------------*/
 /*  RTC Miscellaneous Constant Definitions                                                                 */
 /*---------------------------------------------------------------------------------------------------------*/
-#define RTC_YEAR2000            2000            /*!< RTC Reference for compute year data */
+#define RTC_YEAR2000            2000UL            /*!< RTC Reference for compute year data */
 
 /*---------------------------------------------------------------------------------------------------------*/
 /* RTC Time-out Handler Constant Definitions                                                               */
@@ -200,16 +200,26 @@ static __INLINE void RTC_WaitAccessEnable(void)
     uint32_t u32TimeOutCnt;
 
     /* To wait RWENF bit is cleared and enable RWENF bit (Access Enable bit) again */
-    RTC->RWEN = 0x0; // clear RWENF immediately
+    RTC->RWEN = 0x0UL; // clear RWENF immediately
     u32TimeOutCnt = RTC_TIMEOUT;
     while(RTC->RWEN & RTC_RWEN_RWENF_Msk)
-        if(--u32TimeOutCnt == 0) break;
+    {
+        if(--u32TimeOutCnt == 0UL)
+        {
+            break;
+        }
+    }
 
     /* To wait RWENF bit is set and user can access the protected-register of RTC from now on */
     RTC->RWEN = RTC_WRITE_KEY;
     u32TimeOutCnt = RTC_TIMEOUT;
-    while((RTC->RWEN & RTC_RWEN_RWENF_Msk) == 0x0)
-        if(--u32TimeOutCnt == 0) break;
+    while((RTC->RWEN & RTC_RWEN_RWENF_Msk) == 0x0UL)
+    {
+        if(--u32TimeOutCnt == 0UL)
+        {
+            break;
+        }
+    }
 }
 
 int32_t RTC_Open(S_RTC_TIME_DATA_T *sPt);

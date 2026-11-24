@@ -48,8 +48,9 @@ extern "C" {
 extern uint32_t SystemCoreClock;    /*!< System Clock Frequency (Core Clock)  */
 extern uint32_t CyclesPerUs;        /*!< Cycles per micro second              */
 extern uint32_t PllClock;           /*!< PLL Output Clock Frequency           */
+extern const uint32_t gau32ClkSrcTbl[8];  /*!< HCLK clock source frequency table used by SystemCoreClockUpdate() */
 
-#if USE_ASSERT
+#if defined(USE_ASSERT) && (USE_ASSERT)
 /**
  * @brief      Assert Function
  *
