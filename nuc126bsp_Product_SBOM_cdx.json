@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:750a928b-c11c-499f-b628-57dab1970c04",
+  "serialNumber": "urn:uuid:4e1265a4-b0f9-48f6-b700-d82ce6ca4bc0",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-26T15:36:42+08:00",
+    "timestamp": "2026-12-01T16:06:47+08:00",
     "tools": {
       "components": [
         {
@@ -17,17 +17,17 @@
       ]
     },
     "component": {
-      "bom-ref": "e9f4ef4bef63d8a1",
+      "bom-ref": "6feb53eaf06d7f9b",
       "type": "library",
       "name": "MCU Driver",
-      "version": "v3.00.010-4-g3529962",
+      "version": "v3.00.010-3-g40c9aec",
       "supplier": {
         "name": "Nuvoton Technology Corp.",
         "url": [
           "https://www.nuvoton.com"
         ]
       },
-      "purl": "pkg:generic/nuvoton/mcu-driver@v3.00.010-4-g3529962",
+      "purl": "pkg:generic/nuvoton/mcu-driver@v3.00.010-3-g40c9aec",
       "licenses": [
         {
           "license": {
@@ -83,6 +83,10 @@
         {
           "name": "bsp:product-scope-exclude-path",
           "value": "SampleCode/"
+        },
+        {
+          "name": "bsp:product-scope-exclude-path",
+          "value": "Utilities/"
         }
       ]
     },
@@ -108,18 +112,18 @@
       "type": "library",
       "bom-ref": "nuc126bsp:product-component:library-device",
       "name": "nuc126 Device",
-      "version": "v3.00.010-4-g3529962",
+      "version": "v3.00.010-3-g40c9aec",
       "supplier": {
         "name": "Nuvoton Technology Corp.",
         "url": [
           "https://www.nuvoton.com"
         ]
       },
-      "purl": "pkg:generic/nuvoton/library-device@v3.00.010-4-g3529962",
+      "purl": "pkg:generic/nuvoton/library-device@v3.00.010-3-g40c9aec",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "fe8bfd4ef69351535601371fda38131ba43e27406de8cd06bf9c5afbeba062f9"
+          "content": "df5afb0dd6bcd98810bb00afa9e405b358aaa48ea4df5327f27e111897bfe250"
         }
       ],
       "licenses": [
@@ -166,14 +170,14 @@
       "type": "library",
       "bom-ref": "nuc126bsp:product-component:library-smartcardlib",
       "name": "nuc126 SmartcardLib",
-      "version": "v3.00.010-4-g3529962",
+      "version": "v3.00.010-3-g40c9aec",
       "supplier": {
         "name": "Nuvoton Technology Corp.",
         "url": [
           "https://www.nuvoton.com"
         ]
       },
-      "purl": "pkg:generic/nuvoton/library-smartcardlib@v3.00.010-4-g3529962",
+      "purl": "pkg:generic/nuvoton/library-smartcardlib@v3.00.010-3-g40c9aec",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -224,14 +228,14 @@
       "type": "library",
       "bom-ref": "nuc126bsp:product-component:library-stddriver",
       "name": "nuc126 StdDriver",
-      "version": "v3.00.010-4-g3529962",
+      "version": "v3.00.010-3-g40c9aec",
       "supplier": {
         "name": "Nuvoton Technology Corp.",
         "url": [
           "https://www.nuvoton.com"
         ]
       },
-      "purl": "pkg:generic/nuvoton/library-stddriver@v3.00.010-4-g3529962",
+      "purl": "pkg:generic/nuvoton/library-stddriver@v3.00.010-3-g40c9aec",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -356,7 +360,7 @@
   ],
   "dependencies": [
     {
-      "ref": "e9f4ef4bef63d8a1",
+      "ref": "6feb53eaf06d7f9b",
       "dependsOn": [
         "nuc126bsp:product-component:library-device",
         "nuc126bsp:product-component:library-smartcardlib",
@@ -373,6 +377,6 @@
       "x": "Yjak-cZfA8dgOThPETOK7jyK7VE8E8jz8BnURXS2h24",
       "y": "QfyRtTn7Hdbu7YoOOEVRKP_PFTXZVFQ12TW8E5rO_pU"
     },
-    "value": "6JF2pbnSkxT8WXnE-TMM2bmFV8CCNnMD1K26iWcfzhCKPQ-icaZNRGaPSzy6iVDRavip16COoVvXw755RwrIaA"
+    "value": "c-KJOa8_UAAnq8EDoZoTRV6WXUoblHEeKB62t1t6ne2HLLf0XhUNvhxQL98fj4MTdZZ63tkmlFENbldELgcWxA"
   }
 }
