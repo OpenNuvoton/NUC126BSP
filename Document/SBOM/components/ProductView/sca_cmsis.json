@@ -1,0 +1,73 @@
+{
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/cmsis@4.5.0?source=vendored&path=Library/CMSIS",
+      "name": "CMSIS",
+      "version": "4.5.0",
+      "scope": "required",
+      "author": "Arm Limited",
+      "manufacturer": {
+        "name": "Arm Limited"
+      },
+      "supplier": {
+        "name": "Arm Limited"
+      },
+      "purl": "pkg:generic/cmsis@4.5.0",
+      "description": "Arm CMSIS v4.5.0 vendored in Library/CMSIS, including CMSIS-Core 4.30.0, CMSIS-DSP 1.4.7 (DSP_Lib and Lib/ARM/arm_cortexM0l_math.lib), CMSIS-Driver 2.04.0, CMSIS-DAP 1.1.0, CMSIS-SVD 1.3.1, and documentation.",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "src_path",
+          "value": "Library/CMSIS"
+        },
+        {
+          "name": "integration",
+          "value": "vendored_source"
+        },
+        {
+          "name": "cmsis_included_top_level_paths",
+          "value": "DAP; DSP_Lib; Documentation; Driver; Include; Lib; SVD"
+        },
+        {
+          "name": "cmsis_package_version",
+          "value": "4.5.0"
+        },
+        {
+          "name": "cmsis_core_version",
+          "value": "4.30.0"
+        },
+        {
+          "name": "cmsis_dsp_version",
+          "value": "1.4.7"
+        },
+        {
+          "name": "bsp:component-origin",
+          "value": "third-party"
+        },
+        {
+          "name": "bsp:component-source",
+          "value": "Arm CMSIS"
+        },
+        {
+          "name": "bsp:evidence-file",
+          "value": "Document/SBOM/components/ProductView/sca_cmsis.json"
+        },
+        {
+          "name": "bsp:evidence-path",
+          "value": "Library/CMSIS"
+        },
+        {
+          "name": "bsp:version-evidence",
+          "value": "Library/CMSIS/Documentation/General/html/index.html; Library/CMSIS/Documentation/General/html/_c_m_revision_history.html; Library/CMSIS/Include/core_cm0.h; Library/CMSIS/Documentation/DSP/html/index.html"
+        }
+      ]
+    }
+  ]
+}
