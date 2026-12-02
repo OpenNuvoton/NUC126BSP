@@ -1,0 +1,39 @@
+#For IAR
+Release/
+settings/
+
+#For KEIL
+obj/
+lst/
+Objects/
+Listings/
+
+#For others
+.vs/
+tmp/
+out/
+RTE/
+.vscode/
+
+
+#Files
+*.scc
+*.doc
+*.docx
+*.log
+*.dep
+*.bak
+*.txt
+*.old
+*.bin
+*.out
+*.scvd
+*.xml
+*.uvgui.*
+*.uvguix.*
+*.cbuild-idx.yml
+*.cbuild-pack.yml
+*.cbuild-set.yml
+*.cbuild.yml
+*.cbuild-run.yml
+
