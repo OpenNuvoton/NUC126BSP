@@ -1,0 +1,714 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "spdxVersion": "SPDX-2.3",
+  "creationInfo": {
+    "comment": "This SPDX document has been converted from CycloneDX format. IDs, product root, component relationships and missing drivers were subsequently repaired.",
+    "created": "2026-12-01T08:08:22Z",
+    "creators": [
+      "Organization: Nuvoton Technology Corp.",
+      "Tool: syft-1.45.1",
+      "Tool: cyclonedx-cli-0.32.0"
+    ]
+  },
+  "name": "MCU Test Sample-v3.00.010-3-g40c9aec",
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://spdx.org/spdxdocs/nuc126bsp-testsample-7b2a6815-5d26-491b-8b1c-f5036ba0a6ce",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-MCU-Test-Sample",
+      "name": "MCU Test Sample",
+      "versionInfo": "v3.00.010-3-g40c9aec",
+      "supplier": "Organization: Nuvoton Technology Corp.",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseDeclared": "Apache-2.0",
+      "primaryPackagePurpose": "APPLICATION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:generic/nuvoton/mcu-test-sample@v3.00.010-3-g40c9aec"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Component-b9969bcb7cc94285bc496180",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "574f697b673b96f472321fce24cedbd5a7b3d8711067e23c7b065ae6ab074e1a"
+        }
+      ],
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/hid-transfer-test-tool@1.1.0.0",
+          "referenceType": "purl"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:HID_Transfer_Test_Tool:HID_Transfer_Test_Tool:1.1.0.0:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        }
+      ],
+      "licenseDeclared": "Apache-2.0",
+      "name": "HID Transfer Test Tool",
+      "primaryPackagePurpose": "APPLICATION",
+      "supplier": "Organization: Nuvoton Technology Corporation",
+      "versionInfo": "1.1.0.0",
+      "filesAnalyzed": false,
+      "comment": "Source CycloneDX path: Utilities/HIDTransferTest/Debug/HIDTransferTest.exe"
+    },
+    {
+      "SPDXID": "SPDXRef-Component-42d24c89c9e1fe336c287b31",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "911e4c166fe9b06c8e2e31ab46b56ef662c43cba208d2088ca1d41c6d584e183"
+        }
+      ],
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/nuvpos58-driver@1.0",
+          "referenceType": "purl"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:NuvPos58_Driver:NuvPos58_Driver:1.0:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        }
+      ],
+      "licenseDeclared": "LicenseRef-Nuvoton-Software-License-Agreement",
+      "name": "NuvPos58 Driver",
+      "primaryPackagePurpose": "APPLICATION",
+      "supplier": "Organization: Nuvoton Technology Corporation",
+      "versionInfo": "1.0",
+      "filesAnalyzed": false,
+      "comment": "Source CycloneDX path: SampleCode/StdDriver/USBD_Micro_Printer/Windows driver/NuvPos58_Driver.exe"
+    },
+    {
+      "SPDXID": "SPDXRef-Component-a861fff80d3f4a27ac57e3e8",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "911e4c166fe9b06c8e2e31ab46b56ef662c43cba208d2088ca1d41c6d584e183"
+        }
+      ],
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/nuvpos58-driver@1.0",
+          "referenceType": "purl"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:NuvPos58_Driver:NuvPos58_Driver:1.0:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        }
+      ],
+      "licenseDeclared": "LicenseRef-Nuvoton-Software-License-Agreement",
+      "name": "NuvPos58 Driver",
+      "primaryPackagePurpose": "APPLICATION",
+      "supplier": "Organization: Nuvoton Technology Corporation",
+      "versionInfo": "1.0",
+      "filesAnalyzed": false,
+      "comment": "Source CycloneDX path: SampleCode/StdDriver/USBD_Printer_and_HID_Transfer/Windows driver/NuvPos58_Driver.exe"
+    },
+    {
+      "SPDXID": "SPDXRef-Component-2a619f2264a078307cbbb235",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c7649879a10c9332fc0f9744c7e3224647aee9e7e62c7e21cf9e987462e3dd06"
+        }
+      ],
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/wdf-coinstaller@1.11.9200.16384",
+          "referenceType": "purl"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:WDF_Coinstaller:WDF_Coinstaller:1.11.9200.16384:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        }
+      ],
+      "licenseDeclared": "LicenseRef-Microsoft-Software-License-Terms",
+      "name": "WDF Coinstaller",
+      "primaryPackagePurpose": "APPLICATION",
+      "supplier": "Organization: Microsoft Corporation",
+      "versionInfo": "1.11.9200.16384",
+      "filesAnalyzed": false,
+      "comment": "Source CycloneDX path: SampleCode/ISP/ISP_DFU/WindowsDriver/amd64/WdfCoInstaller01011.dll"
+    },
+    {
+      "SPDXID": "SPDXRef-Component-e2fb00b48d8109873c4c00ed",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c7649879a10c9332fc0f9744c7e3224647aee9e7e62c7e21cf9e987462e3dd06"
+        }
+      ],
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/wdf-coinstaller@1.11.9200.16384",
+          "referenceType": "purl"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:WDF_Coinstaller:WDF_Coinstaller:1.11.9200.16384:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        }
+      ],
+      "licenseDeclared": "LicenseRef-Microsoft-Software-License-Terms",
+      "name": "WDF Coinstaller",
+      "primaryPackagePurpose": "APPLICATION",
+      "supplier": "Organization: Microsoft Corporation",
+      "versionInfo": "1.11.9200.16384",
+      "filesAnalyzed": false,
+      "comment": "Source CycloneDX path: SampleCode/ISP/ISP_DFU/WindowsDriver/x86/WdfCoInstaller01011.dll"
+    },
+    {
+      "SPDXID": "SPDXRef-Component-c5986f85c8fda4368e280271",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ebe3b7708dd974ee87efed3113028d266af87ca8dbae77c47c6f7612824d3d6c"
+        }
+      ],
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/windows-driver-foundation---user-mode-platform-device-update-co-installer@6.1.7600.16385",
+          "referenceType": "purl"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:Windows_Driver_Foundation_-_User-mode_Platform_Device_Update_Co-Installer:Windows_Driver_Foundation_-_User-mode_Platform_Device_Update_Co-Installer:6.1.7600.16385:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        }
+      ],
+      "licenseDeclared": "LicenseRef-Microsoft-Software-License-Terms",
+      "name": "Windows Driver Foundation - User-mode Platform Device Update Co-Installer",
+      "primaryPackagePurpose": "APPLICATION",
+      "supplier": "Organization: Microsoft Corporation",
+      "versionInfo": "6.1.7600.16385",
+      "filesAnalyzed": false,
+      "comment": "Source CycloneDX path: SampleCode/ISP/ISP_DFU/WindowsDriver/x86/winusbcoinstaller2.dll"
+    },
+    {
+      "SPDXID": "SPDXRef-Component-3d05b8b09a909d86cd2b6449",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4f18b5d2c28aa66b648c8683c6d09b52b92cbbee85984bbefad5f38a64bc2a14"
+        }
+      ],
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/libusb-win32---dll@1.2.6.0",
+          "referenceType": "purl"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:libusb-win32_-_DLL:libusb-win32_-_DLL:1.2.6.0:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        }
+      ],
+      "licenseDeclared": "LGPL-2.1-or-later",
+      "name": "libusb-win32 - DLL",
+      "primaryPackagePurpose": "LIBRARY",
+      "supplier": "Organization: libusb-win32 project",
+      "versionInfo": "1.2.6.0",
+      "filesAnalyzed": false,
+      "comment": "Source CycloneDX path: SampleCode/ISP/ISP_DFU/WindowsDriver/amd64/libusb0.dll"
+    },
+    {
+      "SPDXID": "SPDXRef-Component-47024dd27372000909c3e2a0",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "00caca07869b19d10b370552ac7cc2f6f2ee246fc15db11650f6cd3f4ef9b666"
+        }
+      ],
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/libusb-win32---dll@1.2.6.0",
+          "referenceType": "purl"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:libusb-win32_-_DLL:libusb-win32_-_DLL:1.2.6.0:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        }
+      ],
+      "licenseDeclared": "LGPL-2.1-or-later",
+      "name": "libusb-win32 - DLL",
+      "primaryPackagePurpose": "LIBRARY",
+      "supplier": "Organization: libusb-win32 project",
+      "versionInfo": "1.2.6.0",
+      "filesAnalyzed": false,
+      "comment": "Source CycloneDX path: SampleCode/ISP/ISP_DFU/WindowsDriver/x86/libusb0_x86.dll"
+    },
+    {
+      "SPDXID": "SPDXRef-Component-82fa248b0e3001ecd227b54b",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5e84d13636fbce7869cddc8b20c7d83fa0063e98c319e8e5ab751edc9ee1da76"
+        }
+      ],
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/libusb-win32---install-filter@1.2.6.0",
+          "referenceType": "purl"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:libusb-win32_-_Install-Filter:libusb-win32_-_Install-Filter:1.2.6.0:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        }
+      ],
+      "licenseDeclared": "LGPL-2.1-or-later",
+      "name": "libusb-win32 - Install-Filter",
+      "primaryPackagePurpose": "LIBRARY",
+      "supplier": "Organization: libusb-win32 project",
+      "versionInfo": "1.2.6.0",
+      "filesAnalyzed": false,
+      "comment": "Source CycloneDX path: SampleCode/ISP/ISP_DFU/WindowsDriver/amd64/libusb0_x86.dll"
+    },
+    {
+      "SPDXID": "SPDXRef-Component-3e5e19dc7d2172d14e7453e0",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5e84d13636fbce7869cddc8b20c7d83fa0063e98c319e8e5ab751edc9ee1da76"
+        }
+      ],
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/libusb-win32---install-filter@1.2.6.0",
+          "referenceType": "purl"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:libusb-win32_-_Install-Filter:libusb-win32_-_Install-Filter:1.2.6.0:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        }
+      ],
+      "licenseDeclared": "LGPL-2.1-or-later",
+      "name": "libusb-win32 - Install-Filter",
+      "primaryPackagePurpose": "LIBRARY",
+      "supplier": "Organization: libusb-win32 project",
+      "versionInfo": "1.2.6.0",
+      "filesAnalyzed": false,
+      "comment": "Source CycloneDX path: SampleCode/ISP/ISP_DFU/WindowsDriver/x86/install-filter.exe"
+    },
+    {
+      "SPDXID": "SPDXRef-Component-417e34e3b189371a31be4519",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5e84d13636fbce7869cddc8b20c7d83fa0063e98c319e8e5ab751edc9ee1da76"
+        }
+      ],
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/libusb-win32---install-filter@1.2.6.0",
+          "referenceType": "purl"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:libusb-win32_-_Install-Filter:libusb-win32_-_Install-Filter:1.2.6.0:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        }
+      ],
+      "licenseDeclared": "LGPL-2.1-or-later",
+      "name": "libusb-win32 - Install-Filter",
+      "primaryPackagePurpose": "LIBRARY",
+      "supplier": "Organization: libusb-win32 project",
+      "versionInfo": "1.2.6.0",
+      "filesAnalyzed": false,
+      "comment": "Source CycloneDX path: SampleCode/ISP/ISP_DFU/WindowsDriver/x86/libusb0.dll"
+    },
+    {
+      "SPDXID": "SPDXRef-Component-65542cfdea800b5095720dc1",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "592cd24bae321f1cb6cbe2f6e1bc5c05e279328e1c86814eb64ea1e89fdea188"
+        }
+      ],
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/libusbk.dll@3.0.7.0",
+          "referenceType": "purl"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:libusbK.dll:libusbK.dll:3.0.7.0:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        }
+      ],
+      "licenseDeclared": "BSD-3-Clause OR GPL-3.0-only",
+      "name": "libusbK.dll",
+      "primaryPackagePurpose": "LIBRARY",
+      "supplier": "Organization: libusbK project",
+      "versionInfo": "3.0.7.0",
+      "filesAnalyzed": false,
+      "comment": "Source CycloneDX path: SampleCode/ISP/ISP_DFU/WindowsDriver/amd64/libusbK.dll"
+    },
+    {
+      "SPDXID": "SPDXRef-Component-ca654358862caa4f73355ad0",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "22803c719494f193d22519bfaff9484fecdcf1fadd6f082efd024fcee0b97ba4"
+        }
+      ],
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/libusbk.dll@3.0.7.0",
+          "referenceType": "purl"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:libusbK.dll:libusbK.dll:3.0.7.0:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        }
+      ],
+      "licenseDeclared": "BSD-3-Clause OR GPL-3.0-only",
+      "name": "libusbK.dll",
+      "primaryPackagePurpose": "LIBRARY",
+      "supplier": "Organization: libusbK project",
+      "versionInfo": "3.0.7.0",
+      "filesAnalyzed": false,
+      "comment": "Source CycloneDX path: SampleCode/ISP/ISP_DFU/WindowsDriver/amd64/libusbK_x86.dll"
+    },
+    {
+      "SPDXID": "SPDXRef-Component-3863f5814bc99aa77dfbb4c4",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "22803c719494f193d22519bfaff9484fecdcf1fadd6f082efd024fcee0b97ba4"
+        }
+      ],
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/libusbk.dll@3.0.7.0",
+          "referenceType": "purl"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:libusbK.dll:libusbK.dll:3.0.7.0:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        }
+      ],
+      "licenseDeclared": "BSD-3-Clause OR GPL-3.0-only",
+      "name": "libusbK.dll",
+      "primaryPackagePurpose": "LIBRARY",
+      "supplier": "Organization: libusbK project",
+      "versionInfo": "3.0.7.0",
+      "filesAnalyzed": false,
+      "comment": "Source CycloneDX path: SampleCode/ISP/ISP_DFU/WindowsDriver/x86/libusbK.dll"
+    },
+    {
+      "SPDXID": "SPDXRef-Component-0fbf565c33e68ad1282f774f",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6957751729b0bf99cff4fc95f2e054f3510114980ad5dd60456e43662d9ae80a"
+        }
+      ],
+      "description": "Directory-level first-party BSP test-sample component included from test-sample scope path SampleCode/",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/nuvoton/samplecode@v3.00.010-3-g40c9aec",
+          "referenceType": "purl"
+        }
+      ],
+      "licenseDeclared": "Apache-2.0",
+      "name": "nuc126 SampleCode",
+      "primaryPackagePurpose": "APPLICATION",
+      "supplier": "Organization: Nuvoton Technology Corp.",
+      "versionInfo": "v3.00.010-3-g40c9aec",
+      "filesAnalyzed": false,
+      "comment": "Source CycloneDX path: SampleCode/"
+    },
+    {
+      "name": "libusbK",
+      "versionInfo": "3.0.7.0 built by: WinDDK",
+      "supplier": "Organization: libusbK project",
+      "description": "host-side Windows USB driver/library dependency",
+      "downloadLocation": "NOASSERTION",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1df66ff22e2eaec27180756d90926ca5b07e8bcf6b0e4e3c56471e63a3a05fa6"
+        }
+      ],
+      "primaryPackagePurpose": "APPLICATION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:generic/libusbk@3.0.7.0%20built%20by%3A%20WinDDK"
+        }
+      ],
+      "SPDXID": "SPDXRef-Component-ec583a9a5d3b28ec215e85f5",
+      "filesAnalyzed": false,
+      "comment": "Source CycloneDX path: SampleCode/ISP/ISP_DFU/WindowsDriver/amd64/libusbK.sys",
+      "licenseDeclared": "BSD-3-Clause OR GPL-3.0-only"
+    },
+    {
+      "name": "libusb-win32 kernel driver",
+      "versionInfo": "1.2.6.0",
+      "supplier": "Organization: libusb-win32 project",
+      "description": "host-side Windows USB kernel driver dependency",
+      "downloadLocation": "NOASSERTION",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "aa7d75a4d01b405aab7c848674bbed392b64c6e374e20fd72adc3c96294e2f00"
+        }
+      ],
+      "primaryPackagePurpose": "APPLICATION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:generic/libusb-win32-kernel-driver@1.2.6.0"
+        }
+      ],
+      "SPDXID": "SPDXRef-Component-5cad81f08203535c688588ad",
+      "filesAnalyzed": false,
+      "comment": "Source CycloneDX path: SampleCode/ISP/ISP_DFU/WindowsDriver/x86/libusb0.sys",
+      "licenseDeclared": "GPL-2.0-or-later"
+    },
+    {
+      "name": "libusbK",
+      "versionInfo": "3.0.7.0 built by: WinDDK",
+      "supplier": "Organization: libusbK project",
+      "description": "host-side Windows USB driver/library dependency",
+      "downloadLocation": "NOASSERTION",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6265ae9ae5c49f515613f0b749ad8390a1b34ca326203318bffeb6c2c281d2d0"
+        }
+      ],
+      "primaryPackagePurpose": "APPLICATION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:generic/libusbk@3.0.7.0%20built%20by%3A%20WinDDK"
+        }
+      ],
+      "SPDXID": "SPDXRef-Component-2563832e54f9cb836356deb7",
+      "filesAnalyzed": false,
+      "comment": "Source CycloneDX path: SampleCode/ISP/ISP_DFU/WindowsDriver/x86/libusbK.sys",
+      "licenseDeclared": "BSD-3-Clause OR GPL-3.0-only"
+    }
+  ],
+  "files": [
+    {
+      "SPDXID": "SPDXRef-Component-f14d7140fe73218bca87999b",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5f9ae7e9ac3d3d0645c701f3be886d9cb4ea2c5090f40c6831879b7fbb2998c1"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "6d87364a4b192bbc63a2b62d0e6f6d2cabfbcb43"
+        }
+      ],
+      "fileName": "./SampleCode/ISP/ISP_DFU/WindowsDriver/Nu_DFU.cat",
+      "licenseConcluded": "LicenseRef-Nuvoton-Software-License-Agreement",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "licenseComments": "License concluded as LicenseRef-Nuvoton-Software-License-Agreement per source CycloneDX declaration and Nuvoton Software License Agreement.",
+      "copyrightText": "NOASSERTION",
+      "comment": "Source CycloneDX name: Nu_DFU driver catalog; version: 3.0.8.0; supplier: Nuvoton Technology Corporation; purl: pkg:generic/nu_dfu-driver-catalog@3.0.8.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Component-966a702751c929afc1565487",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b432a5cc7275d15d3fd05050642b6184fff94a8b9140ccc80ca15aa375cdd869"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "8b66ddf56ec129f9363b1a3acc4a60bb4a1af336"
+        }
+      ],
+      "fileName": "./SampleCode/ISP/ISP_DFU/WindowsDriver/Nu_DFU.inf",
+      "licenseConcluded": "LGPL-2.1-or-later",
+      "licenseInfoInFiles": [
+        "LGPL-2.1-or-later"
+      ],
+      "licenseComments": "File header declares \"Copyright (c) 2011-2012 libusbK (GNU LGPL)\"; concluded as LGPL-2.1-or-later consistent with the source CycloneDX declaration.",
+      "copyrightText": "Copyright (c) 2011-2012 libusbK (GNU LGPL)",
+      "comment": "Source CycloneDX name: Nu_DFU libusbK driver INF; version: 3.0.8.0; supplier: libusbK project; purl: pkg:generic/nu_dfu-libusbk-driver-inf@3.0.8.0"
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-MCU-Test-Sample"
+    },
+    {
+      "spdxElementId": "SPDXRef-MCU-Test-Sample",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Component-b9969bcb7cc94285bc496180"
+    },
+    {
+      "spdxElementId": "SPDXRef-Component-0fbf565c33e68ad1282f774f",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Component-42d24c89c9e1fe336c287b31"
+    },
+    {
+      "spdxElementId": "SPDXRef-Component-0fbf565c33e68ad1282f774f",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Component-a861fff80d3f4a27ac57e3e8"
+    },
+    {
+      "spdxElementId": "SPDXRef-Component-0fbf565c33e68ad1282f774f",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Component-2a619f2264a078307cbbb235"
+    },
+    {
+      "spdxElementId": "SPDXRef-Component-0fbf565c33e68ad1282f774f",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Component-e2fb00b48d8109873c4c00ed"
+    },
+    {
+      "spdxElementId": "SPDXRef-Component-0fbf565c33e68ad1282f774f",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Component-c5986f85c8fda4368e280271"
+    },
+    {
+      "spdxElementId": "SPDXRef-Component-0fbf565c33e68ad1282f774f",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Component-3d05b8b09a909d86cd2b6449"
+    },
+    {
+      "spdxElementId": "SPDXRef-Component-0fbf565c33e68ad1282f774f",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Component-47024dd27372000909c3e2a0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Component-0fbf565c33e68ad1282f774f",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Component-82fa248b0e3001ecd227b54b"
+    },
+    {
+      "spdxElementId": "SPDXRef-Component-0fbf565c33e68ad1282f774f",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Component-3e5e19dc7d2172d14e7453e0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Component-0fbf565c33e68ad1282f774f",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Component-417e34e3b189371a31be4519"
+    },
+    {
+      "spdxElementId": "SPDXRef-Component-0fbf565c33e68ad1282f774f",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Component-65542cfdea800b5095720dc1"
+    },
+    {
+      "spdxElementId": "SPDXRef-Component-0fbf565c33e68ad1282f774f",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Component-ca654358862caa4f73355ad0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Component-0fbf565c33e68ad1282f774f",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Component-3863f5814bc99aa77dfbb4c4"
+    },
+    {
+      "spdxElementId": "SPDXRef-MCU-Test-Sample",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Component-0fbf565c33e68ad1282f774f"
+    },
+    {
+      "spdxElementId": "SPDXRef-Component-0fbf565c33e68ad1282f774f",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Component-ec583a9a5d3b28ec215e85f5"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Component-f14d7140fe73218bca87999b"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Component-966a702751c929afc1565487"
+    },
+    {
+      "spdxElementId": "SPDXRef-Component-0fbf565c33e68ad1282f774f",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Component-5cad81f08203535c688588ad"
+    },
+    {
+      "spdxElementId": "SPDXRef-Component-0fbf565c33e68ad1282f774f",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Component-2563832e54f9cb836356deb7"
+    },
+    {
+      "spdxElementId": "SPDXRef-MCU-Test-Sample",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Component-0fbf565c33e68ad1282f774f"
+    }
+  ],
+  "hasExtractedLicensingInfos": [
+    {
+      "licenseId": "LicenseRef-Nuvoton-Software-License-Agreement",
+      "name": "Nuvoton Software License Agreement",
+      "extractedText": "# Copyright © 2026 Nuvoton Technology Corporation\n\n# Nuvoton Software License Agreement\n\n## IMPORTANT\n\nPLEASE READ THIS SOFTWARE LICENSE AGREEMENT CAREFULLY BEFORE USING THE SOFTWARE.\n\nBY INSTALLING, COPYING, OR OTHERWISE USING THE SOFTWARE, YOU AGREE TO BE BOUND BY THE TERMS OF THIS AGREEMENT.\n\n------------------------------------------------------------------------\n\n## 1. DEFINITIONS\n\n“Software” means the binary software, firmware, drivers, utilities, examples, documentation, and related materials provided by Nuvoton Technology Corporation (“Nuvoton”).\n\n“Nuvoton Products” means integrated circuits, evaluation boards, and related hardware products manufactured or provided by Nuvoton.\n\n------------------------------------------------------------------------\n\n## 2. LICENSE GRANT\n\nSubject to the terms and conditions of this Agreement, Nuvoton grants you a limited, non-exclusive, non-transferable, revocable, and royalty-free license to:\n\n1)  use the Software solely in connection with Nuvoton Products;\n\n2)  reproduce and distribute the Software in binary form only, provided that:\n\n- the Software is distributed solely as embedded in, integrated into, or for use with products incorporating Nuvoton Products;\n- the Software is not distributed on a standalone basis; and\n- you reproduce this Agreement and all applicable copyright notices in the documentation and/or other materials accompanying the distribution.\n\nNo ownership rights are transferred under this Agreement.\n\n------------------------------------------------------------------------\n\n## 3. RESTRICTIONS\n\nExcept as expressly permitted under this Agreement or by applicable law, you may not:\n\n1)  reverse engineer, decompile, disassemble, or otherwise attempt to derive the source code of the Software;\n\n2)  modify, adapt, translate, or create derivative works based on the Software;\n\n3)  distribute, sublicense, rent, lease, lend, sell, or otherwise make the Software available to any third party on a standalone basis;\n\n4)  use the Software with products or platforms that do not incorporate Nuvoton Products;\n\n5)  remove, alter, or obscure any copyright, trademark, or other proprietary notices contained in the Software.\n\n------------------------------------------------------------------------\n\n## 4. OWNERSHIP\n\nThe Software is licensed, not sold.\n\nNuvoton and its licensors retain all rights, title, and interest in and to the Software, including all copyrights, patents, trade secrets, trademarks, and other intellectual property rights.\n\nExcept for the limited license expressly granted under this Agreement, no other rights or licenses are granted, whether by implication, estoppel, or otherwise.\n\n------------------------------------------------------------------------\n\n## 5. THIRD-PARTY SOFTWARE\n\nThe Software may include third-party software components that are subject to separate license terms.\n\nApplicable third-party license notices and obligations may be provided in accompanying documentation, source package materials, notices included within the Software distribution, or other materials provided with the applicable third-party components.\n\nSuch third-party license terms shall apply only to the respective third-party components.\n\n------------------------------------------------------------------------\n\n## 6. DISCLAIMER OF WARRANTY\n\nTHE SOFTWARE IS PROVIDED “AS IS” AND “AS AVAILABLE” WITHOUT WARRANTY OF ANY KIND.\n\nTO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, NUVOTON DISCLAIMS ALL WARRANTIES, WHETHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT.\n\nNUVOTON DOES NOT WARRANT THAT THE SOFTWARE WILL MEET YOUR REQUIREMENTS, OPERATE WITHOUT INTERRUPTION, OR BE ERROR-FREE.\n\n------------------------------------------------------------------------\n\n## 7. LIMITATION OF LIABILITY\n\nTO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL NUVOTON OR ITS LICENSORS, AFFILIATES, OR CONTRIBUTORS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, INCLUDING BUT NOT LIMITED TO LOSS OF PROFITS, LOSS OF DATA, LOSS OF USE, BUSINESS INTERRUPTION, OR PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES, ARISING OUT OF OR RELATING TO THE USE OF OR INABILITY TO USE THE SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.\n\nIN NO EVENT SHALL NUVOTON’S TOTAL LIABILITY ARISING OUT OF OR RELATED TO THIS AGREEMENT EXCEED THE AMOUNT PAID BY YOU FOR THE SOFTWARE, IF ANY.\n\n------------------------------------------------------------------------\n\n## 8. TERMINATION\n\nThis Agreement shall automatically terminate if you fail to comply with any provision of this Agreement.\n\nUpon termination, you must immediately cease all use and distribution of the Software and destroy or remove all copies of the Software in your possession or control.\n\nSections relating to ownership, disclaimers, limitation of liability, and governing law shall survive termination.\n\n------------------------------------------------------------------------\n\n## 9. GOVERNING LAW\n\nThis Agreement shall be governed by and construed in accordance with the laws of Taiwan, Republic of China, without regard to conflict of law principles.\n\nAny dispute arising out of or relating to this Agreement shall be subject to the exclusive jurisdiction of the courts located in Taiwan.\n\n------------------------------------------------------------------------\n\n## 10. ENTIRE AGREEMENT\n\nThis Agreement constitutes the complete and exclusive agreement between you and Nuvoton regarding the Software and supersedes all prior or contemporaneous oral or written communications, proposals, and representations relating to the Software.\n\nIf any provision of this Agreement is held to be invalid or unenforceable, the remaining provisions shall remain in full force and effect."
+    },
+    {
+      "licenseId": "LicenseRef-Microsoft-Software-License-Terms",
+      "name": "Microsoft Software License Terms (Windows Driver Kit Redistributable)",
+      "extractedText": "Microsoft Software License Terms for Windows Driver Kit (WDK) redistributable co-installer components (WdfCoInstaller / WinUSBCoInstaller2) distributed by Microsoft Corporation. Refer to the official Microsoft Windows Driver Kit licensing terms at https://learn.microsoft.com/en-us/legal/windows-sdk/license-terms-ewdk and https://learn.microsoft.com/en-us/windows-hardware/drivers/download-the-wdk for the complete authoritative license text.",
+      "seeAlsos": [
+        "https://learn.microsoft.com/en-us/legal/windows-sdk/license-terms-ewdk",
+        "https://learn.microsoft.com/en-us/windows-hardware/drivers/download-the-wdk"
+      ],
+      "comment": "Proprietary third-party Microsoft WDK redistributable license; full authoritative text is published by Microsoft at the seeAlsos URLs."
+    }
+  ]
+}

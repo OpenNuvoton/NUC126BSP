@@ -1,0 +1,174 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "spdxVersion": "SPDX-2.3",
+  "creationInfo": {
+    "comment": "This SPDX document has been converted from CycloneDX format. SPDX IDs, product root and relationships were subsequently repaired.",
+    "created": "2026-12-01T08:06:47Z",
+    "creators": [
+      "Organization: Nuvoton Technology Corp.",
+      "Tool: syft-1.45.1",
+      "Tool: cyclonedx-cli-0.32.0"
+    ]
+  },
+  "name": "MCU Driver-v3.00.010-3-g40c9aec",
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://spdx.org/spdxdocs/nuc126bsp-bafb8679-f4d1-456b-9f09-807458b276e9",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-MCU-Driver",
+      "name": "MCU Driver",
+      "versionInfo": "v3.00.010-3-g40c9aec",
+      "supplier": "Organization: Nuvoton Technology Corp.",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseDeclared": "Apache-2.0",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:generic/nuvoton/mcu-driver@v3.00.010-3-g40c9aec"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Device",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "df5afb0dd6bcd98810bb00afa9e405b358aaa48ea4df5327f27e111897bfe250"
+        }
+      ],
+      "description": "Directory-level first-party BSP product component included from product scope path Library/Device",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/nuvoton/library-device@v3.00.010-3-g40c9aec",
+          "referenceType": "purl"
+        }
+      ],
+      "licenseDeclared": "Apache-2.0",
+      "name": "nuc126 Device",
+      "primaryPackagePurpose": "LIBRARY",
+      "supplier": "Organization: Nuvoton Technology Corp.",
+      "versionInfo": "v3.00.010-3-g40c9aec",
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-SmartcardLib",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7a6e784e5ff589fb18247c4f8c4e258adf3bb9dee6697bbc0d98137c49c010ae"
+        }
+      ],
+      "description": "Directory-level first-party BSP product component included from product scope path Library/SmartcardLib",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/nuvoton/library-smartcardlib@v3.00.010-3-g40c9aec",
+          "referenceType": "purl"
+        }
+      ],
+      "licenseDeclared": "Apache-2.0",
+      "name": "nuc126 SmartcardLib",
+      "primaryPackagePurpose": "LIBRARY",
+      "supplier": "Organization: Nuvoton Technology Corp.",
+      "versionInfo": "v3.00.010-3-g40c9aec",
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-StdDriver",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "afdb0225ed07a873531fb0bfe39ebc586629b1e47802eeaec267296b6896bd60"
+        }
+      ],
+      "description": "Directory-level first-party BSP product component included from product scope path Library/StdDriver",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/nuvoton/library-stddriver@v3.00.010-3-g40c9aec",
+          "referenceType": "purl"
+        }
+      ],
+      "licenseDeclared": "Apache-2.0",
+      "name": "nuc126 StdDriver",
+      "primaryPackagePurpose": "LIBRARY",
+      "supplier": "Organization: Nuvoton Technology Corp.",
+      "versionInfo": "v3.00.010-3-g40c9aec",
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-CMSIS",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "07a9205fafb227326124d143ae057b117d24653699862c38c82ccbcd78da4d75"
+        }
+      ],
+      "description": "Arm CMSIS v4.5.0 vendored in Library/CMSIS, including CMSIS-Core 4.30.0, CMSIS-DSP 1.4.7 (DSP_Lib and Lib/ARM/arm_cortexM0l_math.lib), CMSIS-Driver 2.04.0, CMSIS-DAP 1.1.0, CMSIS-SVD 1.3.1, and documentation.",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/cmsis@4.5.0",
+          "referenceType": "purl"
+        }
+      ],
+      "licenseDeclared": "BSD-3-Clause",
+      "name": "CMSIS",
+      "originator": "Organization: Arm Limited",
+      "primaryPackagePurpose": "LIBRARY",
+      "supplier": "Organization: Arm Limited",
+      "versionInfo": "4.5.0",
+      "filesAnalyzed": false
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-MCU-Driver"
+    },
+    {
+      "spdxElementId": "SPDXRef-MCU-Driver",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Device"
+    },
+    {
+      "spdxElementId": "SPDXRef-MCU-Driver",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-SmartcardLib"
+    },
+    {
+      "spdxElementId": "SPDXRef-MCU-Driver",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-StdDriver"
+    },
+    {
+      "spdxElementId": "SPDXRef-MCU-Driver",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-CMSIS"
+    },
+    {
+      "spdxElementId": "SPDXRef-MCU-Driver",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Device"
+    },
+    {
+      "spdxElementId": "SPDXRef-MCU-Driver",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-SmartcardLib"
+    },
+    {
+      "spdxElementId": "SPDXRef-MCU-Driver",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-StdDriver"
+    }
+  ]
+}
